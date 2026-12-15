@@ -1,0 +1,186 @@
+{
+ "note": "Zero-call harness check: a fake model returns each agent's share of the reference code; every condition must reproduce the reference score.",
+ "all_reproduce_reference": true,
+ "tasks": {
+  "level1/draeician_crules": {
+   "reference_passed": 15,
+   "conditions": {
+    "G2#0": {
+     "k": 1,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "G7#0": {
+     "k": 2,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "G4a#0": {
+     "k": 2,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "G4a#1": {
+     "k": 2,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "G4a#2": {
+     "k": 2,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "G4#0": {
+     "k": 2,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "G4#1": {
+     "k": 2,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "G4#2": {
+     "k": 2,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "Hm#0": {
+     "k": 1,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "Hp#0": {
+     "k": 3,
+     "passed": 15,
+     "pass_rate": 1.0
+    },
+    "G8#0": {
+     "k": 2,
+     "passed": 15,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "level2/pab1it0_adx-mcp-server": {
+   "reference_passed": 25,
+   "conditions": {
+    "G2#0": {
+     "k": 1,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "G7#0": {
+     "k": 2,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "G4a#0": {
+     "k": 2,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "G4a#1": {
+     "k": 2,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "G4a#2": {
+     "k": 2,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "G4#0": {
+     "k": 2,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "G4#1": {
+     "k": 2,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "G4#2": {
+     "k": 2,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "Hm#0": {
+     "k": 1,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "Hp#0": {
+     "k": 3,
+     "passed": 25,
+     "pass_rate": 1.0
+    },
+    "G8#0": {
+     "k": 2,
+     "passed": 25,
+     "pass_rate": 1.0
+    }
+   }
+  },
+  "level3/AI-Games-Hex": {
+   "reference_passed": 34,
+   "conditions": {
+    "G2#0": {
+     "k": 1,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "G7#0": {
+     "k": 15,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "G4a#0": {
+     "k": 15,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "G4a#1": {
+     "k": 15,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "G4a#2": {
+     "k": 15,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "G4#0": {
+     "k": 15,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "G4#1": {
+     "k": 15,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "G4#2": {
+     "k": 15,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "Hm#0": {
+     "k": 14,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "Hp#0": {
+     "k": 16,
+     "passed": 34,
+     "pass_rate": 1.0
+    },
+    "G8#0": {
+     "k": 2,
+     "passed": 34,
+     "pass_rate": 1.0
+    }
+   }
+  }
+ }
+}
