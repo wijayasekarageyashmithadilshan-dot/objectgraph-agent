@@ -280,9 +280,11 @@ experiment_3:
     ordered by a seeded shuffle (seed 20261215) with levels interleaved. Feasibility limits fixed in
     advance: team stratum 2 <= k* <= 8 and at most 120 duties (token budget). In order, a candidate is
     kept if RealBench's reference code passes at least one of its own tests and empty code passes none
-    in the fixed test environment (scripts/select_exp3_eval.py). The first 8 kept per stratum are the
-    evaluation set. The full flow (kept, excluded with reason, not checked) is reported.
-  eval_per_stratum: 8
+    in the fixed test environment (scripts/select_exp3_eval.py). Every eligible candidate is kept, up to 14
+    per stratum (the size of the smaller candidate list), to maximise power; there is no other cap. Eight
+    candidates were listed in Experiment 2 but excluded by its reference check before any call, so no model
+    output exists for them and they stay eligible. The full flow (kept, excluded with reason) is reported.
+  eval_per_stratum: 14
   tasks_file: exp3_selected.json                    # written by select_exp3_eval.py into results/experiment_3
   agent_input: same as experiment_2
   duty_graph: same as experiment_2
@@ -328,3 +330,4 @@ experiment_3:
     Ceiling 30 million tokens for the whole study (200,000 per run cap). Abort and report if the provider
     refuses calls repeatedly; completed runs stay cached and the run resumes from the cache.
   analysis: "python scripts/analyse_exp3.py --results results/experiment_3"
+  audit: "python scripts/audit_exp3.py --data <RealBench>  (pre-run integrity checks; results/audit_exp3.json)"

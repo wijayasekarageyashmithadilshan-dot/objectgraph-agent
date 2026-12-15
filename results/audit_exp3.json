@@ -1,0 +1,70 @@
+{
+ "all_ok": true,
+ "checks": {
+  "1_dev_eval_disjoint": {
+   "ok": true,
+   "dev": [
+    "level1/draeician_crules",
+    "level2/rileydakota_crx-analyzer"
+   ],
+   "overlap": []
+  },
+  "1_no_candidate_has_earlier_model_output": {
+   "ok": true,
+   "overlap": [],
+   "listed_in_experiment_2_but_never_run": [
+    "level1/AasaiAlangaram__PySecOC",
+    "level1/tcsenpai__sigmon",
+    "level1/tsensei_Semantic-Markdown-Parser",
+    "level2/phihung_fh_utils",
+    "level3/symeval",
+    "level4/Crypt-Guard_CryptGuard",
+    "level4/integral-business-intelligence_chroma-auditor",
+    "level4/simons-freedom_X-monitor"
+   ]
+  },
+  "1_no_duplicate_candidates": {
+   "ok": true
+  },
+  "2_agent_inputs_without_tests_or_reference_code": {
+   "ok": true,
+   "projects_inspected": 10,
+   "findings": [],
+   "note": "RealBench's own design text carries method descriptions taken from the reference docstrings (8 of 10 projects). This is part of the benchmark's supplied design, identical for every condition, and is reported as a limitation, not removed.",
+   "projects_with_docstring_text_in_design": [
+    "AI-Games-Hex",
+    "Camera",
+    "FreddyRodgers_emojichef",
+    "Reconnaissance",
+    "aliyun_alibabacloud-dms-mcp-server",
+    "antoine311200_torchcolor",
+    "draeician_crules",
+    "eqld_nlsh"
+   ]
+  },
+  "3_fixed_seeds": {
+   "ok": true,
+   "seeds": {
+    "conditions": 20261121,
+    "random teams per run": "20261121 + run",
+    "selection": 20261215,
+    "bootstrap": 20261215
+   },
+   "temperature": 0.0,
+   "unseeded_calls": []
+  },
+  "4_analysis_committed_before_results": {
+   "ok": true,
+   "analysis_commit": "abd666b 2026-12-15 13:46:49 +0530",
+   "plan_commit": "abd666b 2026-12-15 13:46:49 +0530",
+   "experiment_3_result_files": 0,
+   "margins": {
+    "delta_pass": 0.1,
+    "meaningful_saving": 0.15
+   }
+  },
+  "5_eligibility_reads_no_model_output": {
+   "ok": true
+  }
+ }
+}

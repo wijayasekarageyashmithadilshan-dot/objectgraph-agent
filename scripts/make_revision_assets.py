@@ -131,7 +131,7 @@ def main() -> None:
         "{bi:Projects:} all RealBench projects not used before, split into a single-agent stratum (k* = 1) and a team stratum "
         "(2 ≤ k* ≤ 8, at most 120 duties, a token-budget limit), are ordered by a seeded shuffle with difficulty levels interleaved; "
         "in that order, a project is kept if its reference code passes at least one of its own tests and empty code passes none, "
-        f"until {plan['eval_per_stratum']} per stratum are kept. The full selection flow is reported. Two previously used projects "
+        f"and every eligible project is used (at most {plan['eval_per_stratum']} per stratum). The full selection flow is reported. Two previously used projects "
         "serve only as a development gate for the larger output cap of 16,000 tokens per call, and are never pooled.",
         "{bi:Conditions:} in the team stratum, the single agent (G2), the criterion’s team (G7), class-atomic random teams with the "
         "same number of agents and classes per agent (G4a), duty-level random teams as before (G4), the criterion’s own hierarchy at "

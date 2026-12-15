@@ -119,3 +119,11 @@ teams per random condition; a development gate on two previously used tasks for 
 cap; and interval-based decision rules with margins fixed in advance. H2 is withdrawn (circular
 under this orchestrator) and H4 is reported as untested. The cached re-analysis and the structural
 comparison with simpler policies were run before this amendment and used no model call.
+
+Addendum, 2026-12-16 (still before the prereg-v1.13 tag and before any Experiment 3 call): the cap of 8
+evaluation projects per stratum is raised to 14 (every eligible candidate) to increase power; no outcome
+was seen. A pre-run audit (`scripts/audit_exp3.py`) confirms disjoint development and evaluation sets, no
+candidate with any earlier model output, agent inputs without test code or reference implementation lines,
+fixed seeds, and an analysis committed before any result. It also records that RealBench's supplied design
+text carries method descriptions taken from the reference docstrings (8 of 10 inspected projects); this is
+part of the benchmark's design, identical for every condition, and is reported as a limitation.
