@@ -1,0 +1,246 @@
+{
+  "task": "level2/semgrep_mcp",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "provider": "nvidia",
+  "plan_tag": "prereg-v1.13",
+  "git": {
+    "commit": "aa85122650c074ca50482d62bdd71d159a00b99a",
+    "tag": "prereg-v1.13",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 32,
+  "rows": [
+    {
+      "project": "level2/semgrep_mcp",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 25,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6300,
+      "architect_tokens": 0,
+      "input_tokens": 2333,
+      "output_tokens": 3967,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 10,
+      "reference_passed": 32,
+      "pass_rate": 0.3125,
+      "files_written": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ],
+      "source_files_expected": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ]
+    },
+    {
+      "project": "level2/semgrep_mcp",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 25,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 10798,
+      "architect_tokens": 0,
+      "input_tokens": 4356,
+      "output_tokens": 6442,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.9524,
+      "stopped_by_budget": false,
+      "passed": 12,
+      "reference_passed": 32,
+      "pass_rate": 0.375,
+      "files_written": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ],
+      "source_files_expected": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ]
+    },
+    {
+      "project": "level2/semgrep_mcp",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 25,
+      "cut": 1.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 10800,
+      "architect_tokens": 0,
+      "input_tokens": 4557,
+      "output_tokens": 6243,
+      "messages": 1,
+      "message_tokens": 212,
+      "traceability": 0.9524,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 32,
+      "pass_rate": 0.0,
+      "files_written": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ],
+      "source_files_expected": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ]
+    },
+    {
+      "project": "level2/semgrep_mcp",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 25,
+      "cut": 1.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 11031,
+      "architect_tokens": 0,
+      "input_tokens": 4625,
+      "output_tokens": 6406,
+      "messages": 1,
+      "message_tokens": 273,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 8,
+      "reference_passed": 32,
+      "pass_rate": 0.25,
+      "files_written": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ],
+      "source_files_expected": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ]
+    },
+    {
+      "project": "level2/semgrep_mcp",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 25,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 11456,
+      "architect_tokens": 0,
+      "input_tokens": 4356,
+      "output_tokens": 7100,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 32,
+      "pass_rate": 0.0,
+      "files_written": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ],
+      "source_files_expected": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ]
+    },
+    {
+      "project": "level2/semgrep_mcp",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 6,
+      "k_star": 1,
+      "duties": 25,
+      "cut": 1.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 20452,
+      "architect_tokens": 0,
+      "input_tokens": 12676,
+      "output_tokens": 7776,
+      "messages": 1,
+      "message_tokens": 137,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 12,
+      "reference_passed": 32,
+      "pass_rate": 0.375,
+      "files_written": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ],
+      "source_files_expected": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ]
+    },
+    {
+      "project": "level2/semgrep_mcp",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 3,
+      "k_star": 1,
+      "duties": 25,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 15277,
+      "architect_tokens": 3754,
+      "input_tokens": 6383,
+      "output_tokens": 5140,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.9524,
+      "stopped_by_budget": false,
+      "passed": 11,
+      "reference_passed": 32,
+      "pass_rate": 0.3438,
+      "files_written": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ],
+      "source_files_expected": [
+        "src/semgrep_mcp/__init__.py",
+        "src/semgrep_mcp/__main__.py",
+        "src/semgrep_mcp/server.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

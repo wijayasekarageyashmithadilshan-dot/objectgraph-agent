@@ -1,0 +1,218 @@
+{
+  "task": "level3/geeknik_jwt-scanner",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "provider": "nvidia",
+  "plan_tag": "prereg-v1.13",
+  "git": {
+    "commit": "aa85122650c074ca50482d62bdd71d159a00b99a",
+    "tag": "prereg-v1.13",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 24,
+  "rows": [
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 20137,
+      "architect_tokens": 0,
+      "input_tokens": 6109,
+      "output_tokens": 14028,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 27610,
+      "architect_tokens": 0,
+      "input_tokens": 11961,
+      "output_tokens": 15649,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 27610,
+      "architect_tokens": 0,
+      "input_tokens": 11961,
+      "output_tokens": 15649,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 27804,
+      "architect_tokens": 0,
+      "input_tokens": 11961,
+      "output_tokens": 15843,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 28017,
+      "architect_tokens": 0,
+      "input_tokens": 11961,
+      "output_tokens": 16056,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 17,
+      "reference_passed": 24,
+      "pass_rate": 0.7083,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 27610,
+      "architect_tokens": 0,
+      "input_tokens": 11961,
+      "output_tokens": 15649,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 26149,
+      "architect_tokens": 6012,
+      "input_tokens": 6109,
+      "output_tokens": 14028,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

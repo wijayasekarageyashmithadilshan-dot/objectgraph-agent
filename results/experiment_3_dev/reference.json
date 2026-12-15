@@ -1,0 +1,18 @@
+{
+  "level1/draeician_crules": {
+    "usable": true,
+    "passed": 15,
+    "failed": 0,
+    "errors": 0,
+    "total": 15,
+    "reason": ""
+  },
+  "level2/rileydakota_crx-analyzer": {
+    "usable": true,
+    "passed": 23,
+    "failed": 0,
+    "errors": 0,
+    "total": 23,
+    "reason": ""
+  }
+}

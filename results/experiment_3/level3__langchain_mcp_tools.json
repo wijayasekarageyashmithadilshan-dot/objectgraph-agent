@@ -1,0 +1,218 @@
+{
+  "task": "level3/langchain_mcp_tools",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "provider": "nvidia",
+  "plan_tag": "prereg-v1.13",
+  "git": {
+    "commit": "aa85122650c074ca50482d62bdd71d159a00b99a",
+    "tag": "prereg-v1.13",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 10,
+  "rows": [
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 8102,
+      "architect_tokens": 0,
+      "input_tokens": 4020,
+      "output_tokens": 4082,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 10,
+      "pass_rate": 0.9,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    },
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 11852,
+      "architect_tokens": 0,
+      "input_tokens": 7977,
+      "output_tokens": 3875,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 10,
+      "pass_rate": 0.9,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    },
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 16252,
+      "architect_tokens": 0,
+      "input_tokens": 7977,
+      "output_tokens": 8275,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 7,
+      "reference_passed": 10,
+      "pass_rate": 0.7,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    },
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 12456,
+      "architect_tokens": 0,
+      "input_tokens": 7977,
+      "output_tokens": 4479,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 10,
+      "pass_rate": 0.0,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    },
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 12393,
+      "architect_tokens": 0,
+      "input_tokens": 7977,
+      "output_tokens": 4416,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 10,
+      "pass_rate": 0.9,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    },
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 3,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 19277,
+      "architect_tokens": 0,
+      "input_tokens": 11937,
+      "output_tokens": 7340,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 10,
+      "pass_rate": 0.9,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    },
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": "Hp",
+      "design_vs_gold": null,
+      "tokens": 16750,
+      "architect_tokens": 4898,
+      "input_tokens": 7977,
+      "output_tokens": 3875,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 10,
+      "pass_rate": 0.9,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

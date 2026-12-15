@@ -1,0 +1,186 @@
+{
+  "kept": {
+    "single": [
+      {
+        "task": "level3/langchain_mcp_tools",
+        "k_star": 1,
+        "duties": 7,
+        "reference_passed": 10
+      },
+      {
+        "task": "level1/joseph-crowley_directory-to-markdown",
+        "k_star": 1,
+        "duties": 3,
+        "reference_passed": 15
+      },
+      {
+        "task": "level2/semgrep_mcp",
+        "k_star": 1,
+        "duties": 25,
+        "reference_passed": 32
+      },
+      {
+        "task": "level3/geeknik_jwt-scanner",
+        "k_star": 1,
+        "duties": 27,
+        "reference_passed": 24
+      }
+    ],
+    "team": [
+      {
+        "task": "level1/KOSASIH_celestrion-nexus-core",
+        "k_star": 6,
+        "duties": 23,
+        "reference_passed": 41
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "task": "level1/maximalmaxx_clipboardy",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level2/maximecharriere_GarminExercisesCollector",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/dbfriend",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level1/rpfilomeno_crystalwire",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level2/cbornet_blockbuster",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level2/AlienMajik_SnoopR",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/gpubench",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level1/mahmudnibir__HiddenMessage",
+      "stratum": "single",
+      "reason": "no tests shipped"
+    },
+    {
+      "task": "level2/The-Swarm-Corporation_swarm-shield",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/muhammadibrahim",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level1/avict18_speedtester",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level1/leronru_InfiNet",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/nsm_port_scanner",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/column_generator",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/koenigleon_oads-download",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/security-pride_CommitShield",
+      "stratum": "single",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level1/KellerJordan_Muon",
+      "stratum": "team",
+      "reason": "no tests shipped"
+    },
+    {
+      "task": "level2/phihung_fh_utils",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/xqtr_feedln",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level4/integral-business-intelligence_chroma-auditor",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level1/AasaiAlangaram__PySecOC",
+      "stratum": "team",
+      "reason": "no tests shipped"
+    },
+    {
+      "task": "level3/Ai-Terminal-X",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level4/Crypt-Guard_CryptGuard",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/ArborParser",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level4/simons-freedom_X-monitor",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level1/tcsenpai__sigmon",
+      "stratum": "team",
+      "reason": "no tests shipped"
+    },
+    {
+      "task": "level3/Sikerdebaard_ducopy",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level1/tsensei_Semantic-Markdown-Parser",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    },
+    {
+      "task": "level3/symeval",
+      "stratum": "team",
+      "reason": "reference passes no test in the fixed environment"
+    }
+  ],
+  "not_checked": {}
+}

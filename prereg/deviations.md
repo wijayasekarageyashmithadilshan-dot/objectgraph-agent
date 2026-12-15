@@ -127,3 +127,14 @@ candidate with any earlier model output, agent inputs without test code or refer
 fixed seeds, and an analysis committed before any result. It also records that RealBench's supplied design
 text carries method descriptions taken from the reference docstrings (8 of 10 inspected projects); this is
 part of the benchmark's design, identical for every condition, and is reported as a limitation.
+
+## 2026-12-16 — Experiment 3 (prereg-v1.13) completed with too few eligible projects
+Run 49623444485 (commit aa85122). The eligibility rule kept 5 of 34 candidates (4 single-agent, 1 team):
+25 were excluded because RealBench's reference code raised collection errors in the fixed test
+environment (missing project dependencies), 4 ship no tests. The development gate passed (no G2 reply
+reached the 16,000-token cap). With one team-stratum project, Q1 and Q3 are untestable; Q2 and Q4 have
+4–5 projects. Two further problems were found: (i) the same team (same classes per agent) produced
+very different scores across runs with Nemotron at temperature 0 (celestrion-nexus-core 0.29, 0, 0;
+jwt-scanner 0, 0, 0.71), so one run per deterministic condition is not reliable; (ii) on a design
+where the best two-agent split divides a class, G4a fell back to one agent. All results are kept in
+results/experiment_3 and will be reported as an underpowered run; no claim rests on them.

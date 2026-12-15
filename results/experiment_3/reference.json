@@ -1,0 +1,242 @@
+{
+  "level1/maximalmaxx_clipboardy": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level2/maximecharriere_GarminExercisesCollector": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/dbfriend": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level1/rpfilomeno_crystalwire": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level2/cbornet_blockbuster": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/langchain_mcp_tools": {
+    "usable": true,
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "total": 10,
+    "empty_code_passed": 0
+  },
+  "level1/joseph-crowley_directory-to-markdown": {
+    "usable": true,
+    "passed": 15,
+    "failed": 0,
+    "errors": 0,
+    "total": 15,
+    "empty_code_passed": 0
+  },
+  "level2/AlienMajik_SnoopR": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/gpubench": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level2/The-Swarm-Corporation_swarm-shield": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/muhammadibrahim": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 2,
+    "total": 2,
+    "empty_code_passed": 0
+  },
+  "level1/avict18_speedtester": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level2/semgrep_mcp": {
+    "usable": true,
+    "passed": 32,
+    "failed": 0,
+    "errors": 0,
+    "total": 32,
+    "empty_code_passed": 0
+  },
+  "level3/geeknik_jwt-scanner": {
+    "usable": true,
+    "passed": 24,
+    "failed": 2,
+    "errors": 0,
+    "total": 26,
+    "empty_code_passed": 0
+  },
+  "level1/leronru_InfiNet": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/nsm_port_scanner": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/column_generator": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/koenigleon_oads-download": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/security-pride_CommitShield": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level2/phihung_fh_utils": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 7,
+    "total": 7,
+    "empty_code_passed": 0
+  },
+  "level3/xqtr_feedln": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level4/integral-business-intelligence_chroma-auditor": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/Ai-Terminal-X": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 2,
+    "total": 2,
+    "empty_code_passed": 0
+  },
+  "level4/Crypt-Guard_CryptGuard": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 11,
+    "total": 11,
+    "empty_code_passed": 0
+  },
+  "level1/KOSASIH_celestrion-nexus-core": {
+    "usable": true,
+    "passed": 41,
+    "failed": 1,
+    "errors": 0,
+    "total": 42,
+    "empty_code_passed": 0
+  },
+  "level3/ArborParser": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 4,
+    "total": 4,
+    "empty_code_passed": 0
+  },
+  "level4/simons-freedom_X-monitor": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 3,
+    "total": 3,
+    "empty_code_passed": 0
+  },
+  "level3/Sikerdebaard_ducopy": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 4,
+    "total": 4,
+    "empty_code_passed": 0
+  },
+  "level1/tsensei_Semantic-Markdown-Parser": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 1,
+    "total": 1,
+    "empty_code_passed": 0
+  },
+  "level3/symeval": {
+    "usable": false,
+    "passed": 0,
+    "failed": 0,
+    "errors": 2,
+    "total": 2,
+    "empty_code_passed": 0
+  }
+}
