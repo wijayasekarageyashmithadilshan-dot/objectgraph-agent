@@ -39,6 +39,9 @@ def get_design(proj: dict, design: str, llm, run_id: int) -> dict:
     return {"text": text, "diagram": diagram, "log": log, "cmp": compare_to_gold(diagram, gold)}
 
 
+RANDOM_SEED_PER_RUN = False   # Experiment 3: each run of G4/G4a draws a new random team
+
+
 def run_condition(proj: dict, project: str, design: dict, condition: str, llm, run_id: int,
                   out: Path, ref_tests: Path | None, agents: bool = True, score: bool = True,
                   scorer: str = "auto", docker_image: str = "devbench:complete", lam: float = 0.0,
@@ -46,7 +49,8 @@ def run_condition(proj: dict, project: str, design: dict, condition: str, llm, r
     out.mkdir(parents=True, exist_ok=True)
     diagram = design["diagram"]
     g = build_duty_graph(diagram)
-    conds = build_conditions(g, lam)
+    seed = 20261121 + (run_id if (RANDOM_SEED_PER_RUN and condition in ("G4", "G4a")) else 0)
+    conds = build_conditions(g, lam, seed=seed)
     arch_info, arch_tokens = None, 0
     if condition == "G8":                      # LLM Architect sizes the team (one extra call, counted)
         from .architect import architect_labels
@@ -54,7 +58,7 @@ def run_condition(proj: dict, project: str, design: dict, condition: str, llm, r
         before = llm.usage.total
         lab8, arch_info = architect_labels(llm, proj["prd"], design["text"], proj["arch"], g, run_id)
         arch_tokens = llm.usage.total - before
-        dup = next((o for o in ("G2", "G4", "GC", "G6", "G7") if same_partition(lab8, conds[o]["labels"])), None)
+        dup = next((o for o in ("G2", "G4", "GC", "G6", "G7", "G4a", "Hm", "Hp") if same_partition(lab8, conds[o]["labels"])), None)
         conds["G8"] = {"labels": lab8, "k": int(len(set(lab8.tolist()))), "same_as": dup}
         (out / "architect.json").write_text(json.dumps(arch_info, indent=2))
     labels = conds[condition]["labels"]

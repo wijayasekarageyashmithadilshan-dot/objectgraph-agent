@@ -106,3 +106,16 @@ per-call output cap to 16,000 tokens. Zero-call harness check: G8 reproduces the
 like every other condition (fake Architect splitting units into two developers). Runs on GitHub
 Actions (`.github/workflows/exp3.yml`) with the scorer check before any call and a one-call check
 that the provider accepts the 16,000-token cap.
+
+## 2026-12-15 — Experiment 3 redesigned before any call (plan amendment v1.13)
+The v1.12 Experiment 3 was never started. After the supervisor's review of the v1.13 manuscript
+(5 Dec 2026) it is replaced by a study that separates partition quality from team size:
+fresh RealBench projects in both strata (k* = 1 and k* > 1), selected in a fixed seeded order
+(`scripts/select_exp3_tasks.py`, `prereg/exp3_candidates.json`) and kept only if the reference
+passes its own tests and empty code passes none (`scripts/select_exp3_eval.py`); a class-atomic
+random control (G4a) because the cached runs show that duty-level random teams (G4) split classes
+in every project (`results/reanalysis/fragmentation.csv`); adjacent sizes (Hm, Hp); three random
+teams per random condition; a development gate on two previously used tasks for the 16,000-token
+cap; and interval-based decision rules with margins fixed in advance. H2 is withdrawn (circular
+under this orchestrator) and H4 is reported as untested. The cached re-analysis and the structural
+comparison with simpler policies were run before this amendment and used no model call.

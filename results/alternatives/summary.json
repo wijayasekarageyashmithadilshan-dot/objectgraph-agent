@@ -1,0 +1,154 @@
+{
+ "DevBench": {
+  "projects": 22,
+  "g7_split": 11,
+  "g7_single": 11,
+  "g7_splits_a_class": 0,
+  "runtime_ms_median": 5.31,
+  "runtime_ms_max": 55.66,
+  "duties_max": 50,
+  "CCH": {
+   "same_k_as_g7": 22,
+   "identical_team": 22,
+   "n": 22,
+   "single_agent": 11,
+   "mean_ari_vs_g7_on_split": 1.0,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 0
+  },
+  "CC": {
+   "same_k_as_g7": 9,
+   "identical_team": 9,
+   "n": 22,
+   "single_agent": 15,
+   "mean_ari_vs_g7_on_split": 0.123,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 0
+  },
+  "GC": {
+   "same_k_as_g7": 6,
+   "identical_team": 6,
+   "n": 22,
+   "single_agent": 3,
+   "mean_ari_vs_g7_on_split": 0.82,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 0
+  },
+  "IM": {
+   "same_k_as_g7": 13,
+   "identical_team": 13,
+   "n": 22,
+   "single_agent": 9,
+   "mean_ari_vs_g7_on_split": 0.873,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 1
+  },
+  "LV": {
+   "same_k_as_g7": 10,
+   "identical_team": 9,
+   "n": 22,
+   "single_agent": 4,
+   "mean_ari_vs_g7_on_split": 0.842,
+   "splits_a_class": 1,
+   "mq_higher_than_g7": 1
+  },
+  "S1": {
+   "same_k_as_g7": 11,
+   "identical_team": 11,
+   "n": 22,
+   "single_agent": 22,
+   "mean_ari_vs_g7_on_split": 0.0,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 0
+  },
+  "lambda_changes_k": {
+   "0.05": 0,
+   "0.1": 0,
+   "0.2": 0,
+   "0.3": 1,
+   "0.5": 1,
+   "1.0": 3
+  },
+  "exhaustive_check": {
+   "graphs": 9,
+   "hierarchy_optimal": 8,
+   "max_gap": 0.003472
+  }
+ },
+ "RealBench": {
+  "projects": 61,
+  "g7_split": 41,
+  "g7_single": 20,
+  "g7_splits_a_class": 0,
+  "runtime_ms_median": 33.18,
+  "runtime_ms_max": 943.38,
+  "duties_max": 141,
+  "CCH": {
+   "same_k_as_g7": 57,
+   "identical_team": 56,
+   "n": 61,
+   "single_agent": 20,
+   "mean_ari_vs_g7_on_split": 0.978,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 2
+  },
+  "CC": {
+   "same_k_as_g7": 18,
+   "identical_team": 18,
+   "n": 61,
+   "single_agent": 10,
+   "mean_ari_vs_g7_on_split": 0.628,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 0
+  },
+  "GC": {
+   "same_k_as_g7": 22,
+   "identical_team": 22,
+   "n": 61,
+   "single_agent": 10,
+   "mean_ari_vs_g7_on_split": 0.674,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 0
+  },
+  "IM": {
+   "same_k_as_g7": 23,
+   "identical_team": 23,
+   "n": 61,
+   "single_agent": 12,
+   "mean_ari_vs_g7_on_split": 0.672,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 2
+  },
+  "LV": {
+   "same_k_as_g7": 21,
+   "identical_team": 18,
+   "n": 61,
+   "single_agent": 10,
+   "mean_ari_vs_g7_on_split": 0.661,
+   "splits_a_class": 2,
+   "mq_higher_than_g7": 4
+  },
+  "S1": {
+   "same_k_as_g7": 20,
+   "identical_team": 20,
+   "n": 61,
+   "single_agent": 61,
+   "mean_ari_vs_g7_on_split": 0.0,
+   "splits_a_class": 0,
+   "mq_higher_than_g7": 0
+  },
+  "lambda_changes_k": {
+   "0.05": 1,
+   "0.1": 3,
+   "0.2": 6,
+   "0.3": 7,
+   "0.5": 13,
+   "1.0": 21
+  },
+  "exhaustive_check": {
+   "graphs": 7,
+   "hierarchy_optimal": 7,
+   "max_gap": 0.0
+  }
+ }
+}

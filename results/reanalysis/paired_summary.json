@@ -1,0 +1,298 @@
+{
+ "paired": {
+  "deepseek-v4.1-flash": {
+   "G4": {
+    "n_projects": 9,
+    "wins": 2,
+    "losses": 2,
+    "ties": 5,
+    "mean_diff_pass": 0.0212,
+    "mean_diff_pass_ci95": [
+     -0.0252,
+     0.0844
+    ],
+    "mean_diff_pass_ci90": [
+     -0.0207,
+     0.0721
+    ],
+    "exact_sign_flip_p_one_sided": 0.375,
+    "median_of_ratios": 0.7274,
+    "median_of_ratios_ci95": [
+     0.5258,
+     0.9394
+    ],
+    "ratio_of_medians": 0.6663,
+    "ratio_of_totals": 0.6681,
+    "projects_g7_cheaper": 9
+   },
+   "G2": {
+    "n_projects": 9,
+    "wins": 3,
+    "losses": 2,
+    "ties": 4,
+    "mean_diff_pass": 0.0345,
+    "mean_diff_pass_ci95": [
+     -0.0267,
+     0.1057
+    ],
+    "mean_diff_pass_ci90": [
+     -0.0202,
+     0.0936
+    ],
+    "exact_sign_flip_p_one_sided": 0.25,
+    "median_of_ratios": 1.5729,
+    "median_of_ratios_ci95": [
+     1.3156,
+     2.2791
+    ],
+    "ratio_of_medians": 1.4438,
+    "ratio_of_totals": 1.6829,
+    "projects_g7_cheaper": 0
+   },
+   "GC": {
+    "n_projects": 9,
+    "wins": 3,
+    "losses": 1,
+    "ties": 5,
+    "mean_diff_pass": 0.0946,
+    "mean_diff_pass_ci95": [
+     -0.0044,
+     0.2235
+    ],
+    "mean_diff_pass_ci90": [
+     -0.0,
+     0.1985
+    ],
+    "exact_sign_flip_p_one_sided": 0.1875,
+    "median_of_ratios": 0.4676,
+    "median_of_ratios_ci95": [
+     0.2159,
+     0.6599
+    ],
+    "ratio_of_medians": 0.4435,
+    "ratio_of_totals": 0.2756,
+    "projects_g7_cheaper": 9
+   },
+   "G6": {
+    "n_projects": 9,
+    "wins": 3,
+    "losses": 1,
+    "ties": 5,
+    "mean_diff_pass": 0.0576,
+    "mean_diff_pass_ci95": [
+     -0.0044,
+     0.1395
+    ],
+    "mean_diff_pass_ci90": [
+     -0.0,
+     0.1197
+    ],
+    "exact_sign_flip_p_one_sided": 0.1875,
+    "median_of_ratios": 0.581,
+    "median_of_ratios_ci95": [
+     0.4676,
+     0.8448
+    ],
+    "ratio_of_medians": 0.6585,
+    "ratio_of_totals": 0.5971,
+    "projects_g7_cheaper": 9
+   }
+  },
+  "nemotron-3-ultra": {
+   "G4": {
+    "n_projects": 8,
+    "wins": 0,
+    "losses": 2,
+    "ties": 6,
+    "mean_diff_pass": -0.0533,
+    "mean_diff_pass_ci95": [
+     -0.1267,
+     0.0
+    ],
+    "mean_diff_pass_ci90": [
+     -0.12,
+     0.0
+    ],
+    "exact_sign_flip_p_one_sided": 1.0,
+    "median_of_ratios": 0.5915,
+    "median_of_ratios_ci95": [
+     0.5041,
+     0.8337
+    ],
+    "ratio_of_medians": 0.6428,
+    "ratio_of_totals": 0.5919,
+    "projects_g7_cheaper": 8
+   },
+   "G2": {
+    "n_projects": 8,
+    "wins": 0,
+    "losses": 1,
+    "ties": 7,
+    "mean_diff_pass": -0.025,
+    "mean_diff_pass_ci95": [
+     -0.075,
+     0.0
+    ],
+    "mean_diff_pass_ci90": [
+     -0.075,
+     0.0
+    ],
+    "exact_sign_flip_p_one_sided": 1.0,
+    "median_of_ratios": 1.929,
+    "median_of_ratios_ci95": [
+     1.4255,
+     2.1294
+    ],
+    "ratio_of_medians": 1.6189,
+    "ratio_of_totals": 1.8159,
+    "projects_g7_cheaper": 0
+   },
+   "GC": {
+    "n_projects": 8,
+    "wins": 0,
+    "losses": 1,
+    "ties": 7,
+    "mean_diff_pass": -0.025,
+    "mean_diff_pass_ci95": [
+     -0.075,
+     0.0
+    ],
+    "mean_diff_pass_ci90": [
+     -0.075,
+     0.0
+    ],
+    "exact_sign_flip_p_one_sided": 1.0,
+    "median_of_ratios": 0.4786,
+    "median_of_ratios_ci95": [
+     0.2103,
+     0.654
+    ],
+    "ratio_of_medians": 0.4392,
+    "ratio_of_totals": 0.2638,
+    "projects_g7_cheaper": 8
+   },
+   "G6": {
+    "n_projects": 8,
+    "wins": 0,
+    "losses": 2,
+    "ties": 6,
+    "mean_diff_pass": -0.0433,
+    "mean_diff_pass_ci95": [
+     -0.1,
+     0.0
+    ],
+    "mean_diff_pass_ci90": [
+     -0.0933,
+     0.0
+    ],
+    "exact_sign_flip_p_one_sided": 1.0,
+    "median_of_ratios": 0.6192,
+    "median_of_ratios_ci95": [
+     0.4867,
+     0.8915
+    ],
+    "ratio_of_medians": 0.696,
+    "ratio_of_totals": 0.6006,
+    "projects_g7_cheaper": 8
+   }
+  }
+ },
+ "descriptive": {
+  "deepseek-v4.1-flash": {
+   "runs": 135,
+   "projects": 9,
+   "runs_with_cap_hit": {
+    "G2": 6,
+    "G4": 3,
+    "GC": 7,
+    "G6": 7,
+    "G7": 5
+   },
+   "runs_per_condition": {
+    "G2": 27,
+    "G4": 27,
+    "GC": 27,
+    "G6": 27,
+    "G7": 27
+   },
+   "zero_pass_runs": {
+    "G2": 13,
+    "G4": 13,
+    "GC": 21,
+    "G6": 16,
+    "G7": 14
+   },
+   "projects_zero_in_all_conditions": [
+    "level1/salvozappa_gattino",
+    "level2/aliyun_alibabacloud-dms-mcp-server",
+    "level2/antoine311200_torchcolor"
+   ],
+   "identical_repeats": 1,
+   "mean_pass": {
+    "G2": 0.1727,
+    "G4": 0.186,
+    "GC": 0.1126,
+    "G6": 0.1496,
+    "G7": 0.2072
+   },
+   "median_tokens": {
+    "G2": 10113,
+    "G4": 21916,
+    "GC": 32922,
+    "G6": 22176,
+    "G7": 14602
+   }
+  },
+  "nemotron-3-ultra": {
+   "runs": 40,
+   "projects": 8,
+   "runs_with_cap_hit": {
+    "G2": 3,
+    "G4": 5,
+    "GC": 1,
+    "G6": 2,
+    "G7": 3
+   },
+   "runs_per_condition": {
+    "G2": 8,
+    "G4": 8,
+    "GC": 8,
+    "G6": 8,
+    "G7": 8
+   },
+   "zero_pass_runs": {
+    "G2": 6,
+    "G4": 5,
+    "GC": 5,
+    "G6": 4,
+    "G7": 6
+   },
+   "projects_zero_in_all_conditions": [
+    "level2/aliyun_alibabacloud-dms-mcp-server",
+    "level2/antoine311200_torchcolor",
+    "level2/pab1it0_adx-mcp-server",
+    "level2/rileydakota_crx-analyzer"
+   ],
+   "identical_repeats": 0,
+   "mean_pass": {
+    "G2": 0.1865,
+    "G4": 0.2149,
+    "GC": 0.1865,
+    "G6": 0.2049,
+    "G7": 0.1615
+   },
+   "median_tokens": {
+    "G2": 10168,
+    "G4": 25609,
+    "GC": 37477,
+    "G6": 23651,
+    "G7": 16461
+   }
+  }
+ },
+ "notes": {
+  "cap": 8000,
+  "bootstrap": 10000,
+  "seed": 20261215
+ }
+}

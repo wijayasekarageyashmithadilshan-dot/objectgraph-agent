@@ -1,0 +1,34 @@
+model,condition,failure_class,runs
+deepseek-v4.1-flash,G2,missing module or name,9
+deepseek-v4.1-flash,G2,"output cap (reply cut off, files missing)",3
+deepseek-v4.1-flash,G2,other or unclear,1
+deepseek-v4.1-flash,G4,missing module or name,11
+deepseek-v4.1-flash,G4,syntax or merge error,1
+deepseek-v4.1-flash,G4,other or unclear,1
+deepseek-v4.1-flash,G6,missing module or name,9
+deepseek-v4.1-flash,G6,"output cap (reply cut off, files missing)",3
+deepseek-v4.1-flash,G6,other or unclear,2
+deepseek-v4.1-flash,G6,circular import,2
+deepseek-v4.1-flash,G7,missing module or name,11
+deepseek-v4.1-flash,G7,"output cap (reply cut off, files missing)",2
+deepseek-v4.1-flash,G7,circular import,1
+deepseek-v4.1-flash,GC,missing module or name,11
+deepseek-v4.1-flash,GC,circular import,3
+deepseek-v4.1-flash,GC,interface mismatch,3
+deepseek-v4.1-flash,GC,"output cap (reply cut off, files missing)",3
+deepseek-v4.1-flash,GC,other or unclear,1
+nemotron-3-ultra,G2,missing module or name,3
+nemotron-3-ultra,G2,"output cap (reply cut off, files missing)",2
+nemotron-3-ultra,G2,re-scored after parser fix; log not kept,1
+nemotron-3-ultra,G4,missing module or name,2
+nemotron-3-ultra,G4,"output cap (reply cut off, files missing)",2
+nemotron-3-ultra,G4,circular import,1
+nemotron-3-ultra,G6,circular import,2
+nemotron-3-ultra,G6,missing module or name,2
+nemotron-3-ultra,G7,missing module or name,3
+nemotron-3-ultra,G7,"output cap (reply cut off, files missing)",2
+nemotron-3-ultra,G7,re-scored after parser fix; log not kept,1
+nemotron-3-ultra,GC,missing module or name,2
+nemotron-3-ultra,GC,re-scored after parser fix; log not kept,1
+nemotron-3-ultra,GC,circular import,1
+nemotron-3-ultra,GC,other or unclear,1

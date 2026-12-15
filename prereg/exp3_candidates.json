@@ -1,0 +1,190 @@
+{
+ "seed": 20261215,
+ "rule": "every RealBench project that ships tests and was NOT used\nin Experiments 2/2b (those nine become the development set) is a candidate.\nCandidates are split into the k*=1 stratum and the k*>1 stratum (criterion,\nlambda = 0) and ordered within each stratum by a seeded shuffle (seed 20261215),\nlevel by level from 1 to 4 interleaved, so that difficulty is spread. The\nworkflow then runs each candidate's reference code against its own tests, in\norder, and keeps the first EVAL_PER_STRATUM candidates whose reference passes at\nleast one test while empty code passes none. Nothing about any model output is\nused.",
+ "excluded": {
+  "development_set": 9,
+  "no_tests": 0,
+  "empty_design": 0,
+  "team_too_large": 18
+ },
+ "candidates": {
+  "single": [
+   {
+    "task": "level1/maximalmaxx_clipboardy",
+    "k_star": 1,
+    "duties": 24
+   },
+   {
+    "task": "level2/maximecharriere_GarminExercisesCollector",
+    "k_star": 1,
+    "duties": 17
+   },
+   {
+    "task": "level3/dbfriend",
+    "k_star": 1,
+    "duties": 23
+   },
+   {
+    "task": "level1/rpfilomeno_crystalwire",
+    "k_star": 1,
+    "duties": 8
+   },
+   {
+    "task": "level2/cbornet_blockbuster",
+    "k_star": 1,
+    "duties": 22
+   },
+   {
+    "task": "level3/langchain_mcp_tools",
+    "k_star": 1,
+    "duties": 7
+   },
+   {
+    "task": "level1/joseph-crowley_directory-to-markdown",
+    "k_star": 1,
+    "duties": 3
+   },
+   {
+    "task": "level2/AlienMajik_SnoopR",
+    "k_star": 1,
+    "duties": 11
+   },
+   {
+    "task": "level3/gpubench",
+    "k_star": 1,
+    "duties": 30
+   },
+   {
+    "task": "level1/mahmudnibir__HiddenMessage",
+    "k_star": 1,
+    "duties": 9
+   },
+   {
+    "task": "level2/The-Swarm-Corporation_swarm-shield",
+    "k_star": 1,
+    "duties": 20
+   },
+   {
+    "task": "level3/muhammadibrahim",
+    "k_star": 1,
+    "duties": 8
+   },
+   {
+    "task": "level1/avict18_speedtester",
+    "k_star": 1,
+    "duties": 2
+   },
+   {
+    "task": "level2/semgrep_mcp",
+    "k_star": 1,
+    "duties": 25
+   },
+   {
+    "task": "level3/geeknik_jwt-scanner",
+    "k_star": 1,
+    "duties": 27
+   },
+   {
+    "task": "level1/leronru_InfiNet",
+    "k_star": 1,
+    "duties": 12
+   },
+   {
+    "task": "level3/nsm_port_scanner",
+    "k_star": 1,
+    "duties": 19
+   },
+   {
+    "task": "level3/column_generator",
+    "k_star": 1,
+    "duties": 44
+   },
+   {
+    "task": "level3/koenigleon_oads-download",
+    "k_star": 1,
+    "duties": 49
+   },
+   {
+    "task": "level3/security-pride_CommitShield",
+    "k_star": 1,
+    "duties": 17
+   }
+  ],
+  "team": [
+   {
+    "task": "level1/KellerJordan_Muon",
+    "k_star": 2,
+    "duties": 3
+   },
+   {
+    "task": "level2/phihung_fh_utils",
+    "k_star": 5,
+    "duties": 56
+   },
+   {
+    "task": "level3/xqtr_feedln",
+    "k_star": 2,
+    "duties": 16
+   },
+   {
+    "task": "level4/integral-business-intelligence_chroma-auditor",
+    "k_star": 2,
+    "duties": 40
+   },
+   {
+    "task": "level1/AasaiAlangaram__PySecOC",
+    "k_star": 2,
+    "duties": 12
+   },
+   {
+    "task": "level3/Ai-Terminal-X",
+    "k_star": 2,
+    "duties": 18
+   },
+   {
+    "task": "level4/Crypt-Guard_CryptGuard",
+    "k_star": 4,
+    "duties": 66
+   },
+   {
+    "task": "level1/KOSASIH_celestrion-nexus-core",
+    "k_star": 6,
+    "duties": 23
+   },
+   {
+    "task": "level3/ArborParser",
+    "k_star": 8,
+    "duties": 33
+   },
+   {
+    "task": "level4/simons-freedom_X-monitor",
+    "k_star": 3,
+    "duties": 102
+   },
+   {
+    "task": "level1/tcsenpai__sigmon",
+    "k_star": 5,
+    "duties": 13
+   },
+   {
+    "task": "level3/Sikerdebaard_ducopy",
+    "k_star": 8,
+    "duties": 76
+   },
+   {
+    "task": "level1/tsensei_Semantic-Markdown-Parser",
+    "k_star": 2,
+    "duties": 13
+   },
+   {
+    "task": "level3/symeval",
+    "k_star": 2,
+    "duties": 51
+   }
+  ]
+ },
+ "counts": {
+  "single": 20,
+  "team": 14
+ }
+}

@@ -82,6 +82,9 @@ def main() -> None:
     a.results = a.results or str(ROOT / "results" / a.block)
     data, res = Path(a.data), Path(a.results)
     res.mkdir(parents=True, exist_ok=True)
+    if e2.get("tasks_file") and not a.task and (a.all or a.check):
+        sel = json.loads((Path(a.results or ROOT / "results" / a.block) / e2["tasks_file"]).read_text())
+        e2["tasks"] = [k["task"] for s in sel["kept"].values() for k in s]
     tasks = a.task or (e2["tasks"] if (a.all or a.check) else [])
     if not tasks:
         raise SystemExit("give --task level/name, --all or --check")
@@ -100,8 +103,12 @@ def main() -> None:
         raise SystemExit("prereg/plan.yaml does not match any prereg-* tag. Create the release first.")
     if frozen:
         print(f"Plan matches frozen tag {frozen}.")
-    conds = a.conditions or e2["conditions"]
-    runs = a.runs if a.runs is not None else list(range(e2["runs_per_condition"]))
+    conds = a.conditions or e2.get("conditions")
+    runs = a.runs if a.runs is not None else list(range(e2.get("runs_per_condition", 1)))
+    stratified = "conditions_team" in e2           # Experiment 3 (plan v1.13)
+    if stratified:
+        import objectgraph.pipeline as pipe
+        pipe.RANDOM_SEED_PER_RUN = True
     if e2.get("usable_from"):          # usability already decided (same tasks, same sandbox rule)
         tasks = [t for t in tasks if ref.get(t, {}).get("usable")]
 
@@ -122,8 +129,17 @@ def main() -> None:
                   max_tokens=m["max_tokens_per_call"], fake_fn=fake_fn,
                   reasoning_effort=m.get("reasoning_effort"), reasoning_enabled=m.get("reasoning_enabled"))
         rows, failed, stop = [], [], False
-        for rid in runs:
-            for c in conds:
+        plan_runs = [(rid, c) for rid in runs for c in conds] if not stratified else None
+        if stratified:
+            from objectgraph.criterion import select_k
+            from objectgraph.graph import build_duty_graph
+            k_task = select_k(build_duty_graph(task["design"]["diagram"]).W, plan["criterion"]["lambda"])[0]
+            cl = a.conditions or (e2["conditions_team"] if k_task > 1 else e2["conditions_single"])
+            plan_runs = [(rid, c) for c in cl
+                         for rid in (range(e2["random_runs"]) if c in e2["random_conditions"] else [0])]
+            print(f"{t}: k*={k_task} -> {'team' if k_task > 1 else 'single'} stratum, {len(plan_runs)} runs")
+        for rid, c in plan_runs:
+            if True:
                 out = Path(a.out) / t.replace("/", "__") / c / f"run{rid}"
                 try:
                     s = run_condition(task, t, task["design"], c, llm, rid, out, None, agents=True, score=False,
@@ -149,8 +165,6 @@ def main() -> None:
                 rows.append(s)
                 print(f"{t} {c} run{rid}: k={s['k']} pass={s['pass_rate']} ({sc['passed']}/{ref[t]['passed']}) "
                       f"tokens={s.get('tokens')}" + (f" (same team as {s['same_as']})" if s["same_as"] else ""))
-            if stop:
-                break
         path = res / f"{t.replace('/', '__')}.json"
         old = json.loads(path.read_text())["rows"] if path.exists() else []
         keep = [r for r in old if (r["condition"], r["run_id"]) not in {(x["condition"], x["run_id"]) for x in rows}]

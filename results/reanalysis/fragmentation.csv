@@ -1,0 +1,11 @@
+model,condition,projects,projects_with_split_class,classes_split_total,classes_total
+deepseek-v4.1-flash,G2,9,0,0,94
+deepseek-v4.1-flash,G4,9,9,27,94
+deepseek-v4.1-flash,G6,9,0,0,94
+deepseek-v4.1-flash,G7,9,0,0,94
+deepseek-v4.1-flash,GC,9,0,0,94
+nemotron-3-ultra,G2,8,0,0,89
+nemotron-3-ultra,G4,8,8,23,89
+nemotron-3-ultra,G6,8,0,0,89
+nemotron-3-ultra,G7,8,0,0,89
+nemotron-3-ultra,GC,8,0,0,89

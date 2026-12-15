@@ -107,6 +107,18 @@ amendments:
       criterion is compared with a published-style, model-designed team; (2) the per-call output cap is
       raised from 8,000 to 16,000 tokens, because in Experiment 2b many replies were cut off at the cap.
       Same model (Nemotron 3 Ultra via NVIDIA), same 8 tasks that were usable in Experiment 2b, one run.
+  - date: 2026-12-15
+    tag: prereg-v1.13
+    before_any_model_run: true   # the v1.12 Experiment 3 was never started; no call with exp3_model settings exists
+    change: >
+      Experiment 3 redesigned after the supervisor's review (5 Dec 2026), before any call. It now uses fresh
+      RealBench projects in both strata (k* = 1 and k* > 1) chosen by a fixed, seeded eligibility rule; adds
+      a class-atomic random control (G4a), adjacent team sizes (Hm, Hp), three independent random teams per
+      random condition, a development gate for the 16,000-token cap, pre-set practical margins (pass loss
+      0.10, token saving 0.15) and interval-based decision rules. G8 (LLM Architect) and the cap are kept.
+      H2 (dependency predicts messages) is withdrawn as a hypothesis: the orchestrator hands code over along
+      the dependency edges, so the correlation would be circular. H4 (extracted designs) is not run and is
+      reported as untested.
 date_frozen: 2026-11-22            # fill in when you tag
 question: >
   On the same model, prompts and token cap, does the criterion team (G7) pass
@@ -248,23 +260,71 @@ exp3_model:
   why: "Experiment 3 (amendment v1.12)."
 
 experiment_3:
-  benchmark: "RealBench; the 8 tasks usable in Experiment 2b"
-  question: "With a larger output cap, does the criterion's team pass more tests than a random team of the same sizes, and how does it compare with a team designed by an LLM Architect?"
-  usable_from: experiment_2
-  tasks: [level1/salvozappa_gattino, level1/draeician_crules, level2/aliyun_alibabacloud-dms-mcp-server,
-          level2/pab1it0_adx-mcp-server, level2/rileydakota_crx-analyzer, level2/antoine311200_torchcolor,
-          level2/FreddyRodgers_emojichef, level3/Reconnaissance]
+  status: "plan v1.13 (2026-12-15) replaces the v1.12 design, which was never run (no call was made)"
+  why: >
+    Supervisor review (5 Dec 2026): the earlier experiments compare grouping at a fixed team size, use only
+    tasks where the criterion splits, and use random teams that split classes. This study separates
+    partition quality from team size, covers both strata (k* = 1 and k* > 1) on fresh projects, adds a
+    class-atomic random control, adjacent sizes, a single agent with a larger cap and an LLM Architect.
+  benchmark: RealBench
+  development_tasks: [level1/draeician_crules, level2/rileydakota_crx-analyzer]   # seen before; feasibility only
+  development_conditions: [G2, G7]
+  development_gate: >
+    Before the evaluation tasks run, the two development tasks run G2 and G7 at the 16,000-token cap.
+    Proceed only if no G2 reply on them reaches the cap (a single agent must be able to write the whole
+    project in one reply); otherwise stop and register a change (e.g. incremental file generation) first.
+    Development results are reported separately and never pooled with evaluation results.
+  candidates_file: prereg/exp3_candidates.json      # scripts/select_exp3_tasks.py; fixed before any call
+  eligibility: >
+    All RealBench projects not used in Experiments 2/2b, split by stratum (criterion at lambda 0) and
+    ordered by a seeded shuffle (seed 20261215) with levels interleaved. Feasibility limits fixed in
+    advance: team stratum 2 <= k* <= 8 and at most 120 duties (token budget). In order, a candidate is
+    kept if RealBench's reference code passes at least one of its own tests and empty code passes none
+    in the fixed test environment (scripts/select_exp3_eval.py). The first 8 kept per stratum are the
+    evaluation set. The full flow (kept, excluded with reason, not checked) is reported.
+  eval_per_stratum: 8
+  tasks_file: exp3_selected.json                    # written by select_exp3_eval.py into results/experiment_3
   agent_input: same as experiment_2
   duty_graph: same as experiment_2
   model: exp3_model
-  conditions: [G2, G4, GC, G6, G7, G8]
+  conditions_team: [G2, G7, G4a, G4, Hm, Hp, G8]    # k* > 1
+  conditions_single: [G2, Hp, G4a, GC, G8]          # k* = 1 (G7 = G2, not run twice; Hp = best 2-agent split)
+  random_conditions: [G4, G4a]
+  random_runs: 3                                    # three independent random teams (seed 20261121 + run)
+  identical_teams: "Where a random draw equals the criterion's team (e.g. every agent owns one class), the pair is recorded as identical and counts as a zero difference; the number of such projects is reported."
+  deterministic_runs: 1                             # temperature 0: repeats of the same team are not independent
   G8: "objectgraph/architect.py: one Architect call (same inputs as the developers) proposes the number of developers and assigns every unit; units it omits go to developer 1; its tokens count towards G8."
-  runs_per_condition: 1
   scoring: same as experiment_2
-  hypotheses:
-    H1_primary: "Per-task pass rate of G7 > G4 (one-sided Wilcoxon signed-rank over usable tasks, alpha 0.05; ties dropped)."
-    H5_architect: "G7 vs G8 (LLM Architect): two-sided Wilcoxon signed-rank on pass rate; median token ratio G7/G8 reported."
-    H1_secondary: "G7 vs G2, GC and G6, two-sided Wilcoxon signed-rank; Holm-corrected together with H5."
-    H2_cost: "Median over tasks of tokens(G7) / tokens(G4) <= 1.10."
-  floor_rule: "If fewer than 4 tasks have any condition above 0 pass rate, H1 is reported as untestable at this model strength."
-  analysis: "python scripts/analyse_exp2.py --results results/experiment_3 --conditions G2 G4 GC G6 G7 G8"
+  unit_of_analysis: "project; random-team runs are averaged within project first"
+  margins:
+    delta_pass: 0.10        # largest acceptable loss in share of reference tests passed (one test in ten)
+    meaningful_saving: 0.15 # token saving that counts as practically useful (median ratio <= 0.85)
+  questions:
+    Q1_grouping: >
+      Team stratum. G7 vs G4a (class-atomic random, same number of agents and classes per agent).
+      Supported if the median over projects of tokens(G7)/tokens(G4a) is <= 0.85 with a 95% project-bootstrap
+      upper bound < 1.00, AND the 90% bootstrap interval of mean pass(G7) - pass(G4a) lies above -0.10.
+      G7 vs G4 (duty-level random) is reported the same way for comparability with Experiments 2/2b.
+    Q2_sizing_policy: >
+      Both strata. The criterion's policy P (one agent when k* = 1, G7 when k* > 1) against always one agent
+      (G2) and against the LLM Architect (G8). Report per stratum and overall: mean pass difference with 90%
+      interval, median token ratio with 95% interval. Splitting is judged useful in the team stratum only if
+      pass(G7) - pass(G2) has a 90% interval above 0. Non-inferiority of P against G8: 90% interval of
+      pass(P) - pass(G8) above -0.10, with the token ratio reported.
+    Q3_size_sensitivity: >
+      Team stratum. Pass rate and tokens at k* - 1 (Hm), k* and k* + 1 (Hp) along the criterion's own
+      hierarchy; descriptive, no winner is selected after seeing results.
+    Q4_no_split: >
+      Single stratum. G2 against the best two-agent split (Hp), class-atomic random two-agent teams (G4a)
+      and one agent per class (GC): non-inferiority of G2 (90% interval of pass difference above -0.10)
+      and token ratios.
+  tests: >
+    Exact one-sided sign-flip tests on project-level differences as secondary evidence; p > 0.05 is never
+    read as parity. Holm correction across Q1 (G4a), Q2 (G2, G8) and Q4 (Hp) superiority tests.
+  floor_rule: >
+    Projects where every condition passes no test are kept in the primary analysis and listed; a
+    sensitivity analysis without them is also reported.
+  budget: >
+    Ceiling 30 million tokens for the whole study (200,000 per run cap). Abort and report if the provider
+    refuses calls repeatedly; completed runs stay cached and the run resumes from the cache.
+  analysis: "python scripts/analyse_exp3.py --results results/experiment_3"

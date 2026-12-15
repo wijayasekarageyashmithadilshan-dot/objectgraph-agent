@@ -1,0 +1,176 @@
+model,project,condition,run,k,k_star,duties,passed,reference_passed,pass_rate,tokens,input_tokens,output_tokens,calls,max_agent_output,cap_hits,agents,stopped_by_budget,messages,message_tokens,traceability,files_expected,files_missing,missing,classes,classes_split,tests_failed,tests_errors,tests_total,rescored,failure_class
+deepseek-v4.1-flash,level1/draeician_crules,G2,0,1,2,18,12,15,0.8,6788,2672,4116,1,4116,0,1,False,0,0,1.0,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G2,1,1,2,18,12,15,0.8,7028,2672,4356,1,4356,0,1,False,0,0,1.0,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G2,2,1,2,18,12,15,0.8,7283,2672,4611,1,4611,0,1,False,0,0,1.0,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G4,0,2,2,18,12,15,0.8,10262,5171,5091,2,3179,0,2,False,0,0,0.9375,5,0,,6,2,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G4,1,2,2,18,12,15,0.8,11133,5171,5962,2,3495,0,2,False,0,0,0.9375,5,0,,6,2,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G4,2,2,2,18,12,15,0.8,10241,5171,5070,2,3260,0,2,False,0,0,0.9375,5,0,,6,2,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G6,0,6,2,18,12,15,0.8,20197,15111,5086,6,2715,0,6,False,0,0,0.9375,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G6,1,6,2,18,12,15,0.8,19987,15111,4876,6,2670,0,6,False,0,0,0.9375,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G6,2,6,2,18,12,15,0.8,20237,15111,5126,6,2855,0,6,False,0,0,0.9375,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G7,0,2,2,18,12,15,0.8,9955,5143,4812,2,2724,0,2,False,0,0,1.0,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G7,1,2,2,18,12,15,0.8,9710,5143,4567,2,2524,0,2,False,0,0,1.0,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,G7,2,2,2,18,12,15,0.8,10055,5143,4912,2,2854,0,2,False,0,0,1.0,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,GC,0,6,2,18,12,15,0.8,20197,15111,5086,6,2715,0,6,False,0,0,0.9375,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,GC,1,6,2,18,12,15,0.8,19987,15111,4876,6,2670,0,6,False,0,0,0.9375,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/draeician_crules,GC,2,6,2,18,12,15,0.8,20237,15111,5126,6,2855,0,6,False,0,0,0.9375,5,0,,6,0,3,0,15,False,
+deepseek-v4.1-flash,level1/salvozappa_gattino,G2,0,1,3,11,0,13,0.0,2417,1364,1053,1,1053,0,1,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G2,1,1,3,11,0,13,0.0,2294,1364,930,1,930,0,1,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G2,2,1,3,11,0,13,0.0,2340,1364,976,1,976,0,1,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G4,0,3,3,11,0,13,0.0,6020,4019,2001,3,1008,0,3,False,0,0,1.0,5,0,,6,2,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G4,1,3,3,11,0,13,0.0,6188,4019,2169,3,1058,0,3,False,0,0,1.0,5,0,,6,2,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G4,2,3,3,11,0,13,0.0,6150,4019,2131,3,906,0,3,False,0,0,1.0,5,0,,6,2,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G6,0,6,3,11,0,13,0.0,9738,7928,1810,6,751,0,6,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G6,1,6,3,11,0,13,0.0,9640,7928,1712,6,431,0,6,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G6,2,6,3,11,0,13,0.0,9537,7928,1609,6,431,0,6,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G7,0,3,3,11,0,13,0.0,5454,3959,1495,3,673,0,3,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G7,1,3,3,11,0,13,0.0,5299,3959,1340,3,548,0,3,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,G7,2,3,3,11,0,13,0.0,5317,3959,1358,3,543,0,3,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,GC,0,6,3,11,0,13,0.0,9738,7928,1810,6,751,0,6,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,GC,1,6,3,11,0,13,0.0,9640,7928,1712,6,431,0,6,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level1/salvozappa_gattino,GC,2,6,3,11,0,13,0.0,9537,7928,1609,6,431,0,6,False,0,0,1.0,5,0,,6,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G2,0,1,3,40,13,75,0.1733,9582,2247,7335,1,7335,0,1,False,0,0,1.0,3,0,,9,0,37,24,74,False,
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G2,1,1,3,40,13,75,0.1733,8935,2247,6688,1,6688,0,1,False,0,0,1.0,3,0,,9,0,37,24,74,False,
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G2,2,1,3,40,0,75,0.0,9124,2247,6877,1,6877,0,1,False,0,0,1.0,3,0,,9,0,0,0,0,False,other or unclear
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G4,0,3,3,40,0,75,0.0,19684,10193,9491,3,5007,0,3,False,1,4100,1.0,3,0,,9,3,0,2,2,False,syntax or merge error
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G4,1,3,3,40,29,75,0.3867,21170,10235,10935,3,4910,0,3,False,1,4154,1.0,3,0,,9,3,46,0,75,False,
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G4,2,3,3,40,0,75,0.0,20492,10047,10445,3,4860,0,3,False,1,3908,1.0,3,0,,9,3,0,0,0,False,other or unclear
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G6,0,4,3,40,13,75,0.1733,21070,7928,13142,4,8000,1,4,False,0,0,1.0,3,0,,9,0,38,24,75,False,
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G6,1,4,3,40,0,75,0.0,14685,7929,6756,4,4141,0,4,False,0,0,1.0,3,0,,9,0,0,0,0,False,other or unclear
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G6,2,4,3,40,13,75,0.1733,15707,7929,7778,4,5167,0,4,False,0,0,1.0,3,0,,9,0,38,24,75,False,
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G7,0,3,3,40,31,75,0.4133,16396,6025,10371,3,5792,0,3,False,0,0,1.0,3,0,,9,0,43,0,74,False,
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G7,1,3,3,40,27,75,0.36,13882,6026,7856,3,4880,0,3,False,0,0,1.0,3,0,,9,0,48,0,75,False,
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,G7,2,3,3,40,26,75,0.3467,13198,6026,7172,3,4482,0,3,False,0,0,1.0,3,0,,9,0,49,0,75,False,
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,GC,0,9,3,40,0,75,0.0,36189,22835,13354,9,8000,1,9,False,8,5262,1.0,3,0,,9,0,0,2,2,False,missing module or name
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,GC,1,9,3,40,0,75,0.0,30862,23030,7832,9,2481,0,9,False,8,5440,1.0,3,0,,9,0,0,2,2,False,missing module or name
+deepseek-v4.1-flash,level2/FreddyRodgers_emojichef,GC,2,9,3,40,0,75,0.0,31715,23924,7791,9,2644,0,9,False,8,6496,1.0,3,0,,9,0,0,2,2,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G2,0,1,2,39,0,26,0.0,11184,3525,7659,1,7659,0,1,False,0,0,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G2,1,1,2,39,0,26,0.0,11129,3525,7604,1,7604,0,1,False,0,0,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G2,2,1,2,39,0,26,0.0,10985,3525,7460,1,7460,0,1,False,0,0,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G4,0,2,2,39,0,26,0.0,24946,12773,12173,2,6224,0,2,False,1,6104,1.0,4,0,,17,1,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G4,1,2,2,39,0,26,0.0,26502,13530,12972,2,6980,0,2,False,1,6931,1.0,4,0,,17,1,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G4,2,2,2,39,0,26,0.0,24756,12712,12044,2,6162,0,2,False,1,6078,1.0,4,0,,17,1,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G6,0,10,2,39,0,26,0.0,39366,31117,8249,10,3920,0,10,False,1,294,0.9643,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G6,1,10,2,39,0,26,0.0,39943,31135,8808,10,4066,0,10,False,1,315,0.9643,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G6,2,10,2,39,0,26,0.0,39370,31131,8239,10,4041,0,10,False,1,306,0.9643,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G7,0,2,2,39,0,26,0.0,14946,6520,8426,2,6333,0,2,False,0,0,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G7,1,2,2,39,0,26,0.0,14282,6519,7763,2,5932,0,2,False,0,0,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,G7,2,2,2,39,0,26,0.0,14578,6520,8058,2,6175,0,2,False,0,0,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,GC,0,17,2,39,0,26,0.0,63606,53949,9657,17,4114,0,17,False,8,1115,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,GC,1,17,2,39,0,26,0.0,63009,53979,9030,17,3667,0,17,False,8,1158,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/aliyun_alibabacloud-dms-mcp-server,GC,2,17,2,39,0,26,0.0,63209,54040,9169,17,3787,0,17,False,8,1207,1.0,4,0,,17,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G2,0,1,4,42,0,21,0.0,11725,3725,8000,1,8000,1,1,False,0,0,1.0,8,1,torchcolor/__init__.py,19,0,0,4,4,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G2,1,1,4,42,0,21,0.0,11159,3725,7434,1,7434,0,1,False,0,0,1.0,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G2,2,1,4,42,0,21,0.0,11725,3725,8000,1,8000,1,1,False,0,0,1.0,8,1,torchcolor/__init__.py,19,0,0,4,4,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G4,0,4,4,42,0,21,0.0,46633,32370,14263,4,6085,0,4,False,3,18210,1.0,8,0,,19,8,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G4,1,4,4,42,0,21,0.0,44588,31290,13298,4,5725,0,4,False,3,17148,0.973,8,0,,19,8,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G4,2,4,4,42,0,21,0.0,46626,32322,14304,4,6069,0,4,False,3,18630,0.8108,8,0,,19,8,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G6,0,7,4,42,0,21,0.0,38661,29452,9209,7,4969,0,7,False,1,4890,0.8649,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G6,1,7,4,42,0,21,0.0,41370,30681,10689,7,6199,0,7,False,1,5855,1.0,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G6,2,7,4,42,0,21,0.0,38911,29585,9326,7,5101,0,7,False,1,4996,1.0,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G7,0,4,4,42,0,21,0.0,23264,14057,9207,4,6323,0,4,False,0,0,1.0,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G7,1,4,4,42,0,21,0.0,23292,14057,9235,4,6640,0,4,False,0,0,1.0,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,G7,2,4,4,42,0,21,0.0,22547,14057,8490,4,5690,0,4,False,0,0,1.0,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,GC,0,19,4,42,0,21,0.0,106950,91754,15196,19,1548,0,19,False,27,22467,1.0,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,GC,1,19,4,42,0,21,0.0,105744,90704,15040,19,2477,0,19,False,27,22077,1.0,8,0,,19,0,0,6,6,False,circular import
+deepseek-v4.1-flash,level2/antoine311200_torchcolor,GC,2,19,4,42,0,21,0.0,107367,91776,15591,19,1720,0,19,False,27,22692,1.0,8,0,,19,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G2,0,1,2,11,0,25,0.0,2550,903,1647,1,1647,0,1,False,0,0,1.0,3,0,,4,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G2,1,1,2,11,5,25,0.2,2377,903,1474,1,1474,0,1,False,0,0,0.7778,3,0,,4,0,20,0,25,False,
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G2,2,1,2,11,0,25,0.0,2425,903,1522,1,1522,0,1,False,0,0,1.0,3,0,,4,0,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G4,0,2,2,11,0,25,0.0,4111,1724,2387,2,1633,0,2,False,0,0,0.3333,3,0,,4,2,0,7,7,False,missing module or name
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G4,1,2,2,11,1,25,0.04,3980,1726,2254,2,1161,0,2,False,0,0,0.1111,3,0,,4,2,24,0,25,False,
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G4,2,2,2,11,0,25,0.0,4588,1726,2862,2,1656,0,2,False,0,0,0.3333,3,0,,4,2,0,1,1,False,missing module or name
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G6,0,4,2,11,0,25,0.0,4688,3270,1418,4,814,0,4,False,0,0,0.7778,3,0,,4,0,0,0,0,False,circular import
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G6,1,4,2,11,0,25,0.0,4616,3270,1346,4,741,0,4,False,0,0,1.0,3,0,,4,0,0,0,0,False,other or unclear
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G6,2,4,2,11,0,25,0.0,4672,3270,1402,4,785,0,4,False,0,0,0.7778,3,0,,4,0,0,0,0,False,circular import
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G7,0,2,2,11,0,25,0.0,3206,1686,1520,2,829,0,2,False,0,0,0.8889,3,0,,4,0,0,0,0,False,circular import
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G7,1,2,2,11,0,25,0.0,3049,1686,1363,2,864,0,2,False,0,0,1.0,3,0,,4,0,0,0,0,False,missing module or name
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,G7,2,2,2,11,0,25,0.0,2968,1686,1282,2,783,0,2,False,0,0,1.0,3,0,,4,0,0,0,0,False,missing module or name
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,GC,0,4,2,11,0,25,0.0,4688,3270,1418,4,814,0,4,False,0,0,0.7778,3,0,,4,0,0,0,0,False,circular import
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,GC,1,4,2,11,0,25,0.0,4616,3270,1346,4,741,0,4,False,0,0,1.0,3,0,,4,0,0,0,0,False,other or unclear
+deepseek-v4.1-flash,level2/pab1it0_adx-mcp-server,GC,2,4,2,11,0,25,0.0,4672,3270,1402,4,785,0,4,False,0,0,0.7778,3,0,,4,0,0,0,0,False,circular import
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G2,0,1,3,41,0,23,0.0,11913,3913,8000,1,8000,1,1,False,0,0,0.7391,6,2,crx_analyzer/cli.py;crx_analyzer/risk.py,22,0,0,3,3,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G2,1,1,3,41,11,23,0.4783,11184,3913,7271,1,7271,0,1,False,0,0,1.0,6,0,,22,0,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G2,2,1,3,41,11,23,0.4783,10639,3913,6726,1,6726,0,1,False,0,0,1.0,6,0,,22,0,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G4,0,3,3,41,11,23,0.4783,33956,22646,11310,3,4543,0,3,False,3,10890,0.9565,6,0,,22,3,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G4,1,3,3,41,11,23,0.4783,35673,23940,11733,3,5051,0,3,False,3,12158,1.0,6,0,,22,3,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G4,2,3,3,41,11,23,0.4783,34686,23415,11271,3,4868,0,3,False,3,11662,0.9565,6,0,,22,3,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G6,0,4,3,41,2,23,0.087,22565,14725,7840,4,5966,0,4,False,0,0,1.0,6,0,,22,0,21,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G6,1,4,3,41,11,23,0.4783,21953,14728,7225,4,5309,0,4,False,0,0,1.0,6,0,,22,0,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G6,2,4,3,41,2,23,0.087,22009,14728,7281,4,5380,0,4,False,0,0,1.0,6,0,,22,0,21,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G7,0,3,3,41,11,23,0.4783,18343,11114,7229,3,5568,0,3,False,0,0,1.0,6,0,,22,0,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G7,1,3,3,41,11,23,0.4783,18738,11114,7624,3,5913,0,3,False,0,0,1.0,6,0,,22,0,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,G7,2,3,3,41,11,23,0.4783,17766,11114,6652,3,4986,0,3,False,0,0,1.0,6,0,,22,0,12,0,23,False,
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,GC,0,22,3,41,0,23,0.0,180137,153062,27075,22,3295,0,22,False,56,63975,0.9565,6,0,,22,0,23,0,23,False,interface mismatch
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,GC,1,22,3,41,0,23,0.0,180545,153311,27234,22,3391,0,22,False,56,64176,1.0,6,0,,22,0,0,4,4,False,interface mismatch
+deepseek-v4.1-flash,level2/rileydakota_crx-analyzer,GC,2,22,3,41,0,23,0.0,147908,130676,17232,22,1971,0,22,False,56,43570,1.0,6,0,,22,0,0,5,5,False,interface mismatch
+deepseek-v4.1-flash,level3/Camera,G2,0,1,4,13,3,25,0.12,9718,2832,6886,1,6886,0,1,False,0,0,0.9231,5,0,,5,0,23,0,26,False,
+deepseek-v4.1-flash,level3/Camera,G2,1,1,4,13,3,25,0.12,10257,2832,7425,1,7425,0,1,False,0,0,0.9231,5,0,,5,0,23,0,26,False,
+deepseek-v4.1-flash,level3/Camera,G2,2,1,4,13,4,25,0.16,10365,2832,7533,1,7533,0,1,False,0,0,0.9231,5,0,,5,0,22,0,26,False,
+deepseek-v4.1-flash,level3/Camera,G4,0,4,4,13,3,25,0.12,25720,11162,14558,4,7010,0,4,False,0,0,0.7692,5,0,,5,4,23,0,26,False,
+deepseek-v4.1-flash,level3/Camera,G4,1,4,4,13,4,25,0.16,25003,11162,13841,4,6408,0,4,False,0,0,0.8462,5,0,,5,4,22,0,26,False,
+deepseek-v4.1-flash,level3/Camera,G4,2,4,4,13,3,25,0.12,24788,11162,13626,4,6184,0,4,False,0,0,0.6923,5,0,,5,4,23,0,26,False,
+deepseek-v4.1-flash,level3/Camera,G6,0,5,4,13,0,25,0.0,28607,13757,14850,5,8000,1,5,False,0,0,0.8462,5,1,train_cam_text2image_lora.py,5,0,0,1,1,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level3/Camera,G6,1,5,4,13,0,25,0.0,28281,13757,14524,5,8000,1,5,False,0,0,0.8462,5,1,train_cam_text2image_lora.py,5,0,0,1,1,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level3/Camera,G6,2,5,4,13,0,25,0.0,28123,13757,14366,5,8000,1,5,False,0,0,0.6923,5,1,train_cam_text2image_lora.py,5,0,0,1,1,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level3/Camera,G7,0,4,4,13,0,25,0.0,25748,11010,14738,4,8000,1,4,False,0,0,0.8462,5,1,train_cam_text2image_lora.py,5,0,0,1,1,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level3/Camera,G7,1,4,4,13,3,25,0.12,21566,11010,10556,4,4079,0,4,False,0,0,0.7692,5,0,,5,0,23,0,26,False,
+deepseek-v4.1-flash,level3/Camera,G7,2,4,4,13,0,25,0.0,25334,11010,14324,4,8000,1,4,False,0,0,0.7692,5,1,train_cam_text2image_lora.py,5,0,0,1,1,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level3/Camera,GC,0,5,4,13,0,25,0.0,28607,13757,14850,5,8000,1,5,False,0,0,0.8462,5,1,train_cam_text2image_lora.py,5,0,0,1,1,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level3/Camera,GC,1,5,4,13,0,25,0.0,28281,13757,14524,5,8000,1,5,False,0,0,0.8462,5,1,train_cam_text2image_lora.py,5,0,0,1,1,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level3/Camera,GC,2,5,4,13,0,25,0.0,28123,13757,14366,5,8000,1,5,False,0,0,0.6923,5,1,train_cam_text2image_lora.py,5,0,0,1,1,False,"output cap (reply cut off, files missing)"
+deepseek-v4.1-flash,level3/Reconnaissance,G2,0,1,2,45,3,25,0.12,12188,4188,8000,1,8000,1,1,False,0,0,0.2558,4,1,main.py,6,0,22,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G2,1,1,2,45,3,25,0.12,12188,4188,8000,1,8000,1,1,False,0,0,0.2558,4,1,main.py,6,0,22,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G2,2,1,2,45,3,25,0.12,12188,4188,8000,1,8000,1,1,False,0,0,0.2558,4,1,main.py,6,0,22,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G4,0,2,2,45,3,25,0.12,19220,8070,11150,2,8000,1,2,False,0,0,0.3256,4,0,,6,2,22,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G4,1,2,2,45,3,25,0.12,23204,8070,15134,2,8000,1,2,False,0,0,1.0,4,0,,6,2,22,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G4,2,2,2,45,3,25,0.12,23325,8070,15255,2,8000,1,2,False,0,0,0.3023,4,0,,6,2,22,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G6,0,6,2,45,5,25,0.2,33494,23572,9922,6,8000,1,6,False,0,0,0.2558,4,0,,6,0,20,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G6,1,6,2,45,5,25,0.2,33844,23572,10272,6,8000,1,6,False,0,0,0.2558,4,0,,6,0,20,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G6,2,6,2,45,6,25,0.24,41789,23572,18217,6,8000,2,6,False,0,0,0.2558,4,0,,6,0,19,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G7,0,2,2,45,4,25,0.16,16971,8048,8923,2,8000,1,2,False,0,0,0.2558,4,1,main.py,6,0,21,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G7,1,2,2,45,5,25,0.2,17041,8048,8993,2,8000,1,2,False,0,0,0.2558,4,1,main.py,6,0,20,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,G7,2,2,2,45,4,25,0.16,17014,8048,8966,2,8000,1,2,False,0,0,0.2558,4,1,main.py,6,0,21,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,GC,0,6,2,45,5,25,0.2,33494,23572,9922,6,8000,1,6,False,0,0,0.2558,4,0,,6,0,20,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,GC,1,6,2,45,5,25,0.2,33844,23572,10272,6,8000,1,6,False,0,0,0.2558,4,0,,6,0,20,10,35,False,
+deepseek-v4.1-flash,level3/Reconnaissance,GC,2,6,2,45,6,25,0.24,41789,23572,18217,6,8000,2,6,False,0,0,0.2558,4,0,,6,0,19,10,35,False,
+nemotron-3-ultra,level1/draeician_crules,G2,0,1,2,18,12,15,0.8,7347,2532,4815,1,4815,0,1,False,0,0,1.0,5,0,,6,0,3,0,15,False,
+nemotron-3-ultra,level1/draeician_crules,G4,0,2,2,18,13,15,0.8667,18071,4926,13145,2,7565,0,2,False,0,0,1.0,5,0,,6,2,2,0,15,False,
+nemotron-3-ultra,level1/draeician_crules,G6,0,6,2,18,9,15,0.6,23035,14476,8559,6,4964,0,6,False,0,0,0.625,5,0,,6,0,6,0,15,False,
+nemotron-3-ultra,level1/draeician_crules,G7,0,2,2,18,9,15,0.6,15066,4904,10162,2,7372,0,2,False,0,0,0.4375,5,0,,6,0,6,0,15,False,
+nemotron-3-ultra,level1/draeician_crules,GC,0,6,2,18,9,15,0.6,23035,14476,8559,6,4964,0,6,False,0,0,0.625,5,0,,6,0,6,0,15,False,
+nemotron-3-ultra,level1/salvozappa_gattino,G2,0,1,3,11,9,13,0.6923,2932,1315,1617,1,1617,0,1,False,0,0,1.0,5,0,,6,0,4,0,13,False,
+nemotron-3-ultra,level1/salvozappa_gattino,G4,0,3,3,11,9,13,0.6923,13676,3885,9791,3,8000,1,3,False,0,0,0.2727,5,0,,6,2,4,0,13,False,
+nemotron-3-ultra,level1/salvozappa_gattino,G6,0,6,3,11,9,13,0.6923,10194,7719,2475,6,729,0,6,False,0,0,0.5455,5,0,,6,0,4,0,13,False,
+nemotron-3-ultra,level1/salvozappa_gattino,G7,0,3,3,11,9,13,0.6923,5957,3846,2111,3,825,0,3,False,0,0,0.0,5,0,,6,0,4,0,13,False,
+nemotron-3-ultra,level1/salvozappa_gattino,GC,0,6,3,11,9,13,0.6923,10194,7719,2475,6,729,0,6,False,0,0,0.5455,5,0,,6,0,4,0,13,False,
+nemotron-3-ultra,level2/FreddyRodgers_emojichef,G2,0,1,3,40,0,75,0.0,10176,2176,8000,1,8000,1,1,False,0,0,0.0,3,1,emojichef_cli.py,9,0,0,2,2,True,re-scored after parser fix; log not kept
+nemotron-3-ultra,level2/FreddyRodgers_emojichef,G4,0,3,3,40,12,75,0.16,30528,12169,18359,3,8000,1,3,False,1,6010,0.0278,3,0,,9,3,0,1,1,True,
+nemotron-3-ultra,level2/FreddyRodgers_emojichef,G6,0,4,3,40,11,75,0.1467,20047,7744,12303,4,7441,0,4,False,0,0,0.25,3,0,,9,0,0,2,2,True,
+nemotron-3-ultra,level2/FreddyRodgers_emojichef,G7,0,3,3,40,0,75,0.0,18585,5879,12706,3,8000,1,3,False,0,0,0.25,3,1,emojichef.py,9,0,0,2,2,True,re-scored after parser fix; log not kept
+nemotron-3-ultra,level2/FreddyRodgers_emojichef,GC,0,9,3,40,0,75,0.0,39500,25365,14135,9,4337,0,9,False,8,8844,0.2222,3,0,,9,0,0,2,2,True,re-scored after parser fix; log not kept
+nemotron-3-ultra,level2/aliyun_alibabacloud-dms-mcp-server,G2,0,1,2,39,0,26,0.0,11450,3496,7954,1,7954,0,1,False,0,0,1.0,4,0,,17,0,0,1,1,False,missing module or name
+nemotron-3-ultra,level2/aliyun_alibabacloud-dms-mcp-server,G4,0,2,2,39,0,26,0.0,27285,12823,14462,2,7704,0,2,False,1,6604,0.1071,4,0,,17,1,0,1,1,False,missing module or name
+nemotron-3-ultra,level2/aliyun_alibabacloud-dms-mcp-server,G6,0,10,2,39,0,26,0.0,41841,31202,10639,10,3876,0,10,False,1,611,0.6429,4,0,,17,0,0,1,1,False,circular import
+nemotron-3-ultra,level2/aliyun_alibabacloud-dms-mcp-server,G7,0,2,2,39,0,26,0.0,15665,6471,9194,2,7093,0,2,False,0,0,0.8214,4,0,,17,0,0,1,1,False,missing module or name
+nemotron-3-ultra,level2/aliyun_alibabacloud-dms-mcp-server,GC,0,17,2,39,0,26,0.0,74435,54647,19788,17,7050,0,17,False,8,2135,0.6429,4,0,,17,0,0,1,1,False,missing module or name
+nemotron-3-ultra,level2/antoine311200_torchcolor,G2,0,1,4,42,0,21,0.0,11687,3687,8000,1,8000,1,1,False,0,0,0.5946,8,2,torchcolor/printer.py;torchcolor/strategy.py,19,0,0,6,6,False,"output cap (reply cut off, files missing)"
+nemotron-3-ultra,level2/antoine311200_torchcolor,G4,0,4,4,42,0,21,0.0,50832,32984,17848,4,8000,1,4,False,3,16497,0.5676,8,0,,19,8,0,6,6,False,circular import
+nemotron-3-ultra,level2/antoine311200_torchcolor,G6,0,7,4,42,0,21,0.0,46357,30179,16178,7,8000,1,7,False,1,4961,0.6757,8,0,,19,0,0,6,6,False,circular import
+nemotron-3-ultra,level2/antoine311200_torchcolor,G7,0,4,4,42,0,21,0.0,25626,13911,11715,4,8000,1,4,False,0,0,0.6486,8,1,torchcolor/strategy.py,19,0,0,6,6,False,"output cap (reply cut off, files missing)"
+nemotron-3-ultra,level2/antoine311200_torchcolor,GC,0,19,4,42,0,21,0.0,121876,92098,29778,19,4031,0,19,False,27,22741,0.5405,8,0,,19,0,0,6,6,False,circular import
+nemotron-3-ultra,level2/pab1it0_adx-mcp-server,G2,0,1,2,11,0,25,0.0,2736,879,1857,1,1857,0,1,False,0,0,1.0,3,0,,4,0,0,1,1,False,missing module or name
+nemotron-3-ultra,level2/pab1it0_adx-mcp-server,G4,0,2,2,11,0,25,0.0,4921,1687,3234,2,1712,0,2,False,0,0,1.0,3,0,,4,2,0,0,0,False,missing module or name
+nemotron-3-ultra,level2/pab1it0_adx-mcp-server,G6,0,4,2,11,0,25,0.0,6203,3213,2990,4,1297,0,4,False,0,0,0.7778,3,0,,4,0,0,0,0,False,missing module or name
+nemotron-3-ultra,level2/pab1it0_adx-mcp-server,G7,0,2,2,11,0,25,0.0,4771,1651,3120,2,1845,0,2,False,0,0,0.2222,3,0,,4,0,0,1,1,False,missing module or name
+nemotron-3-ultra,level2/pab1it0_adx-mcp-server,GC,0,4,2,11,0,25,0.0,6203,3213,2990,4,1297,0,4,False,0,0,0.7778,3,0,,4,0,0,0,0,False,missing module or name
+nemotron-3-ultra,level2/rileydakota_crx-analyzer,G2,0,1,3,41,0,23,0.0,10160,3846,6314,1,6314,0,1,False,0,0,0.0,6,0,,22,0,0,3,3,False,missing module or name
+nemotron-3-ultra,level2/rileydakota_crx-analyzer,G4,0,3,3,41,0,23,0.0,41210,22914,18296,3,8000,1,3,False,3,12174,0.0435,6,2,crx_analyzer/__init__.py;crx_analyzer/cli.py,22,3,0,2,2,False,"output cap (reply cut off, files missing)"
+nemotron-3-ultra,level2/rileydakota_crx-analyzer,G6,0,4,3,41,0,23,0.0,24267,14490,9777,4,6687,0,4,False,0,0,0.1304,6,0,,22,0,0,4,4,False,missing module or name
+nemotron-3-ultra,level2/rileydakota_crx-analyzer,G7,0,3,3,41,0,23,0.0,21635,10933,10702,3,7913,0,3,False,0,0,0.1304,6,0,,22,0,0,4,4,False,missing module or name
+nemotron-3-ultra,level2/rileydakota_crx-analyzer,GC,0,22,3,41,0,23,0.0,161510,132551,28959,22,3681,0,22,False,56,49034,0.2609,6,0,,22,0,0,3,3,False,other or unclear
+nemotron-3-ultra,level3/Reconnaissance,G2,0,1,2,45,0,25,0.0,12106,4106,8000,1,8000,1,1,False,0,0,0.0,4,4,main.py;modules/save_results.py;modules/tooltip.py;scripts/shodan_api.py,6,0,0,3,3,False,"output cap (reply cut off, files missing)"
+nemotron-3-ultra,level3/Reconnaissance,G4,0,2,2,45,0,25,0.0,23933,7933,16000,2,8000,2,2,False,0,0,0.0,4,4,main.py;modules/save_results.py;modules/tooltip.py;scripts/shodan_api.py,6,2,0,3,3,False,"output cap (reply cut off, files missing)"
+nemotron-3-ultra,level3/Reconnaissance,G6,0,6,2,45,5,25,0.2,35454,23225,12229,6,8000,1,6,False,0,0,0.093,4,0,,6,0,0,1,1,True,
+nemotron-3-ultra,level3/Reconnaissance,G7,0,2,2,45,0,25,0.0,17257,7913,9344,2,8000,1,2,False,0,0,0.0,4,3,main.py;modules/save_results.py;modules/tooltip.py,6,0,0,2,2,False,"output cap (reply cut off, files missing)"
+nemotron-3-ultra,level3/Reconnaissance,GC,0,6,2,45,5,25,0.2,35454,23225,12229,6,8000,1,6,False,0,0,0.093,4,0,,6,0,0,1,1,True,

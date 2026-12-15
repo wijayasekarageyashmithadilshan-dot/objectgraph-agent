@@ -9,15 +9,25 @@ of the same duty graph; the orchestrator, prompts and token cap are identical.
   G6  Infomap partition of the same duty graph (Co-Coder's partitioner)
   G7  the criterion (average linkage + MQ, k*)
   G8  LLM Architect team (CodeTeam-style; built in pipeline.run_condition, needs a model call)
+
+Added for Experiment 3 (plan v1.13, Dec 2026 revision):
+  G4a class-atomic random team: whole classes (units) are dealt at random into
+      the same number of agents, with the same number of classes per agent as
+      the reference team, so no class is split (G4 splits classes, which can
+      raise cost on its own)
+  Hm  the criterion's own hierarchy cut at k* - 1 agents   (size sensitivity)
+  Hp  the criterion's own hierarchy cut at k* + 1 agents   (size sensitivity;
+      for k* = 1 this is the best two-agent split, the split alternative)
 """
 from __future__ import annotations
 
 import numpy as np
 from sklearn.metrics import adjusted_rand_score
 
-from .criterion import select_k
+from .criterion import select_k, all_cuts
 
 CONDITIONS = ["G2", "G4", "GC", "G6", "G7"]
+EXTRA = ["G4a", "Hm", "Hp"]          # Experiment 3 only; never change the original five
 DESCRIPTION = {
     "G2": "single agent",
     "G4": "random team, same sizes",
@@ -25,6 +35,9 @@ DESCRIPTION = {
     "G6": "Infomap team (Co-Coder-style)",
     "G7": "criterion team (ours)",
     "G8": "LLM Architect team (CodeTeam-style)",
+    "G4a": "class-atomic random team, same number of agents",
+    "Hm": "criterion hierarchy at k* - 1",
+    "Hp": "criterion hierarchy at k* + 1",
 }
 
 
@@ -69,6 +82,24 @@ def random_labels(reference: np.ndarray, avoid: list[np.ndarray], seed: int, tri
     return lab  # tiny graphs may have no different partition; caller records this
 
 
+def class_atomic_random(owner: list[str], reference: np.ndarray, seed: int,
+                        avoid: list[np.ndarray] = (), tries: int = 1000) -> np.ndarray:
+    """Deal whole classes at random into the reference team's groups, keeping the
+    number of classes per group; the reference team must not split a class."""
+    classes = sorted(set(owner))
+    cls_of = np.array([classes.index(o) for o in owner])
+    group_of_class = {c: int(reference[cls_of == c][0]) for c in range(len(classes))}
+    slots = np.array([group_of_class[c] for c in range(len(classes))])
+    rng = np.random.default_rng(seed)
+    lab = reference.copy()
+    for _ in range(tries):
+        perm = rng.permutation(slots)
+        lab = perm[cls_of]
+        if not any(same_partition(lab, x) for x in avoid):
+            return lab
+    return lab
+
+
 def build_conditions(graph, lam: float = 0.0, seed: int = 20261121) -> dict[str, dict]:
     n = graph.n
     k_star, g7, _ = select_k(graph.W, lam)
@@ -81,10 +112,16 @@ def build_conditions(graph, lam: float = 0.0, seed: int = 20261121) -> dict[str,
         "G6": infomap_labels(graph.W, seed),
     }
     out["G4"] = random_labels(ref, [g7, gc], seed)
+    cuts = all_cuts(graph.W)
+    out["Hm"] = cuts[max(k_star - 1, 1)]
+    out["Hp"] = cuts[min(k_star + 1, n)]
+    atomic_ref = g7 if k_star > 1 else out["Hp"]
+    out["G4a"] = class_atomic_random(graph.owner, atomic_ref, seed, [g7, atomic_ref] if k_star > 1 else [])
     res = {}
-    for name in CONDITIONS:
+    for name in CONDITIONS + EXTRA:
         lab = out[name]
-        dup = next((o for o in CONDITIONS if o != name and o in res and same_partition(lab, out[o])), None)
+        dup = next((o for o in CONDITIONS + EXTRA if o != name and o in res and same_partition(lab, out[o])), None)
         res[name] = {"labels": lab, "k": int(len(set(lab.tolist()))), "same_as": dup}
-    res["_meta"] = {"k_star": int(k_star), "random_reference": "G7" if k_star > 1 else "GC", "seed": seed}
+    res["_meta"] = {"k_star": int(k_star), "random_reference": "G7" if k_star > 1 else "GC",
+                    "atomic_reference": "G7" if k_star > 1 else "Hp", "seed": seed}
     return res

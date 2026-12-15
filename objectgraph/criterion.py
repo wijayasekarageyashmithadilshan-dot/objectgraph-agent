@@ -69,6 +69,8 @@ def expected_random_cut(W: np.ndarray, sizes: list[int]) -> float:
     sum_i N_i (N_i - 1) / (n (n - 1))."""
     n = W.shape[0]
     total = W.sum() / 2
+    if n < 2 or total == 0:          # a single duty or an edgeless graph cannot be cut
+        return 0.0
     p_in = sum(s * (s - 1) for s in sizes) / (n * (n - 1))
     return float(total * (1 - p_in))
 

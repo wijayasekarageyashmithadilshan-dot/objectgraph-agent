@@ -1,0 +1,17 @@
+benchmark,project,duties,best_hierarchy_mq,best_any_partition_mq,gap
+DevBench,cpp/area_calculation,7,0.326531,0.326531,0.0
+DevBench,javascript/listen-now-frontend,4,0.375,0.375,0.0
+DevBench,javascript/login-registration,8,0.444444,0.447917,0.003472
+DevBench,python/ArXiv_digest,7,0.857143,0.857143,0.0
+DevBench,python/Hybrid_Images,6,0.833333,0.833333,0.0
+DevBench,python/chakin,4,0.46875,0.46875,0.0
+DevBench,python/geotext,4,0.375,0.375,0.0
+DevBench,python/particle-swarm-optimization,5,0.48,0.48,0.0
+DevBench,python/readtime,6,0.833333,0.833333,0.0
+RealBench,level1/joseph-crowley_directory-to-markdown,3,0.666667,0.666667,0.0
+RealBench,level1/avict18_speedtester,2,0.5,0.5,0.0
+RealBench,level1/KellerJordan_Muon,3,0.25,0.25,0.0
+RealBench,level1/mahmudnibir__HiddenMessage,9,0.888889,0.888889,0.0
+RealBench,level1/rpfilomeno_crystalwire,8,0.65625,0.65625,0.0
+RealBench,level3/muhammadibrahim,8,0.65625,0.65625,0.0
+RealBench,level3/langchain_mcp_tools,7,0.408163,0.408163,0.0
