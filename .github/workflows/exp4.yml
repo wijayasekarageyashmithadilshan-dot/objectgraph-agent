@@ -10,6 +10,11 @@ name: Experiment 4 (contract-first teams, v1.15)
 
 on:
   workflow_dispatch:
+    inputs:
+      only_task:
+        description: "Run only this task (e.g. level2/FreddyRodgers_emojichef); leave empty for all"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -42,7 +47,12 @@ jobs:
         run: |
           /tmp/main/bin/python scripts/select_exp3_eval.py --data "$DATA" --python /usr/bin/python3 \
               --per-project-env --block experiment_4 --out results/experiment_4 | tee /tmp/select.log
-          echo "matrix=$(grep '^MATRIX=' /tmp/select.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          M=$(grep '^MATRIX=' /tmp/select.log | cut -d= -f2-)
+          if [ -n "${{ inputs.only_task }}" ]; then
+            echo "$M" | grep -q "\"${{ inputs.only_task }}\"" || { echo "only_task is not an eligible task"; exit 1; }
+            M="[\"${{ inputs.only_task }}\"]"
+          fi
+          echo "matrix=$M" >> "$GITHUB_OUTPUT"
       - name: Keep only the development and selected projects
         run: |
           /tmp/main/bin/python - <<'EOF'

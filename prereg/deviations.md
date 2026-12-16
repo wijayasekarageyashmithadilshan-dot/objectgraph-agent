@@ -175,3 +175,13 @@ tasks) was run before with other models and, for two tasks, with G2 and G7 in th
 but never with a contract. The contract builder, conditions, analysis script and workflow were committed before
 the tag. A zero-call harness check on emojichef reproduced the reference score in all 12 runs (G2, G2c, G7, G7c).
 scripts/diagnose_exp3.py was refactored into an importable function; its output on Experiment 3 is byte-identical.
+
+## 2026-12-16 — Experiment 4: test-runner safeguards and rerun of one task
+In the Experiment 4 run (49819827300) the emojichef task job ended with "The hosted runner lost communication
+with the server" after 50 minutes of model runs, most likely because a generated program flooded output or
+memory during its tests (pytest output was held in memory and no memory limit applied). The test runner now
+writes pytest output to a file, limits the test process to 10 GB of address space and 256 MB per written file,
+kills the whole process group at the time limit, and removes API keys and other secrets from the test
+environment. These limits only stop runaway programs; emojichef's reference code still passes 75 of 75 tests.
+Only the failed task is run again (workflow input only_task) with the same plan (prereg-v1.15) and model; the
+14 completed tasks are not re-run, and their results are merged with the rerun before the registered analysis.

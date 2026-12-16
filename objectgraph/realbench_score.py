@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -67,6 +68,24 @@ def _count(xml_path: Path) -> dict:
             "skipped": vals.count("skipped"), "total": len(vals), "cases": cases}
 
 
+MEMORY_LIMIT = 10 * 1024 ** 3       # bytes of address space for the test process (runaway generated code)
+OUTPUT_LIMIT = 256 * 1024 ** 2      # largest file the test process may write
+
+
+def _secret(name: str) -> bool:
+    n = name.upper()
+    return any(s in n for s in ("KEY", "TOKEN", "SECRET", "PASSWORD", "ENDPOINT", "CREDENTIAL")) or n.startswith("AZURE_")
+
+
+def _limits() -> None:
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (MEMORY_LIMIT, MEMORY_LIMIT))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (OUTPUT_LIMIT, OUTPUT_LIMIT))
+    except (ImportError, ValueError, OSError):
+        pass
+
+
 def run_tests(project: Path, candidate: dict[str, str] | None = None, python: str = sys.executable,
               timeout_per_test: int = 60, timeout_total: int = 900) -> dict:
     """``candidate`` maps relative paths to code. ``None`` scores the reference code."""
@@ -85,16 +104,30 @@ def run_tests(project: Path, candidate: dict[str, str] | None = None, python: st
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text(code, encoding="utf-8")
         xml = Path(tmp) / "junit.xml"
-        env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(work), str(work / "src")]),
+        env = {k: v for k, v in os.environ.items() if not _secret(k)}     # generated code never sees API keys
+        env.update(PYTHONPATH=os.pathsep.join([str(work), str(work / "src")]),
                    MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1")
         env.pop("DISPLAY", None)
         cmd = [python, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--timeout={timeout_per_test}",
                f"--junitxml={xml}", *test_files(project)]
-        try:
-            proc = subprocess.run(cmd, cwd=work, env=env, capture_output=True, text=True, timeout=timeout_total)
-            tail = (proc.stdout + proc.stderr)[-2000:]
-        except subprocess.TimeoutExpired:
-            tail = "TIMEOUT"
+        out = Path(tmp) / "pytest_output.txt"            # written to disk, not held in memory
+        with open(out, "wb") as fh:
+            proc = subprocess.Popen(cmd, cwd=work, env=env, stdout=fh, stderr=subprocess.STDOUT,
+                                    preexec_fn=_limits, start_new_session=True)
+            try:
+                proc.wait(timeout=timeout_total)
+                timed_out = False
+            except subprocess.TimeoutExpired:
+                timed_out = True
+            finally:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)     # also stops anything the tests started
+                except (ProcessLookupError, PermissionError):
+                    pass
+                proc.wait()
+        with open(out, "rb") as fh:
+            fh.seek(max(0, out.stat().st_size - 2000))
+            tail = "TIMEOUT" if timed_out else fh.read().decode("utf-8", "replace")
         res = _count(xml)
         res["log_tail"] = tail
         return res
