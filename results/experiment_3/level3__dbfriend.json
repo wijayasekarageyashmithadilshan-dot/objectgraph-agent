@@ -1,0 +1,450 @@
+{
+  "task": "level3/dbfriend",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.14",
+  "git": {
+    "commit": "91718671dd89d98ab78876d60ab40c753d154671",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 21,
+  "rows": [
+    {
+      "project": "level3/dbfriend",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6570,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 4376,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5734,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 3540,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 21,
+      "pass_rate": 0.2381,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6581,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 4387,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 22.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 9135,
+      "architect_tokens": 0,
+      "input_tokens": 4233,
+      "output_tokens": 4902,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 22.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 8209,
+      "architect_tokens": 0,
+      "input_tokens": 4233,
+      "output_tokens": 3976,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 21,
+      "pass_rate": 0.2381,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 22.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 9044,
+      "architect_tokens": 0,
+      "input_tokens": 4233,
+      "output_tokens": 4811,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 4,
+      "reference_passed": 21,
+      "pass_rate": 0.1905,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6570,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 4376,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 5734,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 3540,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 21,
+      "pass_rate": 0.2381,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6581,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 4387,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6570,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 4376,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 5734,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 3540,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 21,
+      "pass_rate": 0.2381,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6581,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 4387,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 8617,
+      "architect_tokens": 2047,
+      "input_tokens": 2194,
+      "output_tokens": 4376,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 7781,
+      "architect_tokens": 2047,
+      "input_tokens": 2194,
+      "output_tokens": 3540,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 21,
+      "pass_rate": 0.2381,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 8628,
+      "architect_tokens": 2047,
+      "input_tokens": 2194,
+      "output_tokens": 4387,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

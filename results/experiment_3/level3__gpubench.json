@@ -1,0 +1,450 @@
+{
+  "task": "level3/gpubench",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.14",
+  "git": {
+    "commit": "91718671dd89d98ab78876d60ab40c753d154671",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 17,
+  "rows": [
+    {
+      "project": "level3/gpubench",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 13183,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8297,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 3,
+      "reference_passed": 17,
+      "pass_rate": 0.1765,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 13253,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8367,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 17,
+      "pass_rate": 0.2941,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 13831,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8945,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 17,
+      "pass_rate": 0.3529,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 29.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 17438,
+      "architect_tokens": 0,
+      "input_tokens": 9494,
+      "output_tokens": 7944,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 3,
+      "reference_passed": 17,
+      "pass_rate": 0.1765,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 29.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 17829,
+      "architect_tokens": 0,
+      "input_tokens": 9494,
+      "output_tokens": 8335,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 17,
+      "pass_rate": 0.0,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 29.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 18119,
+      "architect_tokens": 0,
+      "input_tokens": 9494,
+      "output_tokens": 8625,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 17,
+      "pass_rate": 0.0,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 13183,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8297,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 3,
+      "reference_passed": 17,
+      "pass_rate": 0.1765,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 13253,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8367,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 17,
+      "pass_rate": 0.2941,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 13831,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8945,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 17,
+      "pass_rate": 0.3529,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 13183,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8297,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 3,
+      "reference_passed": 17,
+      "pass_rate": 0.1765,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 13253,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8367,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 17,
+      "pass_rate": 0.2941,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 13831,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8945,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 17,
+      "pass_rate": 0.3529,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 17798,
+      "architect_tokens": 4615,
+      "input_tokens": 4886,
+      "output_tokens": 8297,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 3,
+      "reference_passed": 17,
+      "pass_rate": 0.1765,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 17868,
+      "architect_tokens": 4615,
+      "input_tokens": 4886,
+      "output_tokens": 8367,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 17,
+      "pass_rate": 0.2941,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 18446,
+      "architect_tokens": 4615,
+      "input_tokens": 4886,
+      "output_tokens": 8945,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 17,
+      "pass_rate": 0.3529,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

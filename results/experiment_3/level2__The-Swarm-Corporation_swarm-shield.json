@@ -1,0 +1,480 @@
+{
+  "task": "level2/The-Swarm-Corporation_swarm-shield",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.14",
+  "git": {
+    "commit": "91718671dd89d98ab78876d60ab40c753d154671",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 11,
+  "rows": [
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4754,
+      "architect_tokens": 0,
+      "input_tokens": 1454,
+      "output_tokens": 3300,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4741,
+      "architect_tokens": 0,
+      "input_tokens": 1454,
+      "output_tokens": 3287,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 11,
+      "pass_rate": 0.0,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5026,
+      "architect_tokens": 0,
+      "input_tokens": 1454,
+      "output_tokens": 3572,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6290,
+      "architect_tokens": 0,
+      "input_tokens": 2777,
+      "output_tokens": 3513,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 11,
+      "pass_rate": 0.0,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6250,
+      "architect_tokens": 0,
+      "input_tokens": 2777,
+      "output_tokens": 3473,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 11,
+      "pass_rate": 0.0,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6278,
+      "architect_tokens": 0,
+      "input_tokens": 2777,
+      "output_tokens": 3501,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6382,
+      "architect_tokens": 0,
+      "input_tokens": 2777,
+      "output_tokens": 3605,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6250,
+      "architect_tokens": 0,
+      "input_tokens": 2777,
+      "output_tokens": 3473,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 11,
+      "pass_rate": 0.0,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6199,
+      "architect_tokens": 0,
+      "input_tokens": 2777,
+      "output_tokens": 3422,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 11,
+      "pass_rate": 0.0,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 3,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7836,
+      "architect_tokens": 0,
+      "input_tokens": 4103,
+      "output_tokens": 3733,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 1,
+      "k": 3,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 8043,
+      "architect_tokens": 0,
+      "input_tokens": 4103,
+      "output_tokens": 3940,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 11,
+      "pass_rate": 0.0,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 2,
+      "k": 3,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7745,
+      "architect_tokens": 0,
+      "input_tokens": 4103,
+      "output_tokens": 3642,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6166,
+      "architect_tokens": 1412,
+      "input_tokens": 1454,
+      "output_tokens": 3300,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6162,
+      "architect_tokens": 1421,
+      "input_tokens": 1454,
+      "output_tokens": 3287,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 11,
+      "pass_rate": 0.0,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6378,
+      "architect_tokens": 1352,
+      "input_tokens": 1454,
+      "output_tokens": 3572,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

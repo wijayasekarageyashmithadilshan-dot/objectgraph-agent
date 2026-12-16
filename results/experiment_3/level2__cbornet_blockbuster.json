@@ -1,0 +1,480 @@
+{
+  "task": "level2/cbornet_blockbuster",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.14",
+  "git": {
+    "commit": "91718671dd89d98ab78876d60ab40c753d154671",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 57,
+  "rows": [
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5458,
+      "architect_tokens": 0,
+      "input_tokens": 2028,
+      "output_tokens": 3430,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.381,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 57,
+      "pass_rate": 0.1579,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5189,
+      "architect_tokens": 0,
+      "input_tokens": 2028,
+      "output_tokens": 3161,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4886,
+      "architect_tokens": 0,
+      "input_tokens": 2028,
+      "output_tokens": 2858,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6675,
+      "architect_tokens": 0,
+      "input_tokens": 3859,
+      "output_tokens": 2816,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7282,
+      "architect_tokens": 0,
+      "input_tokens": 3859,
+      "output_tokens": 3423,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 7,
+      "reference_passed": 57,
+      "pass_rate": 0.1228,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6527,
+      "architect_tokens": 0,
+      "input_tokens": 3859,
+      "output_tokens": 2668,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.381,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 1.5,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7058,
+      "architect_tokens": 0,
+      "input_tokens": 4064,
+      "output_tokens": 2994,
+      "messages": 1,
+      "message_tokens": 235,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 1.5,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7390,
+      "architect_tokens": 0,
+      "input_tokens": 4063,
+      "output_tokens": 3327,
+      "messages": 1,
+      "message_tokens": 231,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 18.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 8000,
+      "architect_tokens": 0,
+      "input_tokens": 4618,
+      "output_tokens": 3382,
+      "messages": 1,
+      "message_tokens": 911,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 5,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 18.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 14618,
+      "architect_tokens": 0,
+      "input_tokens": 10787,
+      "output_tokens": 3831,
+      "messages": 4,
+      "message_tokens": 1753,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 1,
+      "k": 5,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 18.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 14480,
+      "architect_tokens": 0,
+      "input_tokens": 10544,
+      "output_tokens": 3936,
+      "messages": 4,
+      "message_tokens": 1342,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 2,
+      "k": 5,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 18.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 14699,
+      "architect_tokens": 0,
+      "input_tokens": 10457,
+      "output_tokens": 4242,
+      "messages": 4,
+      "message_tokens": 1217,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": "Hp",
+      "design_vs_gold": null,
+      "tokens": 8650,
+      "architect_tokens": 1975,
+      "input_tokens": 3859,
+      "output_tokens": 2816,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 7141,
+      "architect_tokens": 1952,
+      "input_tokens": 2028,
+      "output_tokens": 3161,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6813,
+      "architect_tokens": 1927,
+      "input_tokens": 2028,
+      "output_tokens": 2858,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

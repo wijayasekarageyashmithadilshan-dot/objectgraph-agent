@@ -1,0 +1,450 @@
+{
+  "task": "level1/joseph-crowley_directory-to-markdown",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.14",
+  "git": {
+    "commit": "91718671dd89d98ab78876d60ab40c753d154671",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 15,
+  "rows": [
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 2122,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 925,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 2171,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 974,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 2260,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 1063,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 2.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 3619,
+      "architect_tokens": 0,
+      "input_tokens": 2403,
+      "output_tokens": 1216,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 2.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 3485,
+      "architect_tokens": 0,
+      "input_tokens": 2403,
+      "output_tokens": 1082,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 2.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 3762,
+      "architect_tokens": 0,
+      "input_tokens": 2403,
+      "output_tokens": 1359,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2122,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 925,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2171,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 974,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2260,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 1063,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2122,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 925,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2171,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 974,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2260,
+      "architect_tokens": 0,
+      "input_tokens": 1197,
+      "output_tokens": 1063,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 3334,
+      "architect_tokens": 1212,
+      "input_tokens": 1197,
+      "output_tokens": 925,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 3383,
+      "architect_tokens": 1212,
+      "input_tokens": 1197,
+      "output_tokens": 974,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    },
+    {
+      "project": "level1/joseph-crowley_directory-to-markdown",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 3,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 3472,
+      "architect_tokens": 1212,
+      "input_tokens": 1197,
+      "output_tokens": 1063,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "files_written": [
+        "directory_to_markdown.py"
+      ],
+      "source_files_expected": [
+        "directory_to_markdown.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

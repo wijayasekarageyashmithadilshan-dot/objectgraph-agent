@@ -1,0 +1,63 @@
+{
+  "runs": 336,
+  "by_category": {
+    "integration": 58,
+    "partial": 186,
+    "all_tests_fail": 58,
+    "test_interface": 20,
+    "code_error": 13,
+    "missing_files": 1
+  },
+  "by_team_size": {
+    "k=1": {
+      "runs": 159,
+      "mean_pass": 0.307,
+      "zero_pass_share": 0.352,
+      "integration_share": 0.094,
+      "categories": {
+        "integration": 15,
+        "all_tests_fail": 29,
+        "test_interface": 12,
+        "partial": 103
+      }
+    },
+    "k=2-3": {
+      "runs": 123,
+      "mean_pass": 0.314,
+      "zero_pass_share": 0.447,
+      "integration_share": 0.146,
+      "categories": {
+        "integration": 18,
+        "all_tests_fail": 23,
+        "test_interface": 6,
+        "partial": 68,
+        "code_error": 7,
+        "missing_files": 1
+      }
+    },
+    "k=4-6": {
+      "runs": 21,
+      "mean_pass": 0.183,
+      "zero_pass_share": 0.571,
+      "integration_share": 0.429,
+      "categories": {
+        "partial": 9,
+        "integration": 9,
+        "code_error": 3
+      }
+    },
+    "k=7-8": {
+      "runs": 33,
+      "mean_pass": 0.116,
+      "zero_pass_share": 0.818,
+      "integration_share": 0.485,
+      "categories": {
+        "partial": 6,
+        "integration": 16,
+        "all_tests_fail": 6,
+        "code_error": 3,
+        "test_interface": 2
+      }
+    }
+  }
+}

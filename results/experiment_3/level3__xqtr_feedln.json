@@ -1,0 +1,624 @@
+{
+  "task": "level3/xqtr_feedln",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.14",
+  "git": {
+    "commit": "91718671dd89d98ab78876d60ab40c753d154671",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 3,
+  "rows": [
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4148,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2597,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 3,
+      "pass_rate": 0.3333,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4178,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2627,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4153,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2602,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G7",
+      "description": "criterion team (ours)",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 5875,
+      "architect_tokens": 0,
+      "input_tokens": 3014,
+      "output_tokens": 2861,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G7",
+      "description": "criterion team (ours)",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 5715,
+      "architect_tokens": 0,
+      "input_tokens": 3014,
+      "output_tokens": 2701,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G7",
+      "description": "criterion team (ours)",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 5663,
+      "architect_tokens": 0,
+      "input_tokens": 3014,
+      "output_tokens": 2649,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 3,
+      "pass_rate": 0.3333,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 5875,
+      "architect_tokens": 0,
+      "input_tokens": 3014,
+      "output_tokens": 2861,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 5715,
+      "architect_tokens": 0,
+      "input_tokens": 3014,
+      "output_tokens": 2701,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 5663,
+      "architect_tokens": 0,
+      "input_tokens": 3014,
+      "output_tokens": 2649,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 3,
+      "pass_rate": 0.3333,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G4",
+      "description": "random team, same sizes",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 24.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5798,
+      "architect_tokens": 0,
+      "input_tokens": 3032,
+      "output_tokens": 2766,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G4",
+      "description": "random team, same sizes",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 24.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5768,
+      "architect_tokens": 0,
+      "input_tokens": 3032,
+      "output_tokens": 2736,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.9375,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 3,
+      "pass_rate": 0.0,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G4",
+      "description": "random team, same sizes",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 24.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6185,
+      "architect_tokens": 0,
+      "input_tokens": 3032,
+      "output_tokens": 3153,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 3,
+      "pass_rate": 0.0,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "Hm",
+      "description": "criterion hierarchy at k* - 1",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 4148,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2597,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 3,
+      "pass_rate": 0.3333,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "Hm",
+      "description": "criterion hierarchy at k* - 1",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 4178,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2627,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "Hm",
+      "description": "criterion hierarchy at k* - 1",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 4153,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2602,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 3,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 12.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7329,
+      "architect_tokens": 0,
+      "input_tokens": 4492,
+      "output_tokens": 2837,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 3,
+      "pass_rate": 0.0,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 3,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 12.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7797,
+      "architect_tokens": 0,
+      "input_tokens": 4492,
+      "output_tokens": 3305,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 3,
+      "pass_rate": 0.0,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 3,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 12.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7464,
+      "architect_tokens": 0,
+      "input_tokens": 4492,
+      "output_tokens": 2972,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 3,
+      "pass_rate": 0.0,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 5659,
+      "architect_tokens": 1511,
+      "input_tokens": 1551,
+      "output_tokens": 2597,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 3,
+      "pass_rate": 0.3333,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 5692,
+      "architect_tokens": 1514,
+      "input_tokens": 1551,
+      "output_tokens": 2627,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 5661,
+      "architect_tokens": 1508,
+      "input_tokens": 1551,
+      "output_tokens": 2602,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

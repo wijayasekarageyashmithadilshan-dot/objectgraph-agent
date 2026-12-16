@@ -1,0 +1,3 @@
+branca==0.8.2
+folium==1.0.0
+xyzservices==2026.9.1

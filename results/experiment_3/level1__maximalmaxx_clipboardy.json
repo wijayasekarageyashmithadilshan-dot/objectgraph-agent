@@ -1,0 +1,450 @@
+{
+  "task": "level1/maximalmaxx_clipboardy",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.14",
+  "git": {
+    "commit": "91718671dd89d98ab78876d60ab40c753d154671",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 7,
+  "rows": [
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6784,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4825,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6129,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4170,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6206,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4247,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 23.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7803,
+      "architect_tokens": 0,
+      "input_tokens": 3731,
+      "output_tokens": 4072,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 23.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7717,
+      "architect_tokens": 0,
+      "input_tokens": 3731,
+      "output_tokens": 3986,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 23.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7798,
+      "architect_tokens": 0,
+      "input_tokens": 3731,
+      "output_tokens": 4067,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 3,
+      "reference_passed": 7,
+      "pass_rate": 0.4286,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6784,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4825,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6129,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4170,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6206,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4247,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6784,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4825,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6129,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4170,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 6206,
+      "architect_tokens": 0,
+      "input_tokens": 1959,
+      "output_tokens": 4247,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 8562,
+      "architect_tokens": 1778,
+      "input_tokens": 1959,
+      "output_tokens": 4825,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 7907,
+      "architect_tokens": 1778,
+      "input_tokens": 1959,
+      "output_tokens": 4170,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 7984,
+      "architect_tokens": 1778,
+      "input_tokens": 1959,
+      "output_tokens": 4247,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

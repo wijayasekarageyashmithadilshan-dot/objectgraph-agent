@@ -1,0 +1,450 @@
+{
+  "task": "level1/avict18_speedtester",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.14",
+  "git": {
+    "commit": "91718671dd89d98ab78876d60ab40c753d154671",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 4,
+  "rows": [
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 1763,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 938,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 1687,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 862,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 1652,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 827,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 1.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 3118,
+      "architect_tokens": 0,
+      "input_tokens": 1674,
+      "output_tokens": 1444,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 1.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 2787,
+      "architect_tokens": 0,
+      "input_tokens": 1674,
+      "output_tokens": 1113,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 1.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 2736,
+      "architect_tokens": 0,
+      "input_tokens": 1674,
+      "output_tokens": 1062,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 1763,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 938,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 1687,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 862,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G4a",
+      "description": "class-atomic random team, same number of agents",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 1652,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 827,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 1763,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 938,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 1687,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 862,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "GC",
+      "description": "one agent per class",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 1652,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 827,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2620,
+      "architect_tokens": 857,
+      "input_tokens": 825,
+      "output_tokens": 938,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2544,
+      "architect_tokens": 857,
+      "input_tokens": 825,
+      "output_tokens": 862,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G8",
+      "description": "LLM Architect team (CodeTeam-style)",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": "G2",
+      "design_vs_gold": null,
+      "tokens": 2509,
+      "architect_tokens": 857,
+      "input_tokens": 825,
+      "output_tokens": 827,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}
