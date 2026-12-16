@@ -70,7 +70,7 @@ out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 with open(out / "diagnosis.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
-def band(k): return "k=1" if k == 1 else "k=2-3" if k <= 3 else "k=4-6" if k <= 6 else "k=7-8"
+def band(k): return "k=1" if k == 1 else "k=2-3" if k <= 3 else "k=4-6" if k <= 6 else "k=7-9"
 by_band = defaultdict(list)
 for r in rows: by_band[band(r["k"])].append(r)
 summary = {"runs": len(rows), "by_category": dict(Counter(r["category"] for r in rows)), "by_team_size": {}}

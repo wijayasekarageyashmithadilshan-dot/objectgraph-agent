@@ -1,0 +1,6 @@
+{
+ "provider_calls": 733,
+ "input_tokens": 3380575,
+ "output_tokens": 1018497,
+ "note": "tokens actually sent to the provider (cache files of the v1.14 run, including the development gate)"
+}

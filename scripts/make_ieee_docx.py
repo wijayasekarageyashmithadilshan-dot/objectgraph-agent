@@ -282,12 +282,12 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
         "1) A formulation of pre-execution team sizing as cutting a design-derived {i:duty graph}, in which a single agent is a legitimate answer, with exact conventions for degenerate designs (Section III).",
         "2) A deterministic heuristic that takes the best cut of one average-linkage hierarchy by modularization quality (MQ), with an optional per-agent penalty, a closed-form expected cut for random teams of equal sizes, and measured runtimes (Section IV).",
         "3) A structural study on all {N:NProjects} DevBench and 61 RealBench designs that compares the rule with simpler policies: a class-level hierarchy, connected components, one agent per class, Infomap, Louvain and a single agent (Section V).",
-        "4) Pre-registered agent experiments on DevBench and RealBench with three models and two model families on RealBench, with a zero-call harness check, a run ledger, paired effects with intervals, a failure taxonomy and a zero-call replay that separates structural from model-driven token differences (Sections VI and VII).",
-        "5) A pre-registered confirmatory study, registered before any of its calls, that separates grouping from team size on fresh projects in both strata (Section VIII).",
+        "4) Pre-registered agent experiments on DevBench and RealBench with three models, with a zero-call harness check, a run ledger, paired effects with intervals and a zero-call replay that separates structural from model-driven token differences (Sections VI and VII).",
+        "5) A confirmatory study on 20 fresh projects, registered before any of its calls, with per-project test environments and three runs per condition, that separates the decision to split from the choice of size and grouping, and a failure analysis that explains why large teams fail (Section VIII).",
         "6) Released code, pre-registration history and cached model responses, from which every table can be rebuilt without calling a model (Appendix A).",
     ]:
         d.p(t)
-    d.p("{bi:Findings in brief:} Three statements are supported. First, on these benchmarks the rule groups whole classes, and a class-level version of the same hierarchy chooses the same team for all DevBench and 56 of 61 RealBench designs; Infomap can also choose a single agent. Second, at equal team sizes the rule’s teams used fewer tokens than duty-level random teams on every project with both models (median 27% and 41% fewer), but 1.6 and 1.9 times as many as a single agent, and part of the saving arises because those random teams split classes. Third, no correctness advantage was found: the mean pass-rate difference against random teams was +0.02 (95% interval −0.03 to 0.08) with the first model and −0.05 (−0.13 to 0.00) with the second. Whether the rule’s choice of size improves the cost–correctness trade-off is the question of the registered study in Section VIII.")
+    d.p("{bi:Findings in brief:} The rule is useful for one decision and not for the other. When it recommends a single agent, a single agent is the better choice: in the registered study one agent passed more tests than the best two-agent split on 9 of 14 projects and fewer on 1 (Holm-adjusted p = 0.024), with 31% fewer tokens. When it recommends a team, the team is not better than one agent: on 6 team projects it passed fewer tests at about three times the tokens, as in the earlier experiments with two other model families, and teams of seven to nine agents mostly failed because separately written modules did not fit together. Structurally, the rule groups whole classes and agrees with a class-level hierarchy on all but five of 83 designs. The rule is therefore a cheap no-split detector; deciding how far to split needs a model of coordination cost that design coupling alone does not provide.")
 
     d.h1("Related Work")
     d.h2("Hand-designed and model-designed teams")
@@ -345,7 +345,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.h2("Data and pre-set choices")
     d.p("DevBench {cite:li2024devbench}, also released as DevEval, provides {N:NProjects} software projects in Python, C++, Java and JavaScript, each with a product requirements document, a UML class diagram, an architecture design and executable tests. The study uses commit {N:DevBenchCommit}. All {N:NProjects} class diagrams parse, and the designs range from {N:DutyMin} to {N:DutyMax} duties. The weights are {i:w}{sub:in} = 1, {i:w}{sub:str} = 0.5, {i:w}{sub:weak} = 0.25 and {i:w}{sub:sig} = 0.5, with λ = 0 and {N:Draws} random teams per project (seed {N:Seed}). These values were fixed before any agent run, and no language model is called in this section. The analysis runs in Python {N:PythonVersion} with NumPy {N:NumpyVersion}.", first=True)
     d.h2("When to split")
-    d.p(f"The criterion recommends a single agent for {{N:NSingle}} projects: {single_list} (duty counts in parentheses). For the remaining {{N:NMulti}} it recommends teams of {{N:KMin}} to {{N:KMax}} agents (Table @@T:devbench@@, which also compares each team with one agent per class, denoted GC): {{N:NMultiPython}} Python, {{N:NMultiCpp}} C++, {{N:NMultiJava}} Java and {{N:NMultiJS}} JavaScript projects. Whether the single-agent recommendations are {{i:correct}} is an empirical question; the pilot covers three such projects and the registered study in Section VIII tests it on fresh ones.", first=True)
+    d.p(f"The criterion recommends a single agent for {{N:NSingle}} projects: {single_list} (duty counts in parentheses). For the remaining {{N:NMulti}} it recommends teams of {{N:KMin}} to {{N:KMax}} agents (Table @@T:devbench@@, which also compares each team with one agent per class, denoted GC): {{N:NMultiPython}} Python, {{N:NMultiCpp}} C++, {{N:NMultiJava}} Java and {{N:NMultiJS}} JavaScript projects. Whether the single-agent recommendations are {{i:correct}} is an empirical question; the pilot covers three such projects, and the registered study in Section VIII confirms them on 14 fresh ones.", first=True)
 
     # Table I spans both columns
     d.section_break(2)
@@ -399,9 +399,9 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.p("Table @@T:status@@ gives the status of every hypothesis after the experiments reported here; the original wording is kept above.")
     d.table("Status of the Pre-Registered Hypotheses",
             ["Hypothesis", "Status", "Evidence"],
-            [["H1: criterion team passes more tests than G4 and GC", "Not supported", "Pilot: ties on all projects. RealBench: 2 wins, 2 losses, 5 ties (p = 0.44) and 0 wins, 2 losses, 6 ties (Tables @@T:exp2@@, @@T:exp2b@@)"],
+            [["H1: criterion team passes more tests than G4 and GC", "Not supported", "Pilot: ties on all projects. RealBench: 2 wins, 2 losses, 5 ties (p = 0.44) and 0 wins, 2 losses, 6 ties (Tables @@T:exp2@@, @@T:exp2b@@). Experiment 3: 2 wins, 3 losses against G4 (Table @@T:exp3@@)"],
              ["H2: cut weight predicts messages", "Untestable; withdrawn", "Hand-overs follow the dependency edges by construction, so the correlation would be circular"],
-             ["H3: split decision agrees with the better choice", "Partly examined", "Pilot: on 3 projects with k* = 1, a single agent was as correct as every split team; k* > 1 not tested; registered in Section VIII"],
+             ["H3: split decision agrees with the better choice", "Supported for k* = 1 only", "Experiment 3: when k* = 1, one agent beat the best split (9 wins, 1 loss; Holm p = 0.024); when k* > 1, the team did not beat one agent (2 wins, 3 losses)"],
              ["H4: extracted designs", "Not run", "Untested"],
              ["Experiment 2 cost: tokens G7/G4 ≤ 1.10", "Met descriptively", "Median ratios 0.73 and 0.59; partly structural (Section VII-E)"]],
             [1900, 950, 2150], size=14, key="status")
@@ -471,8 +471,20 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.p(REV["rean3"])
 
     d.h1("Registered Confirmatory Study (Experiment 3)")
-    for i, t in enumerate(REV["exp3"]):
+    d.h2("Design")
+    for i, t in enumerate(REV["exp3"][:4]):
         d.p(t, first=(i == 0))
+    d.h2("Results")
+    d.p(REV["exp3"][4].replace("{bi:Results:} ", ""), first=True)
+    d.section_break(2)
+    d.table("Experiment 3: Registered Comparisons on 20 Fresh RealBench Projects",
+            ["Stratum", "Comparison (A − B)", "Projects", "Wins / losses", "Mean pass difference [90% CI]", "Median token ratio A / B [95% CI]", "Holm p"],
+            REV["exp3_rows"], [700, 1900, 650, 750, 1650, 1700, 650], size=14, key="exp3",
+            notes="Model gpt-6-luna; three runs per condition, averaged within project. Policy: one agent when k* = 1, the criterion’s team when k* > 1. Holm correction over the four registered superiority tests; other rows are reported without a test. Source: results/experiment_3/summary.json.")
+    d.section_break(1)
+    d.figure(ROOT / "paper/figures_docx/fig_exp3.png", REV["exp3_fig_caption"], width_in=3.45, key="exp3fig")
+    d.h2("Why large teams failed")
+    d.p(REV["exp3_diag"].replace("{bi:Why large teams failed (exploratory, not registered):} every", "This analysis is exploratory and was not registered. Every"), first=True)
 
     d.h1("Discussion")
     d.h2("What the structural results do and do not show")
@@ -483,8 +495,10 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.h2("What Experiment 2 shows")
     d.p(REV["discussion"], first=True)
     d.p(E2["h2_note"])
+    d.h2("What Experiment 3 shows")
+    d.p(REV["exp3_discussion"], first=True)
     d.h2("Threats to validity")
-    d.p("{i:Internal validity:} At temperature 0, repeated runs of the same team were usually identical, so repeats are not independent and the project is the unit of analysis; Experiment 2b ran each condition once, and identical teams receive identical prompts and cached responses. {i:Construct validity:} correctness is measured with DevBench’s own tests and traceability with duty comments, which may undercount duties implemented without a comment. {i:External validity:} DevBench projects are small (at most {N:DutyMax} duties) and use gold designs written together with the reference code, and RealBench diagrams are extracted from existing code; the results therefore concern sizing before code generation given a supplied design, not designs produced before any implementation, and H4 was not run. Agent results are for Python only; the other languages enter the structural study only. Unlike Co-Coder and CodeTeam, the orchestrator has no test-driven repair loop, so absolute pass rates are not comparable with theirs. {i:Conclusion validity:} Experiments 2 and 2b have 9 and 8 projects, well below the roughly 36 that the power analysis gives for H1, and several projects score zero in every condition; non-significance is not evidence of equal correctness, so intervals are reported (Table @@T:paired@@). Requirement sets of the kind used by NOMAD {cite:giannouris2025nomad} remain future work. " + AG["threat_extra"] + " " + E2["threat"], first=True)
+    d.p("{i:Internal validity:} In Experiments 2 and 2b, at temperature 0, repeated runs of the same team were usually identical, so repeats are not independent; Experiment 2b ran each condition once. In Experiment 3 the deployment did not accept a temperature, so runs are samples at the model’s default setting; identical teams of one condition were run three times and averaged, and the project is the unit of analysis throughout. During Experiment 3 the per-task token ceiling counted only the most recent run; no run reached its own 200,000-token cap, so no result was affected (prereg/deviations.md). {i:Construct validity:} correctness is measured with DevBench’s own tests and traceability with duty comments, which may undercount duties implemented without a comment. {i:External validity:} DevBench projects are small (at most {N:DutyMax} duties) and use gold designs written together with the reference code, and RealBench diagrams are extracted from existing code; the results therefore concern sizing before code generation given a supplied design, not designs produced before any implementation, and H4 was not run. Agent results are for Python only; the other languages enter the structural study only. Unlike Co-Coder and CodeTeam, the orchestrator has no test-driven repair loop, so absolute pass rates are not comparable with theirs. {i:Conclusion validity:} Experiments 2 and 2b have 9 and 8 projects, well below the roughly 36 that the power analysis gives for H1; Experiment 3 has 14 single-agent but only 6 team projects, because the team stratum was exhausted, and 3 of its projects score zero in every condition. Its one significant result is a registered test; the failure analysis is exploratory, and team size is confounded with project size except within the two largest designs; non-significance is not evidence of equal correctness, so intervals are reported (Table @@T:paired@@). Requirement sets of the kind used by NOMAD {cite:giannouris2025nomad} remain future work. " + AG["threat_extra"] + " " + E2["threat"], first=True)
     d.h2("Weights and contamination")
     d.p("Edge weights are set by hand. The 81-setting grid shows that {i:k}* is stable in most settings but not all, so both the default and the full grid are reported and nothing is tuned on test projects. DevBench and RealBench are public and may appear in model training data. Comparing conditions with each other controls for memorization only if it affects them equally, which cannot be guaranteed because each agent sees a different part of the design. DevBench and RealBench are preprints; both are used only as data (designs, requirements and tests), their reference code was run against their own tests before any agent run and only tasks that pass were used, and no claim from either paper is relied on.", first=True)
 
@@ -493,7 +507,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
 
     d.h1("Appendix A", numbered=False)
     d.h1("Reproducibility", numbered=False)
-    d.p("The cached re-analysis (Section VII-E) is generated by scripts/reanalyse_cached.py, the comparison with simpler policies by scripts/structural_alternatives.py, and Experiment 3 is analysed by scripts/analyse_exp3.py, which was written before any of its calls. Every number in Sections V and VI is generated by scripts/make_paper_assets.py from results/structural.json and results/reference_tests.json, and every number in Section VII by scripts/make_exp2_assets.py from results/experiment_2/ and results/realbench_table.csv. The command bash reproduce.sh fetches DevBench at commit {N:DevBenchCommit}, runs the unit tests and regenerates all results, and two runs in the authors’ environment give byte-identical output; this has not yet been reproduced by an independent person. Agent runs store every prompt and response with its hash, so the agent tables can be rebuilt from the cache without calling any model. The pre-registration file and its version-control tag are part of the released code. Every domain model is validated before sizing: it must declare at least one class with methods, and every relationship must connect declared classes; a design extracted by an LLM that fails these checks is returned to the model with the list of problems, for up to two repairs. Mermaid class diagrams are parsed with a tolerant parser; overloaded methods are merged into one duty, relations to classes that are only mentioned (library types) are ignored, and duplicate relation declarations count once.", first=True)
+    d.p("The cached re-analysis (Section VII-E) is generated by scripts/reanalyse_cached.py, the comparison with simpler policies by scripts/structural_alternatives.py, and Experiment 3 is analysed by scripts/analyse_exp3.py, which was written before any of its calls; its failure analysis and figure are produced by scripts/diagnose_exp3.py and scripts/make_exp3_figure.py from the saved runs. Every number in Sections V and VI is generated by scripts/make_paper_assets.py from results/structural.json and results/reference_tests.json, and every number in Section VII by scripts/make_exp2_assets.py from results/experiment_2/ and results/realbench_table.csv. The command bash reproduce.sh fetches DevBench at commit {N:DevBenchCommit}, runs the unit tests and regenerates all results, and two runs in the authors’ environment give byte-identical output; this has not yet been reproduced by an independent person. Agent runs store every prompt and response with its hash, so the agent tables can be rebuilt from the cache without calling any model. The pre-registration file and its version-control tag are part of the released code. Every domain model is validated before sizing: it must declare at least one class with methods, and every relationship must connect declared classes; a design extracted by an LLM that fails these checks is returned to the model with the list of problems, for up to two repairs. Mermaid class diagrams are parsed with a tolerant parser; overloaded methods are merged into one duty, relations to classes that are only mentioned (library types) are ignored, and duplicate relation declarations count once.", first=True)
     rr = []
     for r in REFT:
         name = r["project"].split("/")[1]
@@ -510,7 +524,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             notes="Fresh virtual environment per project; coverage flags removed. TextCNN needs a model download that this build environment blocks; on Google Colab its reference code passes 5 of 13 tests, so it is excluded from the pilot.")
 
     d.h1("Data and Code Availability", numbered=False)
-    d.p("All code, the pre-registration file with its dated amendments and release tags (prereg-v1 to prereg-v1.13), prompts, cached model responses, generated tables and figures are available at https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent. Running bash reproduce.sh regenerates every structural result, and the agent tables can be rebuilt offline from the cached responses. DevBench is publicly available and is used at commit {N:DevBenchCommit}. RealBench has no licence that permits redistribution, so the repository contains only project names, counts and results; the script that downloads RealBench is included.", first=True)
+    d.p("All code, the pre-registration file with its dated amendments and release tags (prereg-v1 to prereg-v1.14), prompts, cached model responses, generated tables and figures are available at https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent. Running bash reproduce.sh regenerates every structural result, and the agent tables can be rebuilt offline from the cached responses. DevBench is publicly available and is used at commit {N:DevBenchCommit}. RealBench has no licence that permits redistribution, so the repository contains only project names, counts and results; the script that downloads RealBench is included.", first=True)
     d.h1("Ethics Statement", numbered=False)
     d.p("This study did not involve human participants, animals or personal data. All generated code was executed only in isolated sandboxes.", first=True)
     d.h1("Conflict of Interest", numbered=False)
@@ -549,7 +563,7 @@ def build(template: Path, out: Path) -> None:
     front.append(paras[0])   # date of publication line (filled by IEEE)
     front.append(paras[1].replace("ACCESS.2024.Doi Number", "ACCESS.2026.Doi Number") if "Doi Number" in paras[1] else paras[1])
     front.append('<w:p><w:pPr><w:pStyle w:val="PaperTitle"/></w:pPr>' + runs(
-        "ObjectGraph-Agent: Design-Conditioned Sizing of Large Language Model Coding-Agent Teams and Its Cost–Correctness Trade-Offs") + "</w:p>")
+        "When Is One Coding Agent Enough? A Pre-Registered Study of Design-Conditioned Team Sizing for Large Language Model Agents") + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="AU"/><w:spacing w:after="0"/></w:pPr>' + runs(
         "Yashmitha Dilshan{sup:1}, Achala Aponso{sup:2}, (Member, IEEE), and Maninda Edirisooriya{sup:1}") + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="PI"/><w:spacing w:after="0"/><w:ind w:firstLine="0"/></w:pPr>' + runs(
@@ -632,7 +646,7 @@ def build(template: Path, out: Path) -> None:
     core = tmp / "docProps/core.xml"
     if core.exists():
         c = core.read_text(encoding="utf-8")
-        c = re.sub(r"<dc:title>.*?</dc:title>", "<dc:title>ObjectGraph-Agent: Compiling Validated Domain Models Into Traceable and Complexity-Adaptive LLM Agent Architectures</dc:title>", c)
+        c = re.sub(r"<dc:title>.*?</dc:title>", "<dc:title>When Is One Coding Agent Enough? A Pre-Registered Study of Design-Conditioned Team Sizing for Large Language Model Agents</dc:title>", c)
         c = re.sub(r"<dc:creator>.*?</dc:creator>", "<dc:creator>Yashmitha Dilshan</dc:creator>", c)
         core.write_text(c, encoding="utf-8")
 

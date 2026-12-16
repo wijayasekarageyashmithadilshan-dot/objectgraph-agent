@@ -153,13 +153,107 @@
  "rean2": "Random teams split classes: G4 assigns duties at random, so it split at least one class in every project (9 of 9 and 8 of 8; 27 of 94 classes with the first model), whereas the criterion, one agent per class and Infomap never did. A split class makes two agents receive and rewrite the same class, which costs tokens whatever the model does. A zero-call replay separates the two effects: when every agent returns its share of the reference code (so output is fixed), the criterion’s teams still cost a median 0.90 of the random teams’ tokens on the six replayable tasks, against 0.72 with the model. On the two largest designs nearly all of the saving is structural (alibaba-dms-mcp 0.606 replayed against 0.575 with the model; torchcolor 0.516 against 0.501); on the small designs the model wrote less output for the criterion’s teams (median output ratio 0.66). The confirmatory study therefore uses a class-atomic random control (Section VIII). Fig. @@F:pareto@@ plots pass rate against tokens for every project.",
  "pareto_caption": "Pass rate against tokens per run for every RealBench project and condition (project means), with DeepSeek V4.1 Flash (left) and Nemotron 3 Ultra (right). Points at zero are failed projects.",
  "rean3": "With the first model, 51 of the 77 runs that passed no test failed on a missing module or name, 11 were cut off at the output cap with files missing, and the rest failed on circular imports, interface mismatches or unclear causes (results/reanalysis/failures.csv). Missing names usually come from tests that call helpers absent from the design, which no partition can fix. The cap was hit by 6 of 27 single-agent runs and 5 of 27 criterion-team runs with the first model, and by 3 of 8 and 3 of 8 with the second, so a per-call cap also limits a single agent that must write the whole project in one reply. 3 of 9 and 4 of 8 projects scored zero in every condition; they are kept in every analysis.",
+ "exp3_numbers": {
+  "q4_diff": 0.1364,
+  "q4_wins": 9,
+  "q4_losses": 1,
+  "q4_holm": 0.0236,
+  "q4_saving": 0.31
+ },
  "exp3": [
-  "Experiments 2 and 2b compare grouping at a fixed size, use only projects on which the criterion splits, and use a random control that splits classes. A confirmatory study was therefore registered before any of its model calls (plan amendment v1.13, release tag prereg-v1.13). Its results are not part of this version of the article; the design is reported here so that the analysis can be checked against it.",
-  "{bi:Projects:} all RealBench projects not used before, split into a single-agent stratum (k* = 1) and a team stratum (2 ≤ k* ≤ 8, at most 120 duties, a token-budget limit), are ordered by a seeded shuffle with difficulty levels interleaved; in that order, a project is kept if its reference code passes at least one of its own tests and empty code passes none, and every eligible project is used (at most 14 per stratum). The full selection flow is reported. Two previously used projects serve only as a development gate for the larger output cap of 16,000 tokens per call, and are never pooled.",
-  "{bi:Conditions:} in the team stratum, the single agent (G2), the criterion’s team (G7), class-atomic random teams with the same number of agents and classes per agent (G4a), duty-level random teams as before (G4), the criterion’s own hierarchy at k* − 1 and k* + 1, and a one-call LLM architect (G8). In the single-agent stratum, G2 against the best two-agent split, class-atomic random two-agent teams, one agent per class and G8. Each random condition draws three independent teams; deterministic conditions run once, because repeats at temperature 0 are not independent.",
-  "{bi:Decision rules:} grouping is judged efficient if the median token ratio of G7 to G4a is at most 0.85 with a 95% upper bound below 1 and the 90% interval of the pass-rate difference lies above −0.10; splitting is judged useful only if G7 passes more tests than G2 with a 90% interval above zero; the criterion’s sizing policy is compared with the single agent and with the architect across both strata. Intervals are project bootstraps, exact sign-flip tests are secondary with Holm correction, and p > 0.05 is never read as parity (scripts/analyse_exp3.py, written before any call)."
+  "Experiments 2 and 2b compare grouping at a fixed size, use only projects on which the criterion splits, and use a random control that splits classes. A confirmatory study was therefore registered before any of its model calls. Its first run (plan v1.13) kept only 5 of 34 candidate projects, because most reference implementations could not be tested in one shared environment, and identical teams gave very different scores between runs; it is reported in the repository as underpowered and not analysed further. Amendment v1.14 was registered before any further call (release tag prereg-v1.14): each project is tested in its own environment built from its declared requirements, every condition runs three times, and the model is gpt-6-luna on Azure OpenAI with reasoning effort low and 16,000 completion tokens per call. Questions, margins, decision rules and the analysis script were unchanged.",
+  "{bi:Projects:} all RealBench projects not used before, split into a single-agent stratum (k* = 1) and a team stratum (2 ≤ k* ≤ 8, at most 120 duties), are ordered by a seeded shuffle with difficulty levels interleaved; in that order, a project is kept if its reference code passes at least one of its own tests and empty code passes none, up to 14 per stratum. Of 34 candidates, 14 single-agent and 6 team projects were kept, 11 were excluded (no tests shipped, or the reference passed no test in its own environment) and 3 were not checked because the single-agent stratum was full; the team stratum was exhausted. Two earlier projects served only as a development gate for the output cap and are not pooled.",
+  "{bi:Conditions:} in the team stratum, the single agent (G2), the criterion’s team (G7), class-atomic random teams with the same number of agents and classes per agent (G4a), duty-level random teams as before (G4), the criterion’s own hierarchy at k* − 1 (Hm) and k* + 1 (Hp), and a one-call LLM architect (G8). In the single-agent stratum, G2 against the best two-agent split (Hp), class-atomic random two-agent teams (G4a), one agent per class (GC) and G8. Random conditions draw three independent teams; the other conditions run three times. The deployment did not accept a temperature, so the model’s default sampling was used and recorded with every call; runs are averaged within project, which is the unit of analysis.",
+  "{bi:Decision rules:} grouping is judged efficient if the median token ratio of G7 to G4a is at most 0.85 with a 95% upper bound below 1 and the 90% interval of the pass-rate difference lies above −0.10; splitting is judged useful only if G7 passes more tests than G2 with a 90% interval above zero; in the single-agent stratum, G2 is judged non-inferior to each split if the 90% interval lies above −0.10. Intervals are project bootstraps; exact one-sided sign-flip tests are secondary, with Holm correction across the four registered superiority tests, and p > 0.05 is never read as parity (scripts/analyse_exp3.py, written before any call).",
+  "{bi:Results:} Table @@T:exp3@@ and Fig. @@F:exp3fig@@ give every registered comparison. Three single-agent projects scored zero in every condition and are kept, as registered. {i:Not splitting when k* = 1 is confirmed.} On the 14 single-agent projects, one agent passed more tests than the best two-agent split on 9 projects and fewer on 1 (mean difference +0.136 [0.042, 0.253]; Holm-adjusted p = 0.024) with a median 31% fewer tokens, and it was non-inferior to class-atomic random splits and to one agent per class. {i:Splitting when k* > 1 did not pay.} On the 6 team projects, the criterion’s team passed fewer tests than one agent (mean difference −0.131 [−0.267, 0.003]) at a median 3.1 times its tokens, so the registered condition for useful splitting was not met. {i:Grouping:} against class-atomic random teams of the same sizes, G7 won 3 projects and lost 0 (mean difference +0.101 [0.020, 0.192]; Holm-adjusted p = 0.38), but used the same tokens (median ratio 1.00), so the registered efficiency condition was not met; of the three ties, two are projects on which the criterion’s team is one agent per class and so coincides with every class-atomic draw, and the third is the largest design, on which both passed no test. {i:Against the architect:} over all 20 projects the criterion’s policy used a median 28% fewer tokens than G8 but was not shown non-inferior in correctness (mean difference −0.062 [−0.150, 0.009]). Adjacent sizes (Hm, Hp) gave no consistent direction; the intervals are wide. In total 733 calls sent 3.4 million input and 1.0 million output tokens."
  ],
- "discussion": "Three results hold within the limits above. First, against random teams of the same sizes, the criterion’s teams used fewer tokens on every project with both models, but Section VII-E shows that part of this is structural, because duty-level random teams split classes; the class-atomic control in Section VIII tests the rest. Second, compared with a single agent, every team cost more tokens and none passed more tests, so on these small projects splitting did not pay. Third, very large teams can fail badly—with the first model one agent per class passed nothing on 7 of 9 projects—but this did not recur with the second model, and team size is confounded with project size. Correctness differences could not be established in either direction: with 4 non-tied projects even 4 wins of 4 would give p = 0.0625, the intervals are wide, and 3 of 9 and 4 of 8 projects scored zero in every condition.",
- "conclusion": "Before coordinating LLM agents, one must decide whether to split the work and into how many parts. This article gave a deterministic, design-conditioned rule for that decision, with exact conventions, a closed-form random baseline and measured cost, and studied it on 22 DevBench and 61 RealBench designs and in pre-registered agent experiments with three models. On these benchmarks the rule groups whole classes and is close to a class-level hierarchy; Infomap often agrees, including on single-agent designs. Its teams used fewer tokens than random teams of the same sizes, partly because those split classes, but more than a single agent, and no correctness advantage was found. These are bounded, largely negative findings. The registered confirmatory study tests on fresh projects whether the rule’s choice of size, not only its grouping, improves the cost–correctness trade-off against a single agent and an LLM architect. Future work will add designs written from requirements and a test-driven repair loop.",
- "abstract": "Multi-agent systems built on large language models (LLMs) increasingly write software, yet the number of agents and the work each owns are usually fixed by hand, proposed by a model or found by costly search. This article presents ObjectGraph-Agent, a deterministic heuristic that sizes a coding-agent team from a supplied Unified Modeling Language (UML) class diagram before code generation. It builds a weighted graph of the design’s duties, cuts an average-linkage hierarchy at the size that maximizes modularization quality, which may be a single agent, and gives a closed-form expected cut for random teams of equal sizes. On 22 DevBench and 61 RealBench designs, the rule chose one agent for 11 and 20 projects, never split a class, and matched a class-level hierarchy on all but five designs. In pre-registered agent experiments on RealBench with two model families, its teams did not pass more tests than random teams of the same sizes (2 wins and 2 losses on 9 projects, p = 0.44; 0 wins and 2 losses on 8). They used a median 27% and 41% fewer tokens than those random teams, partly because the random teams split classes, but 1.6 to 1.9 times the tokens of a single agent. A confirmatory study on fresh projects, registered before any call, separates grouping from team size with class-atomic random teams, adjacent sizes and an LLM architect."
+ "exp3_rows": [
+  [
+   "Single",
+   "G2 − Hp (best 2-agent split)",
+   "14",
+   "9/1",
+   "+0.136 [0.042, 0.253]",
+   "0.69 [0.63, 0.76]",
+   "0.024"
+  ],
+  [
+   "Single",
+   "G2 − G4a (class-atomic random)",
+   "14",
+   "5/1",
+   "+0.079 [0.005, 0.158]",
+   "1.00 [0.68, 1.00]",
+   "–"
+  ],
+  [
+   "Single",
+   "G2 − GC (one per class)",
+   "14",
+   "3/2",
+   "+0.096 [−0.002, 0.219]",
+   "1.00 [0.60, 1.00]",
+   "–"
+  ],
+  [
+   "Team",
+   "G7 − G4a (class-atomic random)",
+   "6",
+   "3/0",
+   "+0.101 [0.020, 0.192]",
+   "1.00 [0.93, 1.03]",
+   "0.38"
+  ],
+  [
+   "Team",
+   "G7 − G4 (duty-level random)",
+   "6",
+   "2/3",
+   "+0.055 [−0.062, 0.173]",
+   "0.91 [0.78, 1.00]",
+   "–"
+  ],
+  [
+   "Team",
+   "G7 − G2 (one agent)",
+   "6",
+   "2/3",
+   "−0.131 [−0.267, 0.003]",
+   "3.08 [1.47, 5.50]",
+   "–"
+  ],
+  [
+   "Team",
+   "G7 − G8 (LLM architect)",
+   "6",
+   "2/3",
+   "−0.217 [−0.470, 0.020]",
+   "1.14 [0.67, 1.71]",
+   "–"
+  ],
+  [
+   "All",
+   "Policy − G2",
+   "20",
+   "2/3",
+   "−0.039 [−0.088, 0.003]",
+   "1.00 [1.00, 1.19]",
+   "1.00"
+  ],
+  [
+   "All",
+   "Policy − G8",
+   "20",
+   "4/3",
+   "−0.062 [−0.150, 0.009]",
+   "0.72 [0.67, 0.78]",
+   "1.00"
+  ]
+ ],
+ "exp3_fig_caption": "Experiment 3. (a) Registered comparisons: mean difference in pass rate with 90% project-bootstrap interval; the dashed line is the −0.10 non-inferiority margin. (b) Share of runs, over all conditions and projects, that passed no test, by number of agents; orange marks runs in which the generated modules did not fit together (exploratory).",
+ "exp3_diag": "{bi:Why large teams failed (exploratory, not registered):} every run was classified from its saved test log (scripts/diagnose_exp3.py, no model calls). The share of runs that passed no test rose with the number of agents: 35% with one agent, 45% with two or three, 57% with four to six and 82% with seven to nine (33 runs). The rise is mostly integration failure, in which separately written modules do not fit together (one module imports a name that its owner never defined, a circular import, or mixed import styles), so no test can even be collected: 9%, 15%, 43% and 48% of runs in the same bands. Team size is confounded with project size across projects, so the two largest designs were examined separately. There, large teams were all-or-nothing: of 30 runs with seven to nine agents, whether formed by the criterion, at random or class by class, 25 passed no test, while the 5 whose modules fitted together passed 62%–84% of the reference tests; the architect’s teams of three to six agents passed 74–86% and one agent 29% and 64%. The failure is therefore one of coordination rather than capability: the design graph measures coupling in the design, not the cost of agreeing on interfaces, which grows with every additional owner.",
+ "exp3_discussion": "The registered study gives one confirmed positive result and one clear negative one. The criterion is useful as a {i:no-split detector}: when it says one agent is enough, one agent is at least as correct as any two-agent split and cheaper, and this held after correction for multiple tests. When it recommends a team, the team is not better than one agent, and the largest teams fail by integration. The rule therefore answers {i:whether} to split better than {i:how much} to split. Two directions follow directly from the failure analysis: a per-agent coordination penalty (the rule’s optional λ, here fixed at 0 and not tuned on these projects) and shared interface contracts written before the agents start. Both must be tested on fresh projects.",
+ "discussion": "Three results hold within the limits above. First, against random teams of the same sizes, the criterion’s teams used fewer tokens on every project with both models, but Section VII-E shows that part of this is structural, because duty-level random teams split classes; against the class-atomic control in Section VIII the saving disappears (median ratio 1.00). Second, compared with a single agent, every team cost more tokens and none passed more tests, so on these small projects splitting did not pay. Third, very large teams can fail badly—with the first model one agent per class passed nothing on 7 of 9 projects—but this did not recur with the second model, and team size is confounded with project size. Correctness differences could not be established in either direction: with 4 non-tied projects even 4 wins of 4 would give p = 0.0625, the intervals are wide, and 3 of 9 and 4 of 8 projects scored zero in every condition.",
+ "conclusion": "Before coordinating LLM agents, one must decide whether to split the work and into how many parts. This article gave a deterministic, design-conditioned rule for that decision, with exact conventions, a closed-form random baseline and measured cost, and studied it on 22 DevBench and 61 RealBench designs and in four pre-registered agent experiments with four models. On these benchmarks the rule groups whole classes and is close to a class-level hierarchy. In the registered confirmatory study on 20 fresh projects, its single-agent recommendations were confirmed: one agent beat the best two-agent split on 9 of 14 projects, lost on 1, and used 31% fewer tokens. Its team recommendations were not: teams did not beat one agent, and teams of seven to nine agents mostly failed because their modules did not fit together. The practical message is that a cheap structural check can tell when one coding agent is enough, and that splitting beyond a few agents needs explicit interface coordination. Future work will test a coordination penalty and interface contracts on fresh projects, designs written from requirements, a repair loop and further models.",
+ "abstract": "Multi-agent systems built on large language models (LLMs) increasingly write software, yet whether to use one agent or several, and how many, is usually decided by hand or by costly search. We study a cheap alternative: ObjectGraph-Agent, a deterministic rule that sizes a coding-agent team from a supplied Unified Modeling Language (UML) class diagram before any code is generated. It builds a weighted graph of the design’s duties and cuts an average-linkage hierarchy at the size that maximizes modularization quality, which may be a single agent. On 22 DevBench and 61 RealBench designs the rule ran in under a second, never split a class and chose one agent for 11 and 20 designs. In a confirmatory study on 20 fresh RealBench projects, registered before any model call and run three times per condition, its single-agent recommendations held: one agent passed more tests than the best two-agent split on 9 of 14 projects and fewer on 1 (mean +0.14; Holm-adjusted p = 0.024) with 31% fewer tokens. Its team recommendations did not: on 6 team projects, teams passed fewer tests than one agent (mean −0.13) at 3.1 times the tokens, and 82% of runs with seven to nine agents passed no test, mostly because separately written modules did not fit together. Earlier pre-registered experiments with two model families agree. The rule is a useful no-split detector, not a team designer."
 }
