@@ -141,8 +141,8 @@ def main() -> None:
             print(f"{t}: k*={k_task} -> {'team' if k_task > 1 else 'single'} stratum, {len(plan_runs)} runs")
         ceiling = e2.get("task_token_ceiling")
         for rid, c in plan_runs:
-            if ceiling and llm.usage.fresh_total >= ceiling:
-                print(f"{t}: token ceiling {ceiling} reached ({llm.usage.fresh_total} new tokens); "
+            if ceiling and llm.job_fresh_input + llm.job_fresh_output >= ceiling:
+                print(f"{t}: token ceiling {ceiling} reached ({llm.job_fresh_input + llm.job_fresh_output} new tokens); "
                       f"remaining runs skipped and reported as not run")
                 failed.append({"condition": c, "run_id": rid, "error": "task token ceiling reached; not run"})
                 continue
@@ -172,7 +172,7 @@ def main() -> None:
                 rows.append(s)
                 print(f"{t} {c} run{rid}: k={s['k']} pass={s['pass_rate']} ({sc['passed']}/{ref[t]['passed']}) "
                       f"tokens={s.get('tokens')}" + (f" (same team as {s['same_as']})" if s["same_as"] else ""))
-        print(f"{t}: new tokens sent this job = {llm.usage.fresh_input_tokens} in + {llm.usage.fresh_output_tokens} out")
+        print(f"{t}: new tokens sent this job = {llm.job_fresh_input} in + {llm.job_fresh_output} out")
         path = res / f"{t.replace('/', '__')}.json"
         old = json.loads(path.read_text())["rows"] if path.exists() else []
         keep = [r for r in old if (r["condition"], r["run_id"]) not in {(x["condition"], x["run_id"]) for x in rows}]

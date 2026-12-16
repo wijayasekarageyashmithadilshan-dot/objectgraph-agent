@@ -151,3 +151,9 @@ effort low, 16,000 completion tokens, temperature 0 sent and recorded if rejecte
 unchanged. The v1.13 results are moved to results/experiment_3_v113 and stay reported. A zero-call
 harness check with a per-project environment reproduced the reference score in all 21 runs of
 emojichef.
+
+## 2026-12-16 — Task token ceiling counted only the last run (found during the v1.14 run)
+The pipeline replaces `llm.usage` for every run, so the per-task ceiling and the "new tokens sent this
+job" line saw only the most recent run. In the v1.14 run (started 09:19 UTC) the ceiling therefore could
+not stop a task; each run was still capped at 200,000 tokens. Measurement is unaffected (per-run tokens
+are recorded separately). Fixed for later runs with a job-level counter that is never reset.

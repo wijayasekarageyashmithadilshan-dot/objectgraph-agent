@@ -94,7 +94,9 @@ class LLM:
             self.params["reasoning_enabled"] = bool(reasoning_enabled)
         self.offline = offline
         self.token_budget = token_budget
-        self.usage = Usage()
+        self.usage = Usage()               # per-run usage (the pipeline replaces it for every run)
+        self.job_fresh_input = 0           # tokens actually sent to the provider over the whole job;
+        self.job_fresh_output = 0          # never reset, used for the task token ceiling
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.cache_file = self.cache_dir / f"{provider}__{model.replace('/', '--').replace(':', '-')}.jsonl"
@@ -136,6 +138,8 @@ class LLM:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         self._cache[k] = rec
         self.usage.add(tag, inp, out, cached=False)
+        self.job_fresh_input += inp
+        self.job_fresh_output += out
         return text
 
     def _call_provider(self, system: str, user: str) -> tuple[str, int, int, str]:
