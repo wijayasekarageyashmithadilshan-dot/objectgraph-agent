@@ -20,12 +20,12 @@ rows = [("Q4_G2_vs_Hp", "One agent − best 2-agent split"),
         ("Q1_G7_vs_G4", "Criterion team − duty-level random"),
         ("Q2_team_G7_vs_G2", "Criterion team − one agent"),
         ("Q2_team_G7_vs_G8", "Criterion team − LLM architect")]
-fig, (ax, bx) = plt.subplots(2, 1, figsize=(3.45, 5.0), gridspec_kw={"height_ratios": [1.45, 1]})
-ys = [10.6, 9.3, 8.0, 5.4, 4.1, 2.8, 1.5]
+fig, (ax, bx) = plt.subplots(2, 1, figsize=(3.45, 4.6), gridspec_kw={"height_ratios": [1.75, 1]})
+ys = [12.0, 10.5, 9.0, 6.0, 4.5, 3.0, 1.5]
 for (k, lab), y in zip(rows, ys):
     q = S[k]
     lo, hi = q["pass_diff_ci90"]
-    ax.text(-0.5, y + 0.42, f"{lab} (n = {q['projects']})", ha="left", va="center", fontsize=6.6, color=INK, zorder=3,
+    ax.text(-0.5, y + 0.62, f"{lab} (n = {q['projects']})", ha="left", va="center", fontsize=6.6, color=INK, zorder=3,
             bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     ax.plot([lo, hi], [y, y], color=BLUE, lw=2, solid_capstyle="round")
     ax.plot(q["mean_pass_diff"], y, "o", ms=5, color=BLUE, mec="white", mew=1)
@@ -33,12 +33,12 @@ for (k, lab), y in zip(rows, ys):
         ax.text(hi + 0.02, y, "Holm p = 0.024", va="center", fontsize=6.4, color=INK)
 ax.axvline(0, color=MUTED, lw=0.8)
 ax.axvline(-0.10, color=MUTED, lw=0.8, ls=(0, (3, 2)))
-ax.text(-0.11, 0.55, "−0.10\nmargin", ha="right", va="center", fontsize=6.0, color=MUTED)
-ax.text(-0.5, 11.75, "Single-agent stratum (k* = 1)", fontsize=6.6, color=MUTED, style="italic", fontweight="bold", zorder=3,
+ax.text(-0.11, 0.55, "−0.10 margin", ha="right", va="center", fontsize=6.0, color=MUTED)
+ax.text(-0.5, 13.45, "Single-agent stratum (k* = 1)", fontsize=6.6, color=MUTED, style="italic", fontweight="bold", zorder=3,
         bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
-ax.text(-0.5, 6.55, "Team stratum (k* > 1)", fontsize=6.6, color=MUTED, style="italic", fontweight="bold", zorder=3,
+ax.text(-0.5, 7.45, "Team stratum (k* > 1)", fontsize=6.6, color=MUTED, style="italic", fontweight="bold", zorder=3,
         bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
-ax.set_xlim(-0.5, 0.44); ax.set_ylim(0.0, 12.2); ax.set_yticks([])
+ax.set_xlim(-0.5, 0.44); ax.set_ylim(0.0, 13.9); ax.set_yticks([])
 ax.set_xlabel("Difference in pass rate (mean, 90% bootstrap interval)")
 for s_ in ("top", "right", "left"): ax.spines[s_].set_visible(False)
 ax.set_title("(a) Registered comparisons", loc="left", fontsize=7.5, color=INK)
