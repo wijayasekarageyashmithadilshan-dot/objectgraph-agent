@@ -60,8 +60,14 @@ def main() -> None:
                 if a.per_project_env:
                     (a.out / "envs").mkdir(parents=True, exist_ok=True)
                     tag = t.replace("/", "__")
-                    py = build_env(d, Path("/tmp/venvs") / tag, freeze_out=a.out / "envs" / f"{tag}.txt")
-                    env_rep = json.loads((Path("/tmp/venvs") / tag / "env_report.json").read_text())
+                    try:
+                        py = build_env(d, Path("/tmp/venvs") / tag, freeze_out=a.out / "envs" / f"{tag}.txt")
+                        env_rep = json.loads((Path("/tmp/venvs") / tag / "env_report.json").read_text())
+                    except Exception as ex:          # one project's setup must not stop the selection
+                        reason = f"environment could not be built ({type(ex).__name__}: {str(ex)[:120]})"
+                        flow["excluded"].append({"task": t, "stratum": stratum, "reason": reason})
+                        print(f"{t}: excluded ({reason})", flush=True)
+                        continue
                 r = run_tests(d, None, python=py)
                 e = run_tests(d, {}, python=py)
                 reference[t] = {"passed": r["passed"], "failed": r["failed"], "errors": r["errors"],

@@ -26,6 +26,20 @@ CONSTRAINTS = Path(__file__).resolve().parent / "realbench_test_requirements.txt
 SKIP = re.compile(r"^\s*(-e\b|--editable|\.|file:|/|\.\.?/)|^\s*-r\s|^\s*--?(index|extra-index|find-links|trusted-host)")
 
 
+
+def read_text_any(f):
+    """Read a text file whatever its encoding (some projects ship UTF-16 requirements files)."""
+    b = f.read_bytes()
+    if b[:2] in (b"\xff\xfe", b"\xfe\xff") or b"\x00" in b[:200]:
+        for enc in ("utf-16", "utf-16-le", "utf-16-be"):
+            try:
+                t = b.decode(enc)
+                if "\x00" not in t:
+                    return t
+            except UnicodeDecodeError:
+                pass
+    return b.decode("utf-8", errors="ignore").replace("\x00", "")
+
 def _clean(reqs: list[str], own_names: set[str]) -> list[str]:
     out = []
     for r in reqs:
@@ -56,7 +70,7 @@ def imported_packages(project: Path) -> list[str]:
     names = set()
     for f in root.rglob("*.py"):
         try:
-            tree = ast.parse(f.read_text(errors="ignore"))
+            tree = ast.parse(read_text_any(f))
         except SyntaxError:
             continue
         for n in ast.walk(tree):
@@ -79,12 +93,12 @@ def declared_dependencies(project: Path) -> tuple[list[str], list[str]]:
             continue
         if "dev" in f.name or "test" in f.name or "doc" in f.name:
             continue
-        reqs += f.read_text(errors="ignore").splitlines()
+        reqs += read_text_any(f).splitlines()
         sources.append(str(f.relative_to(project)))
     pp = root / "pyproject.toml"
     if pp.exists():
         try:
-            data = tomllib.loads(pp.read_text(errors="ignore"))
+            data = tomllib.loads(read_text_any(pp))
             proj = data.get("project", {})
             if proj.get("name"):
                 own.add(proj["name"].lower().replace("_", "-"))
@@ -99,7 +113,7 @@ def declared_dependencies(project: Path) -> tuple[list[str], list[str]]:
     sp = root / "setup.py"
     if sp.exists():
         try:
-            tree = ast.parse(sp.read_text(errors="ignore"))
+            tree = ast.parse(read_text_any(sp))
             for node in ast.walk(tree):
                 if isinstance(node, ast.keyword) and node.arg == "install_requires":
                     reqs += [x for x in ast.literal_eval(node.value) if isinstance(x, str)]
