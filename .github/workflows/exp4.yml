@@ -1,0 +1,182 @@
+# Experiment 4 (plan v1.15, contract-first teams) on GitHub's servers - no laptop needed.
+# Start it from the Actions tab: "Experiment 4 (contract-first teams, v1.15)" -> Run workflow.
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
+#   AZURE_OPENAI_API_KEY   the key
+#   AZURE_OPENAI_ENDPOINT  https://<resource>.openai.azure.com/openai/v1/
+# Jobs: select (no model calls: per-project environments + registered eligibility rule)
+#       -> dev (one tiny test call, then the development gate on 2 tasks)
+#       -> task (one job per evaluation task) -> analyse (registered analysis).
+name: Experiment 4 (contract-first teams, v1.15)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PIP_MAIN: numpy scipy networkx pandas matplotlib scikit-learn infomap pyyaml openai
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: System packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+      - name: Shared base for every project environment, and the main environment
+        run: |
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN gdown
+      - name: Download RealBench once
+        run: |
+          /tmp/main/bin/gdown 1RB3jUmD-6JvqvE5M1E5w_xYaxz3PC_T3 -O /tmp/rb.zip
+          cd /tmp && unzip -q rb.zip -x "__MACOSX/*"
+          echo "DATA=$(find /tmp -type d -name projs_filtered_uml | head -1)" >> "$GITHUB_ENV"
+      - name: Apply the registered eligibility rule with per-project environments (no model calls)
+        id: pick
+        run: |
+          /tmp/main/bin/python scripts/select_exp3_eval.py --data "$DATA" --python /usr/bin/python3 \
+              --per-project-env --block experiment_4 --out results/experiment_4 | tee /tmp/select.log
+          echo "matrix=$(grep '^MATRIX=' /tmp/select.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+      - name: Keep only the development and selected projects
+        run: |
+          /tmp/main/bin/python - <<'EOF'
+          import json, shutil, yaml, os
+          from pathlib import Path
+          sel = json.load(open("results/experiment_4/exp4_selected.json"))
+          keep = {k["task"] for s in sel["kept"].values() for k in s}
+          data = Path(os.environ["DATA"])
+          for t in keep:
+              level, name = t.split("/", 1)
+              src = next(p for p in (data / level).glob(f"*/{name}") if p.is_dir())
+              shutil.copytree(src, Path("/tmp/subset/projs_filtered_uml") / level / src.parent.name / name)
+          print(len(keep), "projects kept")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realbench-subset
+          path: /tmp/subset
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp4-selection
+          path: results/experiment_4
+
+  dev:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the run checks plan.yaml against the prereg-* tags
+      - name: Main environment
+        run: python3 -m venv /tmp/main && /tmp/main/bin/pip -q install pyyaml openai
+      - name: One tiny test call (checks key, endpoint and model; about 30 tokens)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+        run: |
+          /tmp/main/bin/python - <<'EOF'
+          import os, yaml
+          from openai import OpenAI
+          m = yaml.safe_load(open("prereg/plan.yaml"))["exp3_model"]
+          c = OpenAI(base_url=os.environ["AZURE_OPENAI_ENDPOINT"], api_key=os.environ["AZURE_OPENAI_API_KEY"])
+          r = c.chat.completions.create(model=m["name"], messages=[{"role": "user", "content": "Reply with OK."}],
+                                        max_completion_tokens=200, reasoning_effort=m.get("reasoning_effort"))
+          print("model replied:", (r.choices[0].message.content or "").strip()[:40], "| tokens:", r.usage.total_tokens)
+          EOF
+
+  task:
+    needs: [select, dev]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        task: ${{ fromJson(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: System packages and shared base
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
+      - uses: actions/download-artifact@v4
+        with:
+          name: realbench-subset
+          path: /tmp/rb
+      - uses: actions/download-artifact@v4
+        with:
+          name: exp4-selection
+          path: results/experiment_4
+      - name: Rebuild this project's environment from the selection job's freeze
+        run: |
+          DATA=$(find /tmp/rb -type d -name projs_filtered_uml | head -1)
+          T="${{ matrix.task }}"
+          D=$(find "$DATA" -type d -path "*/${T%%/*}/*/${T#*/}" | head -1)
+          PY=$(/tmp/main/bin/python scripts/project_env.py "$D" /tmp/venvs/task \
+                 --freeze-in "results/experiment_4/envs/${T//\//__}.txt" | tail -1)
+          echo "DATA=$DATA" >> "$GITHUB_ENV"
+          echo "PY=$PY" >> "$GITHUB_ENV"
+      - name: Run the task (model calls)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          /tmp/main/bin/python scripts/run_realbench.py --block experiment_4 --data "$DATA" --task "${{ matrix.task }}" \
+              --python "$PY" --cache cache
+      - name: Name for the artifact
+        if: always()
+        run: |
+          echo "ART=$(echo '${{ matrix.task }}' | tr '/' '_')" >> "$GITHUB_ENV"
+          for f in cache/azure__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp4-${{ env.ART }}
+          path: |
+            results/experiment_4/level*.json
+            runs/experiment_4
+            cache/azure__*
+          if-no-files-found: warn
+
+  analyse:
+    needs: task
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+      - name: Merge and run the registered analysis
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install numpy scipy pyyaml
+          mkdir -p results/experiment_4 runs/experiment_4 cache
+          for d in /tmp/parts/exp4-*; do
+            cp -r "$d"/results/. results/ 2>/dev/null || true
+            cp -r "$d"/runs/. runs/ 2>/dev/null || true
+            cp "$d"/cache/azure__* cache/ 2>/dev/null || true
+            cp "$d"/level*.json "$d"/*.json results/experiment_4/ 2>/dev/null || true
+            cp -r "$d"/envs results/experiment_4/ 2>/dev/null || true
+          done
+          /tmp/main/bin/python scripts/diagnose_exp3.py --runs runs/experiment_4 --out results/experiment_4
+          /tmp/main/bin/python scripts/analyse_exp4.py --results results/experiment_4 --runs runs/experiment_4 | tee results/experiment_4/summary_print.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp4_results
+          path: |
+            results/experiment_4
+            runs/experiment_4
+            cache/azure__*

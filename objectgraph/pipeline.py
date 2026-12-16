@@ -61,6 +61,13 @@ def run_condition(proj: dict, project: str, design: dict, condition: str, llm, r
         dup = next((o for o in ("G2", "G4", "GC", "G6", "G7", "G4a", "Hm", "Hp") if same_partition(lab8, conds[o]["labels"])), None)
         conds["G8"] = {"labels": lab8, "k": int(len(set(lab8.tolist()))), "same_as": dup}
         (out / "architect.json").write_text(json.dumps(arch_info, indent=2))
+    contract = ""
+    if condition in ("G2c", "G7c"):                # plan v1.15: same team as G2 / G7, plus the contract
+        base = condition[:-1]
+        conds[condition] = {"labels": conds[base]["labels"], "k": conds[base]["k"], "same_as": None}
+        contract = proj.get("contract") or ""
+        if not contract:
+            raise ValueError("contract condition requested but the task has no contract")
     labels = conds[condition]["labels"]
     team = build_team(condition, labels, g, diagram)
     k_star, crit_labels, curve = select_k(g.W, lam)
@@ -97,7 +104,8 @@ def run_condition(proj: dict, project: str, design: dict, condition: str, llm, r
         llm.usage = Usage()
         if budget is not None:
             llm.token_budget = budget
-        res = run_team(team, llm, proj["prd"], design["text"], proj["arch"], run_id=run_id,
+        res = run_team(team, llm, proj["prd"], design["text"],
+                       proj["arch"] + ("\n\n" + contract if contract else ""), run_id=run_id,
                        seq=proj["seq"] if use_seq else "")
         usage = {"input_tokens": llm.usage.input_tokens, "output_tokens": llm.usage.output_tokens,
                  "calls": llm.usage.calls, "cached_calls": llm.usage.cached_calls, "by_tag": llm.usage.by_tag}

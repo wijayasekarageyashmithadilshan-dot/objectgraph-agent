@@ -166,3 +166,12 @@ the same functions and margins, and also reports run-to-run variability and the 
 designs under the per-agent penalty λ (read from results/alternatives/lambda.csv, computed on 15 Dec 2026,
 before any Experiment 3 call). These analyses were added after the results and are reported as such; the
 failure analysis (scripts/diagnose_exp3.py) is exploratory.
+
+## 2026-12-16 — Experiment 4 registered (plan v1.15, tag prereg-v1.15)
+Registered after the Experiment 3 results and before any Experiment 4 call. The contract-first hypothesis
+comes from the exploratory failure analysis of Experiment 3, so Experiment 3's projects are not used to test
+it. Pool A (10 never-run RealBench team designs with 9 <= k* <= 20) is fresh; pool B (the nine Experiment 2
+tasks) was run before with other models and, for two tasks, with G2 and G7 in the Experiment 3 development gate,
+but never with a contract. The contract builder, conditions, analysis script and workflow were committed before
+the tag. A zero-call harness check on emojichef reproduced the reference score in all 12 runs (G2, G2c, G7, G7c).
+scripts/diagnose_exp3.py was refactored into an importable function; its output on Experiment 3 is byte-identical.

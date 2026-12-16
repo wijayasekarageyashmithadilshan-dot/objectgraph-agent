@@ -33,10 +33,11 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "experiment_3")
     ap.add_argument("--per-project-env", action="store_true",
                     help="plan v1.14: build each project's own environment (freeze saved under <out>/envs)")
+    ap.add_argument("--block", default="experiment_3", help="plan block (experiment_3 or experiment_4)")
     a = ap.parse_args()
-    plan = yaml.safe_load((ROOT / "prereg" / "plan.yaml").read_text())["experiment_3"]
+    plan = yaml.safe_load((ROOT / "prereg" / "plan.yaml").read_text())[a.block]
     per = int(plan["eval_per_stratum"])
-    cand = json.loads((ROOT / "prereg" / "exp3_candidates.json").read_text())["candidates"]
+    cand = json.loads((ROOT / plan.get("candidates_file", "prereg/exp3_candidates.json")).read_text())["candidates"]
     a.out.mkdir(parents=True, exist_ok=True)
     flow = {"kept": {}, "excluded": [], "not_checked": {}}
     reference = {}
@@ -90,7 +91,7 @@ def main() -> None:
     ref_out = {t: {"usable": True, **v} if any(k["task"] == t for s in flow["kept"].values() for k in s)
                else {"usable": False, **v} for t, v in reference.items()}
     (a.out / "reference.json").write_text(json.dumps(ref_out, indent=2))
-    (a.out / "exp3_selected.json").write_text(json.dumps(flow, indent=2))
+    (a.out / plan.get("tasks_file", "exp3_selected.json")).write_text(json.dumps(flow, indent=2))
     tasks = [k["task"] for s in flow["kept"].values() for k in s]
     print(json.dumps({"kept": {s: len(v) for s, v in flow["kept"].items()}, "excluded": len(flow["excluded"])}))
     print("MATRIX=" + json.dumps(tasks))

@@ -1,0 +1,95 @@
+{
+ "rule": "Pool A: every RealBench design with 9 <= k* <= 20 not used in any earlier experiment (level3/arborparser excluded as a copy of level3/ArborParser, used in Experiment 3; three designs ship no tests and are listed for the flow). Pool B: the nine Experiment 2 tasks. No cap: every eligible project is used.",
+ "excluded_before_check": {
+  "level3/arborparser": "copy of level3/ArborParser (Experiment 3)",
+  "level2/2dameneko_ide-cap-chan": "no tests shipped",
+  "level2/benbovy_xproj": "no tests shipped",
+  "level2/dkweiss31_floquet": "no tests shipped",
+  "level4/gclef-cmu_pyquist": "k* > 20 (budget)",
+  "level4/goodjobhot401_cpc_py": "k* > 20 (budget)",
+  "level2/encore-ecosystem_NodeFlow": "k* > 20 (budget)",
+  "level4/thesp0nge_dr_source": "k* > 20 (budget)"
+ },
+ "candidates": {
+  "A": [
+   {
+    "task": "level1/KOSASIH_SpaceXplore-Core",
+    "k_star": 11
+   },
+   {
+    "task": "level2/RafaelWO_pirel",
+    "k_star": 17
+   },
+   {
+    "task": "level2/djetelina_tofuref",
+    "k_star": 16
+   },
+   {
+    "task": "level3/AI-Games-Hex",
+    "k_star": 15
+   },
+   {
+    "task": "level3/ManagementSystem",
+    "k_star": 12
+   },
+   {
+    "task": "level3/auto-trading-system",
+    "k_star": 10
+   },
+   {
+    "task": "level4/PandaDoc_migration-lint",
+    "k_star": 10
+   },
+   {
+    "task": "level4/eqld_nlsh",
+    "k_star": 11
+   },
+   {
+    "task": "level4/wtbates99_opencv2-posture-corrector",
+    "k_star": 13
+   },
+   {
+    "task": "level4/yuvrajsinh5252_leetcode-cli",
+    "k_star": 9
+   }
+  ],
+  "B": [
+   {
+    "task": "level1/draeician_crules",
+    "k_star": 2
+   },
+   {
+    "task": "level1/salvozappa_gattino",
+    "k_star": 3
+   },
+   {
+    "task": "level2/pab1it0_adx-mcp-server",
+    "k_star": 2
+   },
+   {
+    "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+    "k_star": 2
+   },
+   {
+    "task": "level2/rileydakota_crx-analyzer",
+    "k_star": 3
+   },
+   {
+    "task": "level2/FreddyRodgers_emojichef",
+    "k_star": 3
+   },
+   {
+    "task": "level2/antoine311200_torchcolor",
+    "k_star": 4
+   },
+   {
+    "task": "level3/Camera",
+    "k_star": 4
+   },
+   {
+    "task": "level3/Reconnaissance",
+    "k_star": 2
+   }
+  ]
+ }
+}

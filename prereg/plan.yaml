@@ -130,6 +130,13 @@ amendments:
       evenly when the best two-agent cut splits a class (single-class designs have no class-atomic split).
       The model changes to gpt-6-luna on Azure OpenAI (reasoning effort low, 16,000 completion tokens), and a
       token ceiling per task is added. Questions, margins, decision rules and the analysis are unchanged.
+  - date: 2026-12-16
+    tag: prereg-v1.15
+    before_any_model_run: true    # no Experiment 4 call has been made
+    change: >
+      Adds Experiment 4 (contract-first teams), registered after the Experiment 3 results and before any of
+      its own calls. The hypothesis comes from the exploratory failure analysis of Experiment 3 (integration
+      failures rise with team size). Experiments 1-3 are unchanged.
 date_frozen: 2026-11-22            # fill in when you tag
 question: >
   On the same model, prompts and token cap, does the criterion team (G7) pass
@@ -359,3 +366,51 @@ experiment_3:
     Abort and report if the provider refuses calls repeatedly; completed runs stay cached.
   analysis: "python scripts/analyse_exp3.py --results results/experiment_3"
   audit: "python scripts/audit_exp3.py --data <RealBench>  (pre-run integrity checks; results/audit_exp3.json)"
+
+experiment_4:
+  status: plan v1.15 (2026-12-16), registered before any Experiment 4 model call.
+  why: >
+    Experiment 3 found that the criterion's teams were not better than one agent and that runs passing no
+    test rose from 35% (one agent) to 82% (seven to nine agents), mostly by integration failure (a name
+    imported from a file whose owner never defined it, circular imports, mixed import styles). Experiment 4
+    tests one remedy: a deterministic interface contract derived from the design and given to every agent.
+  benchmark: RealBench
+  candidates_file: prereg/exp4_candidates.json
+  pools:
+    A: ["level1/KOSASIH_SpaceXplore-Core", "level2/RafaelWO_pirel", "level2/djetelina_tofuref", "level3/AI-Games-Hex", "level3/ManagementSystem", "level3/auto-trading-system", "level4/PandaDoc_migration-lint", "level4/eqld_nlsh", "level4/wtbates99_opencv2-posture-corrector", "level4/yuvrajsinh5252_leetcode-cli"]
+    B: ["level1/draeician_crules", "level1/salvozappa_gattino", "level2/pab1it0_adx-mcp-server", "level2/aliyun_alibabacloud-dms-mcp-server", "level2/rileydakota_crx-analyzer", "level2/FreddyRodgers_emojichef", "level2/antoine311200_torchcolor", "level3/Camera", "level3/Reconnaissance"]
+  eligibility: >
+    Same rule as Experiment 3 v1.14: in each project's own environment the reference code passes at least
+    one of its own tests and empty code passes none. Every eligible project of both pools is used (no cap).
+    Pool A is fresh (never run). Pool B was run in Experiments 2/2b with other models (and crules and
+    crx-analyzer in the Experiment 3 development gate with G2 and G7 only); no contract condition has been run
+    on any project. Projects with k* > 20 are excluded for budget; the full flow is reported.
+  eval_per_stratum: 100
+  tasks_file: exp4_selected.json
+  agent_input: same as experiment_2
+  duty_graph: same as experiment_2
+  model: exp3_model                                 # gpt-6-luna, unchanged
+  contract: >
+    objectgraph/contract.py, fixed before any call: for every file of the design, the classes (with method
+    signatures), top-level functions and module variables it must define, plus four rules (define every listed
+    name only in its home file; import names only from their home file, relative imports inside packages;
+    imports needed by both of two files go inside the function that uses them; no new modules, private helpers
+    only). G2c and G7c receive it appended to the architecture design; nothing else differs from G2 and G7.
+  conditions_team: [G2, G2c, G7, G7c]
+  conditions_single: [G2, G2c, G7, G7c]
+  random_conditions: []
+  random_runs: 0
+  deterministic_runs: 3
+  task_token_ceiling: 1200000
+  margins:
+    delta_pass: 0.10
+    meaningful_saving: 0.15
+  questions:
+    Q1: pass(G7c) - pass(G7) > 0 (contracts make the criterion's team more correct). Supported if the 90% bootstrap interval lies above 0.
+    Q2: integration-failure share of runs, G7 minus G7c, > 0 (classifier of scripts/diagnose_exp3.py, unchanged). Supported if the 90% interval lies above 0.
+    Q3: pass(G7c) - pass(G2) > 0 (a contract team beats one agent). Supported if the 90% interval lies above 0.
+    reported_without_test: G7c - G2c (non-inferiority at -0.10), G2c - G2, the interaction (G7c - G7) - (G2c - G2), token ratios.
+  tests: Exact one-sided sign-flip tests over projects, Holm correction across Q1-Q3 on the pooled projects. p > 0.05 is never read as parity. Each pool is also reported alone.
+  floor_rule: Projects where no condition passes any test are kept; a sensitivity analysis without them is reported.
+  budget: At most 1,200,000 new tokens per task job (job-level counter) and 200,000 per run; with at most 19 projects the study cannot exceed about 23 million tokens (expected 5-9 million).
+  analysis: python scripts/analyse_exp4.py --results results/experiment_4 --runs runs/experiment_4

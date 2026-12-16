@@ -16,10 +16,6 @@ import argparse, csv, json, re, statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--runs", default="runs/experiment_3")
-ap.add_argument("--out", default="results/experiment_3")
-a = ap.parse_args()
 
 def _frame_before(lines, i):
     for j in range(i - 1, -1, -1):
@@ -56,30 +52,39 @@ def classify(s, sc):
         return "test_interface" if in_tests else "integration", msg
     return "all_tests_fail", msg
 
-rows = []
-for f in sorted(Path(a.runs).glob("*/*/run*/summary.json")):
-    s = json.loads(f.read_text())
-    scf = f.parent / "score.json"
-    sc = json.loads(scf.read_text()) if scf.exists() else {}
-    cat, detail = classify(s, sc)
-    rows.append({"project": s["project"], "condition": s["condition"], "run_id": s["run_id"], "k": s["k"],
-                 "k_star": s["k_star"], "pass_rate": s["pass_rate"], "tokens": s.get("tokens"),
-                 "messages": s.get("messages"), "category": cat, "detail": detail})
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", default="runs/experiment_3")
+    ap.add_argument("--out", default="results/experiment_3")
+    a = ap.parse_args()
+    rows = []
+    for f in sorted(Path(a.runs).glob("*/*/run*/summary.json")):
+        s = json.loads(f.read_text())
+        scf = f.parent / "score.json"
+        sc = json.loads(scf.read_text()) if scf.exists() else {}
+        cat, detail = classify(s, sc)
+        rows.append({"project": s["project"], "condition": s["condition"], "run_id": s["run_id"], "k": s["k"],
+                     "k_star": s["k_star"], "pass_rate": s["pass_rate"], "tokens": s.get("tokens"),
+                     "messages": s.get("messages"), "category": cat, "detail": detail})
 
-out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-with open(out / "diagnosis.csv", "w", newline="") as fh:
-    w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    with open(out / "diagnosis.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
-def band(k): return "k=1" if k == 1 else "k=2-3" if k <= 3 else "k=4-6" if k <= 6 else "k=7-9"
-by_band = defaultdict(list)
-for r in rows: by_band[band(r["k"])].append(r)
-summary = {"runs": len(rows), "by_category": dict(Counter(r["category"] for r in rows)), "by_team_size": {}}
-for b in sorted(by_band):
-    rs = by_band[b]
-    summary["by_team_size"][b] = {
-        "runs": len(rs), "mean_pass": round(statistics.mean(r["pass_rate"] for r in rs), 3),
-        "zero_pass_share": round(sum(r["pass_rate"] == 0 for r in rs) / len(rs), 3),
-        "integration_share": round(sum(r["category"] == "integration" for r in rs) / len(rs), 3),
-        "categories": dict(Counter(r["category"] for r in rs))}
-(out / "diagnosis.json").write_text(json.dumps(summary, indent=2))
-print(json.dumps(summary, indent=2))
+    def band(k): return "k=1" if k == 1 else "k=2-3" if k <= 3 else "k=4-6" if k <= 6 else "k=7-9"
+    by_band = defaultdict(list)
+    for r in rows: by_band[band(r["k"])].append(r)
+    summary = {"runs": len(rows), "by_category": dict(Counter(r["category"] for r in rows)), "by_team_size": {}}
+    for b in sorted(by_band):
+        rs = by_band[b]
+        summary["by_team_size"][b] = {
+            "runs": len(rs), "mean_pass": round(statistics.mean(r["pass_rate"] for r in rs), 3),
+            "zero_pass_share": round(sum(r["pass_rate"] == 0 for r in rs) / len(rs), 3),
+            "integration_share": round(sum(r["category"] == "integration" for r in rs) / len(rs), 3),
+            "categories": dict(Counter(r["category"] for r in rs))}
+    (out / "diagnosis.json").write_text(json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

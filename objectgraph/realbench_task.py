@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from .realbench import load_realbench, parse_tree, resolve_paths, _ident
+from .contract import contract_from_uml
 
 
 def _sig(fn: dict) -> str:
@@ -106,4 +107,5 @@ def load_task(project_dir: Path) -> dict:
             + tree + "\nWrite each file at exactly the path shown, e.g. `src/pkg/module.py`.")
     text = render_design(uml)
     return {"dir": project_dir, "prd": prd, "arch": arch, "seq": "", "gold_text": text,
+            "contract": contract_from_uml(uml),
             "design": {"text": text, "diagram": diagram, "log": [], "cmp": None}, "mapping": stats}

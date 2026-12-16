@@ -38,6 +38,8 @@ DESCRIPTION = {
     "G4a": "class-atomic random team, same number of agents",
     "Hm": "criterion hierarchy at k* - 1",
     "Hp": "criterion hierarchy at k* + 1",
+    "G2c": "single agent with interface contract",
+    "G7c": "criterion team with interface contract",
 }
 
 
