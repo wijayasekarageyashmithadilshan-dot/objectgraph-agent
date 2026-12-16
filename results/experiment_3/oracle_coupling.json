@@ -1,0 +1,362 @@
+{
+ "projects_with_signal": 17,
+ "criterion_size_is_best_tested": {
+  "all": 12,
+  "single": 10,
+  "team": 2,
+  "n_single": 11,
+  "n_team": 6
+ },
+ "mean_shortfall": {
+  "single": 0.004,
+  "team": 0.172
+ },
+ "per_project": [
+  {
+   "task": "level1/KOSASIH_celestrion-nexus-core",
+   "k_star": 6,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.0
+    },
+    "Hm": {
+     "k": 5,
+     "pass": 0.0
+    },
+    "G7": {
+     "k": 6,
+     "pass": 0.064
+    },
+    "Hp": {
+     "k": 7,
+     "pass": 0.087
+    }
+   },
+   "criterion_pass": 0.064,
+   "best_tested_pass": 0.087,
+   "shortfall": 0.024
+  },
+  {
+   "task": "level1/leronru_InfiNet",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.026
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.026
+    }
+   },
+   "criterion_pass": 0.026,
+   "best_tested_pass": 0.026,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level1/maximalmaxx_clipboardy",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.714
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.619
+    }
+   },
+   "criterion_pass": 0.714,
+   "best_tested_pass": 0.714,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level1/tsensei_Semantic-Markdown-Parser",
+   "k_star": 2,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.667
+    },
+    "Hm": {
+     "k": 1,
+     "pass": 0.667
+    },
+    "G7": {
+     "k": 2,
+     "pass": 0.788
+    },
+    "Hp": {
+     "k": 3,
+     "pass": 0.697
+    }
+   },
+   "criterion_pass": 0.788,
+   "best_tested_pass": 0.788,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level2/AlienMajik_SnoopR",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.233
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.067
+    }
+   },
+   "criterion_pass": 0.233,
+   "best_tested_pass": 0.233,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level2/The-Swarm-Corporation_swarm-shield",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.061
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.03
+    }
+   },
+   "criterion_pass": 0.061,
+   "best_tested_pass": 0.061,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level2/cbornet_blockbuster",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.053
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.041
+    }
+   },
+   "criterion_pass": 0.053,
+   "best_tested_pass": 0.053,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level2/semgrep_mcp",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.281
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.25
+    }
+   },
+   "criterion_pass": 0.281,
+   "best_tested_pass": 0.281,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level3/ArborParser",
+   "k_star": 8,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.288
+    },
+    "Hm": {
+     "k": 7,
+     "pass": 0.0
+    },
+    "G7": {
+     "k": 8,
+     "pass": 0.0
+    },
+    "Hp": {
+     "k": 9,
+     "pass": 0.279
+    }
+   },
+   "criterion_pass": 0.0,
+   "best_tested_pass": 0.288,
+   "shortfall": 0.288
+  },
+  {
+   "task": "level3/Sikerdebaard_ducopy",
+   "k_star": 8,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.642
+    },
+    "Hm": {
+     "k": 7,
+     "pass": 0.0
+    },
+    "G7": {
+     "k": 8,
+     "pass": 0.235
+    },
+    "Hp": {
+     "k": 9,
+     "pass": 0.679
+    }
+   },
+   "criterion_pass": 0.235,
+   "best_tested_pass": 0.679,
+   "shortfall": 0.444
+  },
+  {
+   "task": "level3/dbfriend",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.27
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.238
+    }
+   },
+   "criterion_pass": 0.27,
+   "best_tested_pass": 0.27,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level3/geeknik_jwt-scanner",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.667
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.167
+    }
+   },
+   "criterion_pass": 0.667,
+   "best_tested_pass": 0.667,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level3/gpubench",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.274
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.059
+    }
+   },
+   "criterion_pass": 0.274,
+   "best_tested_pass": 0.274,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level3/langchain_mcp_tools",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.867
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.0
+    }
+   },
+   "criterion_pass": 0.867,
+   "best_tested_pass": 0.867,
+   "shortfall": 0.0
+  },
+  {
+   "task": "level3/muhammadibrahim",
+   "k_star": 1,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.471
+    },
+    "Hp": {
+     "k": 2,
+     "pass": 0.51
+    }
+   },
+   "criterion_pass": 0.471,
+   "best_tested_pass": 0.51,
+   "shortfall": 0.039
+  },
+  {
+   "task": "level3/symeval",
+   "k_star": 2,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.842
+    },
+    "Hm": {
+     "k": 1,
+     "pass": 0.842
+    },
+    "G7": {
+     "k": 2,
+     "pass": 0.567
+    },
+    "Hp": {
+     "k": 3,
+     "pass": 0.561
+    }
+   },
+   "criterion_pass": 0.567,
+   "best_tested_pass": 0.842,
+   "shortfall": 0.275
+  },
+  {
+   "task": "level3/xqtr_feedln",
+   "k_star": 2,
+   "sizes": {
+    "G2": {
+     "k": 1,
+     "pass": 0.556
+    },
+    "Hm": {
+     "k": 1,
+     "pass": 0.556
+    },
+    "G7": {
+     "k": 2,
+     "pass": 0.556
+    },
+    "Hp": {
+     "k": 3,
+     "pass": 0.0
+    }
+   },
+   "criterion_pass": 0.556,
+   "best_tested_pass": 0.556,
+   "shortfall": 0.0
+  }
+ ],
+ "coupling_vs_integration": {
+  "runs": 159,
+  "integration_failures": 40,
+  "spearman_rho": 0.136,
+  "p": 0.0881,
+  "median_cut_per_duty_failed": 0.598,
+  "median_cut_per_duty_other": 0.0,
+  "mannwhitney_p": 0.0885
+ }
+}

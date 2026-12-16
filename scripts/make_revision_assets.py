@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import statistics
 import statistics as st
 from pathlib import Path
 
@@ -234,6 +235,24 @@ def main() -> None:
         "not have avoided these teams: in the λ curves computed before Experiment 3 (Section V), k* stays at 8 for both large "
         f"designs up to λ = 0.3, and for ducopy up to λ = 1. A penalty on head count is therefore not a substitute for a model of "
         "interface coordination.")
+    OC = json.loads((ROOT / "results/experiment_3/oracle_coupling.json").read_text())
+    cb, cc = OC["criterion_size_is_best_tested"], OC["coupling_vs_integration"]
+    g2 = [statistics.mean(r["pass_rate"] for r in json.loads(f.read_text())["rows"] if r["condition"] == "G2")
+          for f in sorted((ROOT / "results/experiment_3").glob("level*.json"))]
+    REV["exp3_extra"] = (
+        "Two further exploratory checks answer questions raised by external readers (scripts/exp3_oracle_coupling.py). "
+        "{i:Best tested size:} among the sizes run along the criterion’s own hierarchy (one agent, k* − 1, k* and k* + 1), the "
+        f"criterion’s size was the best or tied on {cb['single']} of {cb['n_single']} single-agent projects with any passing "
+        f"test (mean shortfall {OC['mean_shortfall']['single']:.3f}) but on only {cb['team']} of {cb['n_team']} team projects "
+        f"(mean shortfall {OC['mean_shortfall']['team']:.2f}); choosing the best of noisy means favours this oracle. "
+        "{i:Design coupling and run-time failure:} across "
+        f"{cc['runs']} multi-agent runs, the weight of design dependencies cut between agents was only weakly related to "
+        f"integration failure (Spearman ρ = {cc['spearman_rho']:.2f}, p = {cc['p']:.2f}), so coupling in the design is at best "
+        "a weak proxy for coordination cost at run time. "
+        f"For orientation only, the single agent passed a mean {statistics.mean(g2):.0%} of the reference tests over the "
+        f"{len(g2)} projects, while the RealBench authors report a best average test pass rate of about 19% for six LLMs "
+        "{cite:li2026realbench}; models, project subsets, normalisation and generation strategies differ, so the figures are "
+        "not directly comparable.")
     REV["exp3_discussion"] = (
         "The registered study gives one confirmed positive result and one clear negative one. The criterion is useful as a "
         "{i:no-split detector}: when it says one agent is enough, one agent is more correct than the best two-agent split and "
