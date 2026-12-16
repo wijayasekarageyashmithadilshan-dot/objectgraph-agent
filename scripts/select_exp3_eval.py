@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from objectgraph.realbench_score import run_tests                # noqa: E402
 from run_realbench import task_dir                               # noqa: E402
+from project_env import build as build_env                       # noqa: E402
 
 
 def main() -> None:
@@ -30,6 +31,8 @@ def main() -> None:
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--python", default=sys.executable)
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "experiment_3")
+    ap.add_argument("--per-project-env", action="store_true",
+                    help="plan v1.14: build each project's own environment (freeze saved under <out>/envs)")
     a = ap.parse_args()
     plan = yaml.safe_load((ROOT / "prereg" / "plan.yaml").read_text())["experiment_3"]
     per = int(plan["eval_per_stratum"])
@@ -53,12 +56,22 @@ def main() -> None:
             if not (d / "proj_with_test").exists():
                 reason = "no tests shipped"
             else:
-                r = run_tests(d, None, python=a.python)
-                e = run_tests(d, {}, python=a.python)
+                py = a.python
+                if a.per_project_env:
+                    (a.out / "envs").mkdir(parents=True, exist_ok=True)
+                    tag = t.replace("/", "__")
+                    py = build_env(d, Path("/tmp/venvs") / tag, freeze_out=a.out / "envs" / f"{tag}.txt")
+                    env_rep = json.loads((Path("/tmp/venvs") / tag / "env_report.json").read_text())
+                r = run_tests(d, None, python=py)
+                e = run_tests(d, {}, python=py)
                 reference[t] = {"passed": r["passed"], "failed": r["failed"], "errors": r["errors"],
-                                "total": r["total"], "empty_code_passed": e["passed"]}
+                                "total": r["total"], "empty_code_passed": e["passed"],
+                                "log_tail": (r.get("log_tail") or "")[-400:]}
+                if a.per_project_env:
+                    reference[t]["env"] = {k: env_rep.get(k) for k in ("installed", "inferred_from_imports", "failed", "sources")}
                 if r["passed"] == 0:
-                    reason = "reference passes no test in the fixed environment"
+                    reason = ("reference passes no test in its own environment" if a.per_project_env
+                              else "reference passes no test in the fixed environment")
                 elif e["passed"] > 0:
                     reason = f"empty code already passes {e['passed']} tests"
             if reason:

@@ -35,6 +35,8 @@ OPENAI_COMPATIBLE = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY"),
     "nvidia": ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY"),   # NVIDIA API catalog (build.nvidia.com)
     "ollama": ("http://localhost:11434/v1", None),
+    # Azure OpenAI v1 endpoint, e.g. https://<resource>.openai.azure.com/openai/v1/ (secret AZURE_OPENAI_ENDPOINT)
+    "azure": (None, "AZURE_OPENAI_API_KEY"),
 }
 
 
@@ -52,7 +54,13 @@ class Usage:
     output_tokens: int = 0
     calls: int = 0
     cached_calls: int = 0
+    fresh_input_tokens: int = 0       # tokens actually sent to the provider (cache hits excluded)
+    fresh_output_tokens: int = 0
     by_tag: dict = field(default_factory=dict)
+
+    @property
+    def fresh_total(self) -> int:
+        return self.fresh_input_tokens + self.fresh_output_tokens
 
     @property
     def total(self) -> int:
@@ -63,6 +71,9 @@ class Usage:
         self.output_tokens += out
         self.calls += 1
         self.cached_calls += int(cached)
+        if not cached:
+            self.fresh_input_tokens += inp
+            self.fresh_output_tokens += out
         t = self.by_tag.setdefault(tag, {"input_tokens": 0, "output_tokens": 0, "calls": 0})
         t["input_tokens"] += inp
         t["output_tokens"] += out
@@ -119,6 +130,7 @@ class LLM:
                "model_requested": self.model, "model_returned": model_id, "params": self.params,
                "system": system, "user": user, "response": text,
                "usage": {"input_tokens": inp, "output_tokens": out},
+               "temperature_omitted": bool(self.provider == "azure" and LLM._azure_no_temperature),
                "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         with self.cache_file.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -148,7 +160,10 @@ class LLM:
                 key = os.environ.get(key_var) if key_var else "ollama"
                 if not key:
                     raise RuntimeError(f"Set {key_var} in your environment (never in code).")
-                base = os.environ.get("OPENAI_BASE_URL") if self.provider == "openai" else None
+                base = (os.environ.get("OPENAI_BASE_URL") if self.provider == "openai"
+                        else os.environ.get("AZURE_OPENAI_ENDPOINT") if self.provider == "azure" else None)
+                if self.provider == "azure" and not base:
+                    raise RuntimeError("Set AZURE_OPENAI_ENDPOINT (https://<resource>.openai.azure.com/openai/v1/).")
                 # free models count every attempt against a daily quota, so no silent SDK retries
                 self._client = OpenAI(api_key=key, base_url=base or base_default,
                                       max_retries=0 if self.model.endswith(":free") else 5)
@@ -182,6 +197,8 @@ class LLM:
         raise ValueError(f"unknown provider {self.provider}")
 
     def _create(self, system: str, user: str):
+        if self.provider == "azure":
+            return self._create_azure(system, user)
         return self._client.chat.completions.create(
                 model=self.model,
                 messages=[{"role": "system", "content": system},
@@ -190,3 +207,24 @@ class LLM:
                 **({"reasoning_effort": self.params["reasoning_effort"]} if "reasoning_effort" in self.params else {}),
                 **({"extra_body": {"reasoning": {"enabled": self.params["reasoning_enabled"]}}}
                    if "reasoning_enabled" in self.params else {}))
+
+    _azure_no_temperature = False
+
+    def _create_azure(self, system: str, user: str):
+        """GPT-6/GPT-5 family on Azure: max_completion_tokens (includes any reasoning tokens) and
+        reasoning_effort. Temperature 0 is sent; if the deployment rejects a temperature, the call is
+        repeated once without it and every later call omits it (recorded as the model default)."""
+        import openai as _oa
+        kw = dict(model=self.model, messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                  max_completion_tokens=self.params["max_tokens"])
+        if "reasoning_effort" in self.params:
+            kw["reasoning_effort"] = self.params["reasoning_effort"]
+        if not LLM._azure_no_temperature:
+            try:
+                return self._client.chat.completions.create(temperature=self.params["temperature"], **kw)
+            except _oa.BadRequestError as e:
+                if "temperature" not in str(e).lower():
+                    raise
+                LLM._azure_no_temperature = True
+                print("   note: this deployment does not accept a temperature; using the model default from now on")
+        return self._client.chat.completions.create(**kw)

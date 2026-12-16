@@ -1,9 +1,12 @@
-# Experiment 3 (plan v1.13) on GitHub's servers - no laptop needed.
-# Start it from the Actions tab: "Experiment 3 (sizing study, Nemotron)" -> Run workflow.
-# Needs one repository secret: NVIDIA_API_KEY (Settings -> Secrets and variables -> Actions).
-# Jobs: select (free: applies the registered eligibility rule) -> dev (development gate, 2 tasks)
+# Experiment 3 (plan v1.14) on GitHub's servers - no laptop needed.
+# Start it from the Actions tab: "Experiment 3 (sizing study, v1.14)" -> Run workflow.
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
+#   AZURE_OPENAI_API_KEY   the key
+#   AZURE_OPENAI_ENDPOINT  https://<resource>.openai.azure.com/openai/v1/
+# Jobs: select (no model calls: per-project environments + registered eligibility rule)
+#       -> dev (one tiny test call, then the development gate on 2 tasks)
 #       -> task (one job per evaluation task) -> analyse (registered analysis).
-name: Experiment 3 (sizing study, Nemotron)
+name: Experiment 3 (sizing study, v1.14)
 
 on:
   workflow_dispatch:
@@ -17,28 +20,28 @@ env:
 jobs:
   select:
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 340
     outputs:
       matrix: ${{ steps.pick.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
       - name: System packages
-        run: sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-tk
-      - name: Python packages (main and fixed test environment)
+        run: sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+      - name: Shared base for every project environment, and the main environment
         run: |
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages -r scripts/realbench_test_requirements.txt
           python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN gdown
-          python3 -m venv /tmp/rbenv && /tmp/rbenv/bin/pip -q install torch --index-url https://download.pytorch.org/whl/cpu
-          /tmp/rbenv/bin/pip -q install -r scripts/realbench_test_requirements.txt
       - name: Download RealBench once
         run: |
           /tmp/main/bin/gdown 1RB3jUmD-6JvqvE5M1E5w_xYaxz3PC_T3 -O /tmp/rb.zip
           cd /tmp && unzip -q rb.zip -x "__MACOSX/*"
           echo "DATA=$(find /tmp -type d -name projs_filtered_uml | head -1)" >> "$GITHUB_ENV"
-      - name: Apply the registered eligibility rule (no model calls)
+      - name: Apply the registered eligibility rule with per-project environments (no model calls)
         id: pick
         run: |
-          /tmp/main/bin/python scripts/select_exp3_eval.py --data "$DATA" --python /tmp/rbenv/bin/python \
-              --out results/experiment_3 | tee /tmp/select.log
+          /tmp/main/bin/python scripts/select_exp3_eval.py --data "$DATA" --python /usr/bin/python3 \
+              --per-project-env --out results/experiment_3 | tee /tmp/select.log
           echo "matrix=$(grep '^MATRIX=' /tmp/select.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
       - name: Keep only the development and selected projects
         run: |
@@ -73,32 +76,48 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0          # the run checks plan.yaml against the prereg-* tags
-      - name: System packages
-        run: sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-tk
-      - name: Python packages
+      - name: System packages and shared base
         run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages -r scripts/realbench_test_requirements.txt
           python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
-          python3 -m venv /tmp/rbenv && /tmp/rbenv/bin/pip -q install torch --index-url https://download.pytorch.org/whl/cpu
-          /tmp/rbenv/bin/pip -q install -r scripts/realbench_test_requirements.txt
+      - name: One tiny test call (checks key, endpoint and model; about 30 tokens)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+        run: |
+          /tmp/main/bin/python - <<'EOF'
+          import os, yaml
+          from openai import OpenAI
+          m = yaml.safe_load(open("prereg/plan.yaml"))["exp3_model"]
+          c = OpenAI(base_url=os.environ["AZURE_OPENAI_ENDPOINT"], api_key=os.environ["AZURE_OPENAI_API_KEY"])
+          r = c.chat.completions.create(model=m["name"], messages=[{"role": "user", "content": "Reply with OK."}],
+                                        max_completion_tokens=200, reasoning_effort=m.get("reasoning_effort"))
+          print("model replied:", (r.choices[0].message.content or "").strip()[:40], "| tokens:", r.usage.total_tokens)
+          EOF
       - uses: actions/download-artifact@v4
         with:
           name: realbench-subset
           path: /tmp/rb
-      - name: Development gate (2 tasks, G2 and G7, 16k cap)
+      - name: Development gate (2 tasks, G2 and G7, 16k completion tokens)
         env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           PYTHONUNBUFFERED: "1"
         run: |
           DATA=$(find /tmp/rb -type d -name projs_filtered_uml | head -1)
           for t in level1/draeician_crules level2/rileydakota_crx-analyzer; do
+            D=$(find "$DATA" -type d -path "*/${t%%/*}/*/${t#*/}" | head -1)
+            PY=$(/tmp/main/bin/python scripts/project_env.py "$D" "/tmp/venvs/${t//\//__}" | tail -1)
             /tmp/main/bin/python scripts/run_realbench.py --block experiment_3 --data "$DATA" --task "$t" \
-                --conditions G2 G7 --fresh-reference --python /tmp/rbenv/bin/python --cache cache \
+                --conditions G2 G7 --fresh-reference --python "$PY" --cache cache \
                 --results results/experiment_3_dev --out runs/experiment_3_dev
           done
           /tmp/main/bin/python - <<'EOF'
           import json, glob, sys
           hits = []
-          for f in glob.glob("runs/experiment_3_dev/*/G2/run0/run.json"):
+          for f in glob.glob("runs/experiment_3_dev/*/G2/run*/run.json"):
               u = json.load(open(f))["usage"]["by_tag"]
               hits += [f for k, v in u.items() if v["output_tokens"] >= 16000 - 5]
           print("G2 replies at the cap:", hits)
@@ -113,7 +132,7 @@ jobs:
           path: |
             results/experiment_3_dev
             runs/experiment_3_dev
-            cache/nvidia__*
+            cache/azure__*
 
   task:
     needs: [select, dev]
@@ -128,13 +147,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: System packages
-        run: sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-tk
-      - name: Python packages
+      - name: System packages and shared base
         run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages -r scripts/realbench_test_requirements.txt
           python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
-          python3 -m venv /tmp/rbenv && /tmp/rbenv/bin/pip -q install torch --index-url https://download.pytorch.org/whl/cpu
-          /tmp/rbenv/bin/pip -q install -r scripts/realbench_test_requirements.txt
       - uses: actions/download-artifact@v4
         with:
           name: realbench-subset
@@ -143,19 +161,28 @@ jobs:
         with:
           name: exp3-selection
           path: results/experiment_3
-      - name: Run the task (model calls)
-        env:
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          PYTHONUNBUFFERED: "1"
+      - name: Rebuild this project's environment from the selection job's freeze
         run: |
           DATA=$(find /tmp/rb -type d -name projs_filtered_uml | head -1)
+          T="${{ matrix.task }}"
+          D=$(find "$DATA" -type d -path "*/${T%%/*}/*/${T#*/}" | head -1)
+          PY=$(/tmp/main/bin/python scripts/project_env.py "$D" /tmp/venvs/task \
+                 --freeze-in "results/experiment_3/envs/${T//\//__}.txt" | tail -1)
+          echo "DATA=$DATA" >> "$GITHUB_ENV"
+          echo "PY=$PY" >> "$GITHUB_ENV"
+      - name: Run the task (model calls)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          PYTHONUNBUFFERED: "1"
+        run: |
           /tmp/main/bin/python scripts/run_realbench.py --block experiment_3 --data "$DATA" --task "${{ matrix.task }}" \
-              --python /tmp/rbenv/bin/python --cache cache
+              --python "$PY" --cache cache
       - name: Name for the artifact
         if: always()
         run: |
           echo "ART=$(echo '${{ matrix.task }}' | tr '/' '_')" >> "$GITHUB_ENV"
-          for f in cache/nvidia__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done; true
+          for f in cache/azure__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done; true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -163,7 +190,7 @@ jobs:
           path: |
             results/experiment_3/level*.json
             runs/experiment_3
-            cache/nvidia__*
+            cache/azure__*
           if-no-files-found: warn
 
   analyse:
@@ -182,8 +209,9 @@ jobs:
           for d in /tmp/parts/exp3-*; do
             cp -r "$d"/results/. results/ 2>/dev/null || true
             cp -r "$d"/runs/. runs/ 2>/dev/null || true
-            cp "$d"/cache/nvidia__* cache/ 2>/dev/null || true
+            cp "$d"/cache/azure__* cache/ 2>/dev/null || true
             cp "$d"/level*.json "$d"/*.json results/experiment_3/ 2>/dev/null || true
+            cp -r "$d"/envs results/experiment_3/ 2>/dev/null || true
           done
           /tmp/main/bin/python scripts/analyse_exp3.py --results results/experiment_3 | tee results/experiment_3/summary_print.txt
       - uses: actions/upload-artifact@v4
@@ -194,4 +222,4 @@ jobs:
             results/experiment_3_dev
             runs/experiment_3
             runs/experiment_3_dev
-            cache/nvidia__*
+            cache/azure__*

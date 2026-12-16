@@ -116,6 +116,18 @@ def build_conditions(graph, lam: float = 0.0, seed: int = 20261121) -> dict[str,
     out["Hm"] = cuts[max(k_star - 1, 1)]
     out["Hp"] = cuts[min(k_star + 1, n)]
     atomic_ref = g7 if k_star > 1 else out["Hp"]
+    owner = np.array(graph.owner)
+    if any(len(set(atomic_ref[owner == o])) > 1 for o in set(graph.owner)):
+        # plan v1.14: the best two-agent cut splits a class, so deal whole classes instead, with the
+        # classes as evenly spread as possible; with a single class no class-atomic split exists
+        classes = sorted(set(graph.owner))
+        if len(classes) >= 2:
+            k_ref = min(int(len(np.unique(atomic_ref))), len(classes))
+            per = [len(classes) // k_ref + (1 if i < len(classes) % k_ref else 0) for i in range(k_ref)]
+            slot = np.repeat(np.arange(k_ref), per)
+            atomic_ref = slot[[classes.index(o) for o in graph.owner]]
+        else:
+            atomic_ref = np.zeros(n, dtype=int)
     out["G4a"] = class_atomic_random(graph.owner, atomic_ref, seed, [g7, atomic_ref] if k_star > 1 else [])
     res = {}
     for name in CONDITIONS + EXTRA:

@@ -138,3 +138,16 @@ very different scores across runs with Nemotron at temperature 0 (celestrion-nex
 jwt-scanner 0, 0, 0.71), so one run per deterministic condition is not reliable; (ii) on a design
 where the best two-agent split divides a class, G4a fell back to one agent. All results are kept in
 results/experiment_3 and will be reported as an underpowered run; no claim rests on them.
+
+## 2026-12-16 — Amendment v1.14 (before the confirmatory rerun)
+Registered after the v1.13 run and before any v1.14 call. Changes: (1) per-project test environments
+(`scripts/project_env.py`: declared requirements plus third-party imports of the reference code and
+tests that the shared base cannot import; base pins kept as constraints; the project itself never
+installed; the selection job's pip freeze is reused by every later job); (2) three runs for every
+condition, because identical teams varied strongly between runs in v1.13; (3) G4a deals whole classes
+evenly when the best two-agent cut splits a class; (4) model gpt-6-luna on Azure OpenAI (reasoning
+effort low, 16,000 completion tokens, temperature 0 sent and recorded if rejected); (5) a ceiling of
+900,000 new tokens per task job. Questions, margins, decision rules and the analysis script are
+unchanged. The v1.13 results are moved to results/experiment_3_v113 and stay reported. A zero-call
+harness check with a per-project environment reproduced the reference score in all 21 runs of
+emojichef.

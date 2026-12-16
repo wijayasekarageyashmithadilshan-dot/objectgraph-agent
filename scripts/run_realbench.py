@@ -135,10 +135,17 @@ def main() -> None:
             from objectgraph.graph import build_duty_graph
             k_task = select_k(build_duty_graph(task["design"]["diagram"]).W, plan["criterion"]["lambda"])[0]
             cl = a.conditions or (e2["conditions_team"] if k_task > 1 else e2["conditions_single"])
+            det = e2.get("deterministic_runs", 1)
             plan_runs = [(rid, c) for c in cl
-                         for rid in (range(e2["random_runs"]) if c in e2["random_conditions"] else [0])]
+                         for rid in (range(e2["random_runs"]) if c in e2["random_conditions"] else range(det))]
             print(f"{t}: k*={k_task} -> {'team' if k_task > 1 else 'single'} stratum, {len(plan_runs)} runs")
+        ceiling = e2.get("task_token_ceiling")
         for rid, c in plan_runs:
+            if ceiling and llm.usage.fresh_total >= ceiling:
+                print(f"{t}: token ceiling {ceiling} reached ({llm.usage.fresh_total} new tokens); "
+                      f"remaining runs skipped and reported as not run")
+                failed.append({"condition": c, "run_id": rid, "error": "task token ceiling reached; not run"})
+                continue
             if True:
                 out = Path(a.out) / t.replace("/", "__") / c / f"run{rid}"
                 try:
@@ -165,6 +172,7 @@ def main() -> None:
                 rows.append(s)
                 print(f"{t} {c} run{rid}: k={s['k']} pass={s['pass_rate']} ({sc['passed']}/{ref[t]['passed']}) "
                       f"tokens={s.get('tokens')}" + (f" (same team as {s['same_as']})" if s["same_as"] else ""))
+        print(f"{t}: new tokens sent this job = {llm.usage.fresh_input_tokens} in + {llm.usage.fresh_output_tokens} out")
         path = res / f"{t.replace('/', '__')}.json"
         old = json.loads(path.read_text())["rows"] if path.exists() else []
         keep = [r for r in old if (r["condition"], r["run_id"]) not in {(x["condition"], x["run_id"]) for x in rows}]

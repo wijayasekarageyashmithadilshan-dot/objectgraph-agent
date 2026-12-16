@@ -119,6 +119,17 @@ amendments:
       H2 (dependency predicts messages) is withdrawn as a hypothesis: the orchestrator hands code over along
       the dependency edges, so the correlation would be circular. H4 (extracted designs) is not run and is
       reported as untested.
+  - date: 2026-12-16
+    tag: prereg-v1.14
+    before_any_model_run: false   # v1.13 ran once (run 49623444485); its results are kept and reported
+    change: >
+      After the v1.13 run kept only 5 of 34 projects because their reference code could not import its own
+      dependencies in the shared test environment, each project now gets its own environment built from its
+      declared requirements and imports (scripts/project_env.py). Because identical teams produced very
+      different scores across runs in v1.13, every condition now runs three times. G4a now deals whole classes
+      evenly when the best two-agent cut splits a class (single-class designs have no class-atomic split).
+      The model changes to gpt-6-luna on Azure OpenAI (reasoning effort low, 16,000 completion tokens), and a
+      token ceiling per task is added. Questions, margins, decision rules and the analysis are unchanged.
 date_frozen: 2026-11-22            # fill in when you tag
 question: >
   On the same model, prompts and token cap, does the criterion team (G7) pass
@@ -254,13 +265,22 @@ experiment_2b:
   provider_limits: "If the provider refuses calls (credit or limit), the run stops and continues later from the cache."
 
 exp3_model:
-  provider: nvidia              # key in NVIDIA_API_KEY (GitHub repository secret; never in files)
-  name: nvidia/nemotron-3-ultra-550b-a55b
-  max_tokens_per_call: 16000    # raised from 8,000 (amendment v1.12)
-  why: "Experiment 3 (amendment v1.12)."
+  provider: azure               # Azure OpenAI v1 endpoint; key and endpoint in GitHub secrets AZURE_OPENAI_API_KEY / AZURE_OPENAI_ENDPOINT
+  name: gpt-6-luna
+  temperature: 0.0              # sent; if the deployment rejects a temperature, the model default is used and recorded per call
+  reasoning_effort: low
+  max_tokens_per_call: 16000    # max_completion_tokens, includes any reasoning tokens
+  why: >
+    Amendment v1.14: the v1.13 run with nvidia/nemotron-3-ultra-550b-a55b showed large run-to-run
+    variation for identical teams and many zero scores; a stronger, inexpensive model is registered for
+    the confirmatory run. The v1.13 Nemotron results stay reported as an underpowered run.
+  previous: {provider: nvidia, name: nvidia/nemotron-3-ultra-550b-a55b, max_tokens_per_call: 16000}
 
 experiment_3:
-  status: "plan v1.13 (2026-12-15) replaces the v1.12 design, which was never run (no call was made)"
+  status: >
+    plan v1.14 (2026-12-16). v1.13 ran once (5 eligible projects; results kept and reported as an
+    underpowered run). v1.14 changes only the test environment (per project), the number of runs
+    (3 for every condition), the G4a fallback for single-class splits, the model, and adds a token ceiling.
   why: >
     Supervisor review (5 Dec 2026): the earlier experiments compare grouping at a fixed team size, use only
     tasks where the criterion splits, and use random teams that split classes. This study separates
@@ -293,8 +313,15 @@ experiment_3:
   conditions_single: [G2, Hp, G4a, GC, G8]          # k* = 1 (G7 = G2, not run twice; Hp = best 2-agent split)
   random_conditions: [G4, G4a]
   random_runs: 3                                    # three independent random teams (seed 20261121 + run)
+  test_environment: >
+    v1.14: each project gets its own virtual environment on top of the shared base (scripts/project_env.py):
+    declared requirements (requirements*.txt, pyproject, setup.py) plus third-party imports of the reference
+    code and tests that the base cannot import; the base pins are kept as constraints and the project itself
+    is never installed. The selection job saves each environment's pip freeze and every later job rebuilds
+    it from that freeze, so all conditions are scored in the same environment.
   identical_teams: "Where a random draw equals the criterion's team (e.g. every agent owns one class), the pair is recorded as identical and counts as a zero difference; the number of such projects is reported."
-  deterministic_runs: 1                             # temperature 0: repeats of the same team are not independent
+  deterministic_runs: 3                             # v1.14: identical teams varied between runs in v1.13, so every condition runs 3 times
+  task_token_ceiling: 900000                        # v1.14: new tokens per task job; remaining runs are reported as not run
   G8: "objectgraph/architect.py: one Architect call (same inputs as the developers) proposes the number of developers and assigns every unit; units it omits go to developer 1; its tokens count towards G8."
   scoring: same as experiment_2
   unit_of_analysis: "project; random-team runs are averaged within project first"
@@ -327,7 +354,8 @@ experiment_3:
     Projects where every condition passes no test are kept in the primary analysis and listed; a
     sensitivity analysis without them is also reported.
   budget: >
-    Ceiling 30 million tokens for the whole study (200,000 per run cap). Abort and report if the provider
-    refuses calls repeatedly; completed runs stay cached and the run resumes from the cache.
+    v1.14: at most 900,000 new tokens per task job and 200,000 per run; with at most 28 tasks plus the
+    development gate the whole study cannot exceed about 26 million tokens (expected 6-9 million).
+    Abort and report if the provider refuses calls repeatedly; completed runs stay cached.
   analysis: "python scripts/analyse_exp3.py --results results/experiment_3"
   audit: "python scripts/audit_exp3.py --data <RealBench>  (pre-run integrity checks; results/audit_exp3.json)"
