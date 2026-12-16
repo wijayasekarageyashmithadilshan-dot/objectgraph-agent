@@ -1,0 +1,299 @@
+{
+ "floor_projects": [
+  "level1/avict18_speedtester",
+  "level1/joseph-crowley_directory-to-markdown",
+  "level3/nsm_port_scanner"
+ ],
+ "sensitivity_without_floor": {
+  "Q1_G7_vs_G4a": {
+   "projects": 6,
+   "wins": 3,
+   "losses": 0,
+   "mean_pass_diff": 0.1009,
+   "pass_diff_ci90": [
+    0.0202,
+    0.1916
+   ],
+   "non_inferior": true,
+   "superior_ci": true,
+   "sign_flip_p_one_sided": 0.125,
+   "median_token_ratio": 1.0,
+   "token_ratio_ci95": [
+    0.9321,
+    1.0265
+   ],
+   "meaningful_saving": false
+  },
+  "Q1_G7_vs_G4": {
+   "projects": 6,
+   "wins": 2,
+   "losses": 3,
+   "mean_pass_diff": 0.0551,
+   "pass_diff_ci90": [
+    -0.0616,
+    0.1728
+   ],
+   "non_inferior": true,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.2812,
+   "median_token_ratio": 0.9141,
+   "token_ratio_ci95": [
+    0.778,
+    1.0039
+   ],
+   "meaningful_saving": false
+  },
+  "Q2_team_G7_vs_G2": {
+   "projects": 6,
+   "wins": 2,
+   "losses": 3,
+   "mean_pass_diff": -0.1309,
+   "pass_diff_ci90": [
+    -0.2669,
+    0.0033
+   ],
+   "non_inferior": false,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.9062,
+   "median_token_ratio": 3.084,
+   "token_ratio_ci95": [
+    1.4719,
+    5.5031
+   ],
+   "meaningful_saving": false
+  },
+  "Q2_all_P_vs_G2": {
+   "projects": 17,
+   "wins": 2,
+   "losses": 3,
+   "mean_pass_diff": -0.0462,
+   "pass_diff_ci90": [
+    -0.1026,
+    0.0037
+   ],
+   "non_inferior": false,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.9062,
+   "median_token_ratio": 1.0,
+   "token_ratio_ci95": [
+    1.0,
+    1.5613
+   ],
+   "meaningful_saving": false
+  },
+  "Q2_all_P_vs_G8": {
+   "projects": 17,
+   "wins": 4,
+   "losses": 3,
+   "mean_pass_diff": -0.073,
+   "pass_diff_ci90": [
+    -0.177,
+    0.0112
+   ],
+   "non_inferior": false,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.7734,
+   "median_token_ratio": 0.7441,
+   "token_ratio_ci95": [
+    0.6741,
+    0.7976
+   ],
+   "meaningful_saving": true
+  },
+  "Q2_team_G7_vs_G8": {
+   "projects": 6,
+   "wins": 2,
+   "losses": 3,
+   "mean_pass_diff": -0.2173,
+   "pass_diff_ci90": [
+    -0.4702,
+    0.02
+   ],
+   "non_inferior": false,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.8125,
+   "median_token_ratio": 1.1443,
+   "token_ratio_ci95": [
+    0.6749,
+    1.7062
+   ],
+   "meaningful_saving": false
+  },
+  "Q2_single_G2_vs_G8": {
+   "projects": 11,
+   "wins": 2,
+   "losses": 0,
+   "mean_pass_diff": 0.0057,
+   "pass_diff_ci90": [
+    0.0,
+    0.0153
+   ],
+   "non_inferior": true,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.25,
+   "median_token_ratio": 0.6977,
+   "token_ratio_ci95": [
+    0.6004,
+    0.7763
+   ],
+   "meaningful_saving": true
+  },
+  "Q3_Hm_vs_G7": {
+   "projects": 6,
+   "wins": 1,
+   "losses": 3,
+   "mean_pass_diff": -0.0241,
+   "pass_diff_ci90": [
+    -0.1199,
+    0.0864
+   ],
+   "non_inferior": false,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.6875,
+   "median_token_ratio": 0.7842,
+   "token_ratio_ci95": [
+    0.6067,
+    0.8604
+   ],
+   "meaningful_saving": true
+  },
+  "Q3_Hp_vs_G7": {
+   "projects": 6,
+   "wins": 3,
+   "losses": 3,
+   "mean_pass_diff": 0.0158,
+   "pass_diff_ci90": [
+    -0.2057,
+    0.2167
+   ],
+   "non_inferior": false,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.4688,
+   "median_token_ratio": 1.2282,
+   "token_ratio_ci95": [
+    1.1185,
+    1.3402
+   ],
+   "meaningful_saving": false
+  },
+  "Q4_G2_vs_Hp": {
+   "projects": 11,
+   "wins": 9,
+   "losses": 1,
+   "mean_pass_diff": 0.1736,
+   "pass_diff_ci90": [
+    0.0546,
+    0.3136
+   ],
+   "non_inferior": true,
+   "superior_ci": true,
+   "sign_flip_p_one_sided": 0.0059,
+   "median_token_ratio": 0.7157,
+   "token_ratio_ci95": [
+    0.6486,
+    0.7717
+   ],
+   "meaningful_saving": true
+  },
+  "Q4_G2_vs_G4a": {
+   "projects": 11,
+   "wins": 5,
+   "losses": 1,
+   "mean_pass_diff": 0.1008,
+   "pass_diff_ci90": [
+    0.0075,
+    0.1995
+   ],
+   "non_inferior": true,
+   "superior_ci": true,
+   "sign_flip_p_one_sided": 0.0625,
+   "median_token_ratio": 0.7711,
+   "token_ratio_ci95": [
+    0.6486,
+    1.0
+   ],
+   "meaningful_saving": false
+  },
+  "Q4_G2_vs_GC": {
+   "projects": 11,
+   "wins": 3,
+   "losses": 2,
+   "mean_pass_diff": 0.1226,
+   "pass_diff_ci90": [
+    -0.0028,
+    0.2781
+   ],
+   "non_inferior": true,
+   "superior_ci": false,
+   "sign_flip_p_one_sided": 0.1562,
+   "median_token_ratio": 0.6486,
+   "token_ratio_ci95": [
+    0.4209,
+    1.0
+   ],
+   "meaningful_saving": false
+  }
+ },
+ "run_variability": {
+  "conditions_with_repeats": 69,
+  "median_sd": 0.043,
+  "max_sd": 0.471,
+  "conditions_with_zero_and_nonzero_runs": 26
+ },
+ "lambda_kstar_team_stratum": {
+  "level1/KOSASIH_celestrion-nexus-core": {
+   "0.0": 6,
+   "0.05": 6,
+   "0.1": 6,
+   "0.2": 6,
+   "0.3": 6,
+   "0.5": 6,
+   "1.0": 1
+  },
+  "level1/tsensei_Semantic-Markdown-Parser": {
+   "0.0": 2,
+   "0.05": 2,
+   "0.1": 2,
+   "0.2": 2,
+   "0.3": 2,
+   "0.5": 2,
+   "1.0": 2
+  },
+  "level3/Sikerdebaard_ducopy": {
+   "0.0": 8,
+   "0.05": 8,
+   "0.1": 8,
+   "0.2": 8,
+   "0.3": 8,
+   "0.5": 8,
+   "1.0": 8
+  },
+  "level3/xqtr_feedln": {
+   "0.0": 2,
+   "0.05": 2,
+   "0.1": 2,
+   "0.2": 2,
+   "0.3": 2,
+   "0.5": 2,
+   "1.0": 2
+  },
+  "level3/ArborParser": {
+   "0.0": 8,
+   "0.05": 8,
+   "0.1": 8,
+   "0.2": 8,
+   "0.3": 8,
+   "0.5": 2,
+   "1.0": 2
+  },
+  "level3/symeval": {
+   "0.0": 2,
+   "0.05": 2,
+   "0.1": 2,
+   "0.2": 2,
+   "0.3": 2,
+   "0.5": 2,
+   "1.0": 2
+  }
+ }
+}

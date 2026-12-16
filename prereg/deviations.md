@@ -157,3 +157,12 @@ The pipeline replaces `llm.usage` for every run, so the per-task ceiling and the
 job" line saw only the most recent run. In the v1.14 run (started 09:19 UTC) the ceiling therefore could
 not stop a task; each run was still capped at 200,000 tokens. Measurement is unaffected (per-run tokens
 are recorded separately). Fixed for later runs with a job-level counter that is never reset.
+
+## 2026-12-16 — Supplementary analyses after the Experiment 3 results
+The registered floor rule asks for a sensitivity analysis without projects that pass no test in any
+condition. scripts/analyse_exp3.py applied it to Q1 only, but the three floor projects are all in the
+single-agent stratum. scripts/exp3_supplementary.py repeats every registered comparison without them, with
+the same functions and margins, and also reports run-to-run variability and the k* of the team-stratum
+designs under the per-agent penalty λ (read from results/alternatives/lambda.csv, computed on 15 Dec 2026,
+before any Experiment 3 call). These analyses were added after the results and are reported as such; the
+failure analysis (scripts/diagnose_exp3.py) is exploratory.

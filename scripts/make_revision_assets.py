@@ -131,6 +131,8 @@ def main() -> None:
     nexc = len(SEL["excluded"]); nnc = sum(len(v) for v in SEL.get("not_checked", {}).values())
     nT, nS = len(E3["tasks"]["team"]), len(E3["tasks"]["single"]); nF = len(E3["floor_projects"])
     H = E3["holm"]
+    SUP = json.loads((ROOT / "results/experiment_3/supplementary.json").read_text())
+    q4f = SUP["sensitivity_without_floor"]["Q4_G2_vs_Hp"]; RV = SUP["run_variability"]; LAM = SUP["lambda_kstar_team_stratum"]
 
     def iv(q):
         return f"{q['mean_pass_diff']:+.3f} [{q['pass_diff_ci90'][0]:.3f}, {q['pass_diff_ci90'][1]:.3f}]".replace("-", "−")
@@ -176,11 +178,14 @@ def main() -> None:
         "project bootstraps; exact one-sided sign-flip tests are secondary, with Holm correction across the four registered "
         "superiority tests, and p > 0.05 is never read as parity (scripts/analyse_exp3.py, written before any call).",
         "{bi:Results:} Table @@T:exp3@@ and Fig. @@F:exp3fig@@ give every registered comparison. "
-        f"{['No', 'One', 'Two', 'Three', 'Four', 'Five'][nF]} single-agent projects scored zero in every condition and are kept, as registered. "
         f"{{i:Not splitting when k* = 1 is confirmed.}} On the {nS} single-agent projects, one agent passed more tests than the best "
         f"two-agent split on {q4['wins']} projects and fewer on {q4['losses']} (mean difference {iv(q4)}; Holm-adjusted p = "
         f"{H['Q4_G2_vs_Hp']:.3f}) with a median {100 * (1 - q4['median_token_ratio']):.0f}% fewer tokens, and it was non-inferior "
         "to class-atomic random splits and to one agent per class. "
+        f"{['No', 'One', 'Two', 'Three', 'Four', 'Five'][nF]} of these projects scored zero in every condition and are kept, as "
+        f"registered; without them, as the floor rule also requires, the result is unchanged ({q4f['wins']} wins, "
+        f"{q4f['losses']} loss, mean difference {iv(q4f)}; computed by a supplementary script because the registered one "
+        "applied this check to the team stratum only). "
         f"{{i:Splitting when k* > 1 did not pay.}} On the {nT} team projects, the criterion’s team passed fewer tests than one agent "
         f"(mean difference {iv(q2t)}) at a median {q2t['median_token_ratio']:.1f} times its tokens, so the registered condition for "
         "useful splitting was not met. "
@@ -224,15 +229,21 @@ def main() -> None:
         f"by class, {BIG['zero']} passed no test, while the {BIG['runs'] - BIG['zero']} whose modules fitted together passed "
         f"{BIG['lo']:.0%}–{BIG['hi']:.0%} of the reference tests; the architect’s teams of three to six agents passed 74–86% and "
         "one agent 29% and 64%. The failure is therefore one of coordination rather than capability: the design graph measures "
-        "coupling in the design, not the cost of agreeing on interfaces, which grows with every additional owner.")
+        "coupling in the design, not the cost of agreeing on interfaces, which grows with every additional owner. The same "
+        f"all-or-nothing pattern explains the run-to-run variation: in {RV['conditions_with_zero_and_nonzero_runs']} of "
+        f"{RV['conditions_with_repeats']} conditions with distinct repeated runs, one run passed no test and another passed some, "
+        f"although the median standard deviation over runs was only {RV['median_sd']:.2f}. The optional per-agent penalty would "
+        "not have avoided these teams: in the λ curves computed before Experiment 3 (Section V), k* stays at 8 for both large "
+        f"designs up to λ = 0.3, and for ducopy up to λ = 1. A penalty on head count is therefore not a substitute for a model of "
+        "interface coordination.")
     REV["exp3_discussion"] = (
         "The registered study gives one confirmed positive result and one clear negative one. The criterion is useful as a "
         "{i:no-split detector}: when it says one agent is enough, one agent is at least as correct as any two-agent split and "
         "cheaper, and this held after correction for multiple tests. When it recommends a team, the team is not better than one "
         "agent, and the largest teams fail by integration. The rule therefore answers {i:whether} to split better than "
-        "{i:how much} to split. Two directions follow directly from the failure analysis: a per-agent coordination penalty (the "
-        "rule’s optional λ, here fixed at 0 and not tuned on these projects) and shared interface contracts written before the "
-        "agents start. Both must be tested on fresh projects.")
+        "{i:how much} to split. Because a penalty on head count barely moves k* on these designs, the failure analysis points to "
+        "two other directions: sizing that models the cost of agreeing on interfaces, and shared interface contracts written "
+        "before the agents start, so that separately written modules fit together. Both must be tested on fresh projects.")
     REV["discussion"] = (
         "Three results hold within the limits above. First, against random teams of the same sizes, the criterion’s teams used "
         "fewer tokens on every project with both models, but Section VII-E shows that part of this is structural, because "
@@ -253,7 +264,7 @@ def main() -> None:
         "fewer tokens. Its team recommendations were not: teams did not beat one agent, and teams of seven to nine agents mostly "
         "failed because their modules did not fit together. The practical message is that a cheap structural check can tell when "
         "one coding agent is enough, and that splitting beyond a few agents needs explicit interface coordination. Future work will "
-        "test a coordination penalty and interface contracts on fresh projects, designs written from requirements, a repair loop "
+        "test coordination-aware sizing and interface contracts on fresh projects, designs written from requirements, a repair loop "
         "and further models.")
     REV["abstract"] = (
         "Multi-agent systems built on large language models (LLMs) increasingly write software, yet whether to use one agent or "
