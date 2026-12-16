@@ -29,8 +29,8 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
       - name: Shared base for every project environment, and the main environment
         run: |
-          sudo /usr/bin/python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
-          sudo /usr/bin/python3 -m pip install -q --break-system-packages -r scripts/realbench_test_requirements.txt
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
           python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN gdown
       - name: Download RealBench once
         run: |
@@ -79,8 +79,8 @@ jobs:
       - name: System packages and shared base
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
-          sudo /usr/bin/python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
-          sudo /usr/bin/python3 -m pip install -q --break-system-packages -r scripts/realbench_test_requirements.txt
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
           python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
       - name: One tiny test call (checks key, endpoint and model; about 30 tokens)
         env:
@@ -150,8 +150,8 @@ jobs:
       - name: System packages and shared base
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
-          sudo /usr/bin/python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu
-          sudo /usr/bin/python3 -m pip install -q --break-system-packages -r scripts/realbench_test_requirements.txt
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
           python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
       - uses: actions/download-artifact@v4
         with:
