@@ -580,7 +580,7 @@ def build(template: Path, out: Path) -> None:
     front.append(paras[0])   # date of publication line (filled by IEEE)
     front.append(paras[1].replace("ACCESS.2024.Doi Number", "ACCESS.2026.Doi Number") if "Doi Number" in paras[1] else paras[1])
     front.append('<w:p><w:pPr><w:pStyle w:val="PaperTitle"/></w:pPr>' + runs(
-        "When Is One Coding Agent Enough? A Pre-Registered Study of Design-Conditioned Team Sizing for Large Language Model Agents") + "</w:p>")
+        "ObjectGraph-Agent: Deciding When One Large Language Model Coding Agent Is Enough From UML Class Diagrams") + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="AU"/><w:spacing w:after="0"/></w:pPr>' + runs(
         "Yashmitha Dilshan{sup:1}, Achala Aponso{sup:2}, (Member, IEEE), and Maninda Edirisooriya{sup:1}") + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="PI"/><w:spacing w:after="0"/><w:ind w:firstLine="0"/></w:pPr>' + runs(
@@ -664,7 +664,7 @@ def build(template: Path, out: Path) -> None:
     core = tmp / "docProps/core.xml"
     if core.exists():
         c = core.read_text(encoding="utf-8")
-        c = re.sub(r"<dc:title>.*?</dc:title>", "<dc:title>When Is One Coding Agent Enough? A Pre-Registered Study of Design-Conditioned Team Sizing for Large Language Model Agents</dc:title>", c)
+        c = re.sub(r"<dc:title>.*?</dc:title>", "<dc:title>ObjectGraph-Agent: Deciding When One Large Language Model Coding Agent Is Enough From UML Class Diagrams</dc:title>", c)
         c = re.sub(r"<dc:creator>.*?</dc:creator>", "<dc:creator>Yashmitha Dilshan</dc:creator>", c)
         core.write_text(c, encoding="utf-8")
 
