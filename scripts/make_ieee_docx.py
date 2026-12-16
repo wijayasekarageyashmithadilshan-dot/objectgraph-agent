@@ -19,6 +19,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -27,6 +28,9 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[1]
 
 # --------------------------------------------------------------------------- references
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plain_style import plain  # noqa: E402
+
 REFS = {
  "hong2024metagpt": 'S. Hong {i:et al.}, “MetaGPT: Meta programming for a multi-agent collaborative framework,” in {i:Proc. Int. Conf. Learn. Represent. (ICLR)}, 2024.',
  "qian2024chatdev": 'C. Qian {i:et al.}, “ChatDev: Communicative agents for software development,” in {i:Proc. 62nd Annu. Meeting Assoc. Comput. Linguistics (ACL)}, 2024, doi: 10.18653/v1/2024.acl-long.810.',
@@ -172,7 +176,7 @@ class Doc:
                          f'<w:numId w:val="{self.h2num}"/></w:numPr></w:pPr>{runs(title.upper())}</w:p>')
 
     def p(self, text: str, first: bool = False):
-        self.body.append(para("PARA" if first else "PARAIndent", text, "<w:widowControl/>"))
+        self.body.append(para("PARA" if first else "PARAIndent", plain(text), "<w:widowControl/>"))
 
     def eq(self, text: str, number: int):
         # column width = (11520 - 2*740 - 400) / 2 = 4820 twips: centre tab mid-column, right tab at the edge
@@ -203,7 +207,7 @@ class Doc:
                    '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>'
                    '</wp:inline></w:drawing></w:r>')
         self.body.append(f'<w:p><w:pPr><w:pStyle w:val="FigureCaption"/><w:keepNext/><w:jc w:val="center"/></w:pPr>{drawing}</w:p>')
-        self.body.append(para("FigCaption", caption, "<w:keepLines/>"))
+        self.body.append(para("FigCaption", plain(caption), "<w:keepLines/>"))
 
     def photo(self, png: Path, n: int) -> str:
         """Author photo, 1 in x 1.25 in, floating at the left of the biography (square wrap)."""
@@ -254,7 +258,7 @@ class Doc:
                          f'<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="50" w:type="dxa"/><w:right w:w="50" w:type="dxa"/></w:tblCellMar>'
                          f'</w:tblPr><w:tblGrid>{grid}</w:tblGrid>{"".join(trs)}</w:tbl>')
         if notes:
-            self.body.append(para("FootnoteText", notes, '<w:spacing w:before="40" w:after="160"/>'))
+            self.body.append(para("FootnoteText", plain(notes), '<w:spacing w:before="40" w:after="160"/>'))
         else:
             self.body.append('<w:p><w:pPr><w:spacing w:before="0" w:after="120"/></w:pPr></w:p>')
 
@@ -270,6 +274,7 @@ REV = json.loads((ROOT / "paper/generated/revision.json").read_text())
 def build_content(d: Doc, S: dict, REFT: list) -> dict:
     AG = json.loads((ROOT / "paper/generated/agent.json").read_text())
     E2 = json.loads((ROOT / "paper/generated/exp2.json").read_text())
+    E2["protocol"] = E2["protocol"].replace("Seventeen projects qualify; ", "Seventeen projects qualify, and ").replace(" are unusable because", " of them are unusable because")
     E2["structural"] = E2["structural"].replace("and the recommended size grows with difficulty: on average", "and the recommended size varies with difficulty and is largest at level 4: on average")
     has_pilot = bool(AG.get("pilot_rows"))
     ref_tab = "Table @@T:devref@@"
@@ -299,9 +304,9 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.h2("Searched, learned and pruned teams")
     d.p("Automated design of agentic systems (ADAS) and AFlow search over agent programs and workflows using scored executions {cite:hu2025adas,zhang2025aflow}, and multi-agent architecture search (MaAS) learns a query-dependent distribution over architectures {cite:zhang2025maas}. A second line learns communication topologies over a given pool of agents: G-Designer decodes a task-adaptive topology with a graph auto-encoder {cite:zhang2025gdesigner}, AgentPrune and AgentDropout remove redundant messages and agents {cite:zhang2025agentprune,wang2025agentdropout}, and ARG-Designer generates the collaboration graph autoregressively {cite:li2026argdesigner}. For software development, EvoMAC revises a team of coding agents using test feedback {cite:hu2025evomac}. All of these methods need scored tasks, training runs or test feedback, and most start from a given pool of agents. The criterion proposed here needs none of these and is applied once per design; for the same reason, search methods such as AFlow and MaAS are not run as baselines, since they would choose a team with test feedback that the other conditions do not receive.", first=True)
     d.h2("How many agents?")
-    d.p("In peer-reviewed work, Zhang {i:et al.} {cite:zhang2026rethinking} recommend evaluating efficiency methods against random and single-agent baselines, and Jwalapuram {i:et al.} {cite:jwalapuram2026illusion} find that automatically generated multi-agent systems often underperform a single agent. Three recent preprints point in the same direction: Kim {i:et al.} {cite:kim2025scaling} model how agent-system performance depends on coordination structure, model capability and task properties and report that coordination can hurt on sequential tasks; Li {i:et al.} {cite:li2026scalingbehavior} report that the best number of agents depends on the task and the model; and Bertalanič and Fortuna {cite:bertalanic2026ringelmann} fit a scaling law for effective team size from small pilot runs on reasoning benchmarks. These studies size teams from executions on reasoning or tool-use tasks; this article sizes them from the structure of a software design, before execution, and adopts their recommended controls.", first=True)
+    d.p("In peer-reviewed work, Zhang {i:et al.} {cite:zhang2026rethinking} recommend evaluating efficiency methods against random and single-agent baselines, and Jwalapuram {i:et al.} {cite:jwalapuram2026illusion} find that automatically generated multi-agent systems often underperform a single agent. Three recent preprints point in the same direction: Kim {i:et al.} {cite:kim2025scaling} model how agent-system performance depends on coordination structure, model capability and task properties and report that coordination can hurt on sequential tasks; Li {i:et al.} {cite:li2026scalingbehavior} report that the best number of agents depends on the task and the model; and Bertalanič and Fortuna {cite:bertalanic2026ringelmann} fit a scaling law for effective team size from small pilot runs on reasoning benchmarks. These studies size teams from executions on reasoning or tool-use tasks; this article sizes them from the structure of a software design, before execution. It adopts the random-team and single-agent controls recommended in the peer-reviewed study of Zhang {i:et al.} {cite:zhang2026rethinking}.", first=True)
     d.h2("Closest work: cohesion-aware partitioning of code")
-    d.p("Co-Coder is the closest work {cite:yang2026cocoder}. It also works before code generation: an LLM turns product specifications and UML class and sequence diagrams into a repository interface blueprint, refined by a self-critique loop; a file-level dependency graph is built from that blueprint; hub files are isolated; the rest is partitioned with Infomap {cite:rosvall2008infomap}, whose number of groups follows from the partition and can be one; and a dependency-aware scheduler with test-driven repair executes the groups. Design-first operation and the single-agent case are therefore not new. The differences are narrower. The unit of assignment here is a duty read directly from a supplied class diagram, with no planning call when the design is valid; the team size is chosen by an explicit score over the cuts of one deterministic hierarchy, with an optional per-agent penalty; and the evaluation isolates grouping from size with size-matched and class-atomic random teams, which Co-Coder’s evaluation does not include. Condition G6 applies Infomap to the same duty graph; it is an ablation of the partitioner, not a reimplementation of Co-Coder. Table @@T:cmp@@ compares these approaches with MQ-based modularization and an LLM architect.", first=True)
+    d.p("Co-Coder is the closest work {cite:yang2026cocoder}. It also works before code generation. An LLM turns product specifications and UML class and sequence diagrams into a repository interface blueprint, which a self-critique loop refines. A file-level dependency graph is built from that blueprint, hub files are isolated, and the rest is partitioned with Infomap {cite:rosvall2008infomap}, whose number of groups follows from the partition and can be one. A dependency-aware scheduler with test-driven repair then executes the groups. Design-first operation and the single-agent case are therefore not new. The differences are narrower. Here the unit of assignment is a duty read directly from a supplied class diagram, with no planning call when the design is valid. The team size is chosen by an explicit score over the cuts of one deterministic hierarchy, with an optional per-agent penalty. The evaluation also isolates grouping from size with size-matched and class-atomic random teams, which Co-Coder’s evaluation does not include. Condition G6 applies Infomap to the same duty graph; it is an ablation of the partitioner, not a reimplementation of Co-Coder. Table @@T:cmp@@ compares these approaches with MQ-based modularization and an LLM architect.", first=True)
     d.section_break(2)
     d.table("Closest Approaches to Choosing and Partitioning a Team",
             ["Approach", "Input", "Unit assigned", "How the number of agents is chosen", "Extra LLM planning", "Execution", "Controls reported"],
@@ -314,7 +319,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             notes="Entries for Co-Coder and CodeTeam summarize the published descriptions; neither is reimplemented here. G8 is a simplified one-call architect (Section VIII).")
     d.section_break(1)
     d.h2("Software modularization and design generation")
-    d.p("MQ and the Bunch tool cluster existing source code into modules {cite:mancoridis1998bunch,mitchell2006bunch}, and responsibility-driven design and CRC cards assign duties to objects {cite:wirfsbrock1989responsibility,beck1989crc}, which is where the notion of a responsibility used here comes from. Agent-oriented methodologies such as Gaia, Tropos and Prometheus also assign roles and responsibilities to agents during analysis {cite:wooldridge2000gaia,bresciani2004tropos,padgham2002prometheus}, but by hand and without a rule for the number of agents. NOMAD generates UML class diagrams from natural-language requirements with a multi-agent pipeline {cite:giannouris2025nomad}, which makes a design-first workflow realistic.", first=True)
+    d.p("MQ and the Bunch tool cluster existing source code into modules {cite:mancoridis1998bunch,mitchell2006bunch}, and responsibility-driven design and CRC cards assign duties to objects {cite:wirfsbrock1989responsibility,beck1989crc}, which is where the notion of a responsibility used here comes from. Agent-oriented methodologies such as Gaia, Tropos and Prometheus also assign roles and responsibilities to agents during analysis {cite:wooldridge2000gaia,bresciani2004tropos,padgham2002prometheus}, but by hand and without a rule for the number of agents. NOMAD, a preprint, generates UML class diagrams from natural-language requirements with a multi-agent pipeline {cite:giannouris2025nomad}. It is cited as one example of producing designs before code, and no result here depends on it.", first=True)
 
     d.h1("Problem Formulation")
     d.p("A {i:domain model} 𝓜 is a class diagram with classes, their methods and attributes, and typed relations (association, dependency, aggregation, composition, inheritance and realization).", first=True)
@@ -330,7 +335,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.eq("MQ(π) = mean{sub:i} {i:A}{sub:i} − mean{sub:i<j} {i:E}{sub:ij},", 2)
     d.p("where the first mean runs over the {i:k} groups and the second over the {i:k}({i:k}−1)/2 pairs of groups, with MQ(π) = {i:A}{sub:1} when {i:k} = 1. Average-linkage agglomerative clustering on the distance 1 − {i:W} yields a nested family π{sub:1}, …, π{sub:n} with exactly {i:k} groups at level {i:k}. The selected team size is")
     d.eq("{i:k}* = arg max{sub:k} [MQ(π{sub:k}) − λ({i:k}−1)/({i:n}−1)],", 3)
-    d.p("with ties broken towards fewer agents. The penalty λ ≥ 0 charges for each additional agent; λ = 0 is the pre-registered default. In summary, the procedure (i) builds the duty graph, (ii) computes the average-linkage cut for every {i:k}, (iii) scores each cut with (3), and (iv) returns {i:k}* and π{sub:k*}, one agent per group.")
+    d.p("with ties broken towards fewer agents. The penalty λ ≥ 0 charges for each additional agent, and the pre-registered default is λ = 0. In summary, the procedure (i) builds the duty graph, (ii) computes the average-linkage cut for every {i:k}, (iii) scores each cut with (3), and (iv) returns {i:k}* and π{sub:k*}, one agent per group.")
     d.p("{bi:Conventions:} Within-group weight is counted in both orders and between-group weight once, as in (2). Ties in the hierarchy follow SciPy’s deterministic order, and ties in (3) go to fewer agents. A design with one duty, or a graph without edges, gets {i:k}* = 1 with zero cut and zero penalty. Equation (3) searches only the nested family of one hierarchy, so π{sub:k*} is the best cut within that hierarchy, not over all partitions; for the 16 designs with at most 10 duties, exhaustive search over all partitions finds a higher MQ in one case (by 0.003). Building the hierarchy takes O({i:n}{sup:2} log {i:n}) time and scoring all {i:n} cuts O({i:n}{sup:3}) in this implementation; on one CPU core the procedure took a median of 5 ms on DevBench and 33 ms on RealBench designs, and at most 0.94 s (141 duties). Fig. 1 illustrates the procedure on one DevBench project.")
     d.h2("Cost of a random team of the same sizes")
     d.p("A fair control keeps the team sizes fixed and changes only {i:which} duties go together {cite:zhang2026rethinking}. Its expected cut has a closed form.", first=True)
@@ -528,14 +533,21 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             rr, [2300, 1200, 1300], size=15, key="devref",
             notes="Fresh virtual environment per project; coverage flags removed. TextCNN needs a model download that this build environment blocks; on Google Colab its reference code passes 5 of 13 tests, so it is excluded from the pilot.")
 
-    d.h1("Data and Code Availability", numbered=False)
-    d.p("All code, the pre-registration file with its dated amendments and release tags (prereg-v1 to prereg-v1.14), prompts, cached model responses, generated tables and figures are available at https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent. Running bash reproduce.sh regenerates every structural result, and the agent tables can be rebuilt offline from the cached responses. DevBench is publicly available and is used at commit {N:DevBenchCommit}. RealBench has no licence that permits redistribution, so the repository contains only project names, counts and results; the script that downloads RealBench is included.", first=True)
+    d.h1("Datasets and Code", numbered=False)
+    d.p("{i:Code and results of this study:} all code, the pre-registration file with its dated amendments and release tags (prereg-v1 to prereg-v1.14), prompts, cached model responses, generated tables and figures are available at https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent. The version used for this article is archived on Zenodo with the DOI [Zenodo DOI to be added]. Running bash reproduce.sh regenerates every structural result, and the agent tables can be rebuilt offline from the cached responses.", first=True)
+    d.p("{i:DevBench} {cite:li2024devbench} provides the 22 designs of the structural study and the pilot. It is publicly available at https://github.com/open-compass/DevBench and is used at commit {N:DevBenchCommit}.")
+    d.p("{i:RealBench} {cite:li2026realbench} provides the 61 designs and the projects of Experiments 2, 2b and 3. Its licence does not permit redistribution, so the repository contains only project names, counts and results, together with the script that downloads the benchmark from its authors.")
+    d.p("{i:Software:} the analysis uses Python with NumPy, SciPy, NetworkX and Infomap {cite:rosvall2008infomap}, and Louvain {cite:blondel2008louvain} for the comparison policies. Exact versions are pinned in the repository.")
     d.h1("Ethics Statement", numbered=False)
     d.p("This study did not involve human participants, animals or personal data. All generated code was executed only in isolated sandboxes.", first=True)
     d.h1("Conflict of Interest", numbered=False)
     d.p("The authors declare no competing interests.", first=True)
+    d.h1("Use of Generative AI Tools", numbered=False)
+    d.p("Generative AI was used in two different roles, and both are reported here.", first=True)
+    d.p("{i:As the object of study:} the coding agents in Sections VI to VIII are large language models. Qwen3-Coder-30B-A3B was used in the pilot, DeepSeek V4.1 Flash in Experiment 2, NVIDIA Nemotron 3 Ultra in Experiment 2b, and gpt-6-luna on Azure OpenAI in Experiment 3. Their settings are given with each experiment, and every prompt and response is released.")
+    d.p("{i:As a research assistant:} Claude (Anthropic, including Claude Opus 5.5) {cite:anthropic2026claude} was used from November to December 2026. It wrote first drafts of the experiment and analysis code (the objectgraph package and the scripts in the repository), the pre-registration amendments and the figure scripts. It also wrote first drafts of the text of Sections I to X and Appendix A, which the authors revised, searched for literature and helped to check references and the manuscript format. Every number in this article is produced by the released code from the released results, not written by the assistant. The authors designed the study, made every pre-registration and analysis decision, checked all code, results and references, and are fully responsible for the article.")
     d.h1("Acknowledgment", numbered=False)
-    d.p("Claude (Anthropic, including Claude Opus 5.5) {cite:anthropic2026claude} was used as an AI assistant from November to December 2026. It wrote first drafts of the experiment and analysis code (the objectgraph package and the scripts in the repository), the pre-registration amendments, the figure scripts, and first drafts of the text of Sections I–X and Appendix A, which the authors revised; it also searched for literature and helped to check references. Every number in this article is produced by the released code from the released results, not written by the assistant. The authors designed the study, made every pre-registration and analysis decision, checked all code, results and references, and are fully responsible for the article.", first=True)
+    d.p("The authors thank Prof. Roshan Ragel and Dr. Haritha Thilakarathna for their comments on the research. In line with IEEE policy, the use of AI-generated content is disclosed here: Claude (Anthropic) {cite:anthropic2026claude} drafted code and text in Sections I to X and Appendix A, which the authors revised and checked, as described in the section Use of Generative AI Tools.", first=True)
     return {}
 
 
@@ -572,15 +584,16 @@ def build(template: Path, out: Path) -> None:
     front.append('<w:p><w:pPr><w:pStyle w:val="AU"/><w:spacing w:after="0"/></w:pPr>' + runs(
         "Yashmitha Dilshan{sup:1}, Achala Aponso{sup:2}, (Member, IEEE), and Maninda Edirisooriya{sup:1}") + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="PI"/><w:spacing w:after="0"/><w:ind w:firstLine="0"/></w:pPr>' + runs(
-        "{sup:1}School of Computing, University of Westminster, 309 Regent Street, London W1B 2HW, U.K., in collaboration with the Informatics Institute of Technology, Colombo, Sri Lanka (e-mail: yashmitha.20211432@iit.ac.lk; maninda.e@iit.ac.lk)") + "</w:p>")
+        "{sup:1}School of Computing, Informatics Institute of Technology, 57 Ramakrishna Road, Colombo 00600, Sri Lanka (e-mail: yashmitha.20211432@iit.ac.lk; maninda.e@iit.ac.lk)") + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="PI"/><w:spacing w:before="0"/><w:ind w:firstLine="0"/></w:pPr>' + runs(
-        "{sup:2}School of Electrical Engineering, Computing and Mathematical Sciences, Curtin University, Bentley, WA 6102, Australia") + "</w:p>")
+        "{sup:2}School of Electrical Engineering, Computing and Mathematical Sciences, Curtin University, Bentley, WA 6102, Australia (e-mail: [Curtin e-mail to be added])") + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="PI"/><w:spacing w:before="100" w:after="100"/><w:ind w:right="1598" w:firstLine="0"/></w:pPr>' + runs(
         "Corresponding author: Y. Dilshan (e-mail: yashmitha.20211432@iit.ac.lk; ORCID: 0009-0002-2591-6018).") + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="FootnoteText"/><w:spacing w:after="540"/><w:ind w:firstLine="0"/></w:pPr>' + runs(
         "This work did not receive any specific funding.") + "</w:p>")
     E2 = json.loads((ROOT / "paper/generated/exp2.json").read_text())
-    abstract = REV["abstract"]
+    E2["protocol"] = E2["protocol"].replace("Seventeen projects qualify; ", "Seventeen projects qualify, and ").replace(" are unusable because", " of them are unusable because")
+    abstract = plain(REV["abstract"])
     front.append('<w:p><w:pPr><w:pStyle w:val="Abstract"/></w:pPr><w:r><w:rPr><w:rStyle w:val="H5CharChar"/></w:rPr><w:t>ABSTRACT</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r>' + runs(abstract) + "</w:p>")
     front.append('<w:p><w:pPr><w:pStyle w:val="IT"/></w:pPr><w:r><w:rPr><w:rStyle w:val="H5CharChar"/></w:rPr><w:t>INDEX TERMS</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r>' + runs(
         "Graph partitioning, large language models, multi-agent systems, pre-registration, software design, software modularization") + "</w:p>")
@@ -614,7 +627,7 @@ def build(template: Path, out: Path) -> None:
             " (Member, IEEE) received the Ph.D. degree from Edith Cowan University, Joondalup, WA, Australia, in 2026. He also holds the M.Sc. degree in artificial intelligence from the University of Moratuwa, Sri Lanka (2018), and the B.Sc. (Hons.) degree in software engineering from the University of Westminster, U.K. (2011). He is currently a Sessional Academic with the School of Electrical Engineering, Computing and Mathematical Sciences, Curtin University, Bentley, WA, Australia, a Sessional Lecturer with Academies Australasia Polytechnic, Perth, WA, Australia, and a Facilitator with Kaplan Business School, Perth, WA, Australia. He was previously a Senior Lecturer and Level Coordinator with the Informatics Institute of Technology, Colombo, Sri Lanka, on University of Westminster and Robert Gordon University degree programs, and a Software Engineer with WSO2, Cambio Healthcare Systems, and Zone24x7. He has supervised undergraduate and postgraduate research projects in machine learning and data analytics, and his work has been published in international peer-reviewed venues. His research interests include personalized machine learning, multimodal affective computing, trustworthy and secure large language model systems, and AI-augmented software engineering. Dr. Aponso received the President's Award for Scientific Research Publication, and his early work was cited as prior art in two Nissan Motor Co. patents.") + "</w:p>",
         '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="480"/></w:pPr>' + ph[2] +
         '<w:r><w:rPr><w:rStyle w:val="AUBiosbd"/></w:rPr><w:t>MANINDA EDIRISOORIYA</w:t></w:r>' + runs(
-            " received the B.Sc. Engineering (Hons.) degree in computer science and engineering in 2011 and the MBA degree in management of technology in 2019, both from the University of Moratuwa, Sri Lanka. He is currently a Senior Lecturer at the IIT School of Computing, Informatics Institute of Technology, Sri Lanka, where he teaches machine vision and applied artificial intelligence and supports undergraduate research projects. Previously, he held academic teaching appointments at the University of Moratuwa, covering machine learning, deep learning, big data analytics, and related disciplines. From 2011 to 2023, he served in several software engineering and technical leadership roles at WSO2 (now Choreo Labs), most recently as an Associate Technical Lead. His industry contributions include an AI-powered customer support chatbot, deep learning-based sentiment analysis of enterprise support tickets, and large-scale distributed software systems. His research interests include trustworthy and explainable artificial intelligence, machine learning, deep learning, generative and agentic AI systems, natural language processing, computer vision, and conversational agents. His recent research encompasses policy-controlled conversational AI, explainable machine learning, and graph-based learning approaches. Mr. Edirisooriya is an Associate Member of the Institution of Engineers, Sri Lanka (IESL), and a Corporate Life Member of the Radio Society of Sri Lanka (RSSL).") + "</w:p>",
+            " received the B.Sc. Engineering (Hons.) degree in computer science and engineering in 2011 and the MBA degree in management of technology in 2019, both from the University of Moratuwa, Sri Lanka. He is currently a Senior Lecturer at the IIT School of Computing, Informatics Institute of Technology, Sri Lanka, where he teaches machine vision and applied artificial intelligence and supports undergraduate research projects. Previously, he held academic teaching appointments at the University of Moratuwa, covering machine learning, deep learning, big data analytics, and related disciplines. Before his academic career, he served in several software engineering and technical leadership roles at WSO2 (now Choreo Labs) from 2011 to 2023, most recently as an Associate Technical Lead. His industry contributions include the development of an AI-powered customer support chatbot, deep learning-based sentiment analysis of enterprise support tickets, and large-scale distributed software systems. His research interests include trustworthy and explainable artificial intelligence, machine learning, deep learning, generative and agentic AI systems, natural language processing, computer vision, and conversational agents. His recent research encompasses policy-controlled conversational AI, explainable machine learning, and graph-based learning approaches. Mr. Edirisooriya is an Associate Member of the Institution of Engineers, Sri Lanka (IESL), and a Corporate Life Member of the Radio Society of Sri Lanka (RSSL).") + "</w:p>",
     ]
     final_sect = re.sub(r"<w:(header|footer)Reference[^>]*/>", "", tail_sect.replace("</w:body>", ""))
     newxml = head + "".join(front) + "".join(body) + "".join(ref_xml) + "".join(bios) + final_sect + "</w:body></w:document>"

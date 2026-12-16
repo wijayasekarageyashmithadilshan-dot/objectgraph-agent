@@ -266,8 +266,8 @@ def main() -> None:
         "fewer tokens on every project with both models, but Section VII-E shows that part of this is structural, because "
         "duty-level random teams split classes; against the class-atomic control in Section VIII the saving disappears (median ratio 1.00). Second, compared with a "
         "single agent, every team cost more tokens and none passed more tests, so on these small projects splitting did not pay. "
-        "Third, very large teams can fail badly—with the first model one agent per class passed nothing on 7 of 9 projects—but this "
-        "did not recur with the second model, and team size is confounded with project size. Correctness differences could not be "
+        "Third, very large teams can fail badly. With the first model, one agent per class passed nothing on 7 of 9 projects, but "
+        "this did not recur with the second model, and team size is confounded with project size. Correctness differences could not be "
         "established in either direction: with 4 non-tied projects even 4 wins of 4 would give p = 0.0625, the intervals are wide, "
         f"and {len(dd['projects_zero_in_all_conditions'])} of 9 and {len(dn['projects_zero_in_all_conditions'])} of 8 projects "
         "scored zero in every condition.")
