@@ -312,11 +312,11 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.table("Closest Approaches to Choosing and Partitioning a Team",
             ["Approach", "Input", "Unit assigned", "How the number of agents is chosen", "Extra LLM planning", "Execution", "Controls reported"],
             [["Bunch / MQ " + cite("mancoridis1998bunch,mitchell2006bunch"), "Existing source code", "Module", "Search for the MQ-best partition", "None (not for agents)", "None", "Not applicable"],
-             ["Co-Coder " + cite("yang2026cocoder"), "Specifications and UML, via an LLM-built interface blueprint", "File", "Infomap partition after hub isolation; one group possible", "Blueprint generation and self-critique", "Dependency-aware scheduler; test-driven repair", "Sequential, file-parallel and agent-team baselines"],
+             ["Co-Coder " + cite("yang2026cocoder"), "Specifications and UML, via an LLM-built blueprint", "File", "Infomap after hub isolation; one group possible", "Blueprint generation and self-critique", "Dependency-aware scheduler; test-driven repair", "Sequential, file-parallel and agent-team baselines"],
              ["LLM architect (CodeTeam " + cite("wang2026codeteam") + "; G8 here)", "Requirements", "File (ownership contract)", "Architect agents propose; a CTO agent selects", "Several calls", "Dependency-aware scheduler; QA repair", "Ablations"],
              ["Infomap on the duty graph (G6 here)", "Supplied class diagram", "Duty", "Infomap; one module possible", "None", "Same as G7", "As G7"],
-             ["ObjectGraph-Agent (G7)", "Supplied class diagram", "Duty (in practice whole classes)", "Best MQ cut of an average-linkage hierarchy; optional penalty; k = 1 allowed", "None for a valid design", "Dependency-ordered hand-overs; no repair loop", "Size-matched and class-atomic random teams, one per class, Infomap, single agent; LLM architect registered"]],
-            [1500, 1600, 1050, 2000, 1250, 1600, 1950], size=14, key="cmp",
+             ["ObjectGraph-Agent (G7)", "Supplied class diagram", "Duty (whole classes in practice)", "Best MQ cut of one average-linkage hierarchy; k = 1 allowed", "None for a valid design", "Dependency-ordered hand-overs; no repair loop", "Random teams (size-matched and class-atomic), one per class, Infomap, one agent, LLM architect"]],
+            [1450, 1400, 1100, 1800, 1100, 1450, 1700], size=14, key="cmp",
             notes="Entries for Co-Coder and CodeTeam summarize the published descriptions; neither is reimplemented here. G8 is a simplified one-call architect (Section VIII).")
     d.section_break(1)
     d.h2("Software modularization and design generation")
@@ -414,7 +414,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
              ["H3: split decision agrees with the better choice", "Not supported overall", "Experiment 3: when k* = 1, one agent beat the split (9 wins, 1 loss; Holm p = 0.024), but the rule’s policy did not beat always using one agent (Holm p = 1.00)"],
              ["H4: extracted designs", "Not run", "Untested"],
              ["Experiment 2 cost: tokens G7/G4 ≤ 1.10", "Met descriptively", "Median ratios 0.73 and 0.59; partly structural (Section VII-E)"]],
-            [1900, 950, 2150], size=14, key="status")
+            [1820, 910, 2070], size=14, key="status")
     d.h2("Protocol and conditions")
     d.p("Every condition uses the same model, decoding settings, prompt templates, orchestrator and token cap; only the division of work changes (Table @@T:conditions@@). Each agent receives the requirements document, the full domain model, the architecture design and the list of duties it owns, each with an identifier. Agents run in the dependency order of the classes they own, and an agent receives the code already written by the agents it depends on; each such hand-over is logged as one message together with its size in tokens. Messages are therefore orchestrator hand-overs, not autonomous coordination. Agents mark every implemented duty with its identifier in a code comment, which gives a traceability score. A deterministic merge step assembles the files, and DevBench’s tests score the result in a sandbox from which the reference implementation has been removed.", first=True)
     d.table("Experimental Conditions",
@@ -422,7 +422,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             [["G1", "Single agent, requirements only"], ["G2", "Single agent, requirements and design"],
              ["G3", "Team size and roles proposed by the LLM"], ["G4", "Random team, same group sizes as G7"],
              ["GC", "One agent per class"], ["G5", "Oracle size: best k on development projects"],
-             ["G6", "Infomap partition of the same duty graph"], ["G7", "Criterion team (k*, π_k*)"]],
+             ["G6", "Infomap partition of the same duty graph"], ["G7", "Criterion team ({i:k}*, π{sub:k*})"]],
             [1000, 3800], size=15,
             notes="All conditions use the same model, prompts, orchestrator and token cap per run. The pilot and Experiments 2 and 2b run G2, G4, GC, G6 and G7; G1 and G5 were not run, and a model-designed team (G3) is run as the LLM architect G8 in Section VIII. When k* = 1, G4 uses the group sizes of GC so that splitting can be compared with not splitting.", key="conditions")
     d.p("{bi:Settings:} The pilot uses " + AG["model_sentence"] + " at temperature 0, at most 8,000 output tokens per call, a cap of 200,000 tokens per run, three runs per condition with different run identifiers, and the gold design. Designs extracted from the requirements (H4) were not run; a second model family was run on RealBench (Section VII). Every prompt and response is stored with a content hash, so all agent tables can be rebuilt offline. " + AG["hardware"])
