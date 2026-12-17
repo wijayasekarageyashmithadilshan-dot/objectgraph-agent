@@ -1,0 +1,180 @@
+project,condition,run_id,k,k_star,pass_rate,tokens,messages,category,detail
+level1/KOSASIH_SpaceXplore-Core,G2,0,1,11,0.3875,7398,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G2,1,1,11,0.275,7318,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G2,2,1,11,0.3125,8105,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G2c,0,1,11,0.2875,7929,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G2c,1,1,11,0.2625,8037,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G2c,2,1,11,0.2875,8027,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G7,0,11,11,0.0,46551,0,integration,ImportError: cannot import name 'BiosignatureDetection' from partially initialized module 'src.robotics.biosignature_det
+level1/KOSASIH_SpaceXplore-Core,G7,1,11,11,0.375,46252,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G7,2,11,11,0.325,46922,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G7c,0,11,11,0.35,54319,0,partial,
+level1/KOSASIH_SpaceXplore-Core,G7c,1,11,11,0.0,54132,0,integration,ImportError: cannot import name 'BiosignatureDetection' from partially initialized module 'src.robotics.biosignature_det
+level1/KOSASIH_SpaceXplore-Core,G7c,2,11,11,0.3625,53690,0,partial,
+level1/draeician_crules,G2,0,1,2,0.8,5745,0,partial,
+level1/draeician_crules,G2,1,1,2,0.7333,5973,0,partial,
+level1/draeician_crules,G2,2,1,2,0.7333,6344,0,partial,
+level1/draeician_crules,G2c,0,1,2,0.7333,9512,0,partial,
+level1/draeician_crules,G2c,1,1,2,0.6667,6015,0,partial,
+level1/draeician_crules,G2c,2,1,2,0.6667,6495,0,partial,
+level1/draeician_crules,G7,0,2,2,0.7333,8808,0,partial,
+level1/draeician_crules,G7,1,2,2,0.7333,8849,0,partial,
+level1/draeician_crules,G7,2,2,2,0.7333,9055,0,partial,
+level1/draeician_crules,G7c,0,2,2,0.7333,9409,0,partial,
+level1/draeician_crules,G7c,1,2,2,0.5333,9452,0,partial,
+level1/draeician_crules,G7c,2,2,2,0.6667,9459,0,partial,
+level1/salvozappa_gattino,G2,0,1,3,0.6154,2676,0,partial,
+level1/salvozappa_gattino,G2,1,1,3,0.6923,2661,0,partial,
+level1/salvozappa_gattino,G2,2,1,3,0.6923,2618,0,partial,
+level1/salvozappa_gattino,G2c,0,1,3,0.0,2911,0,integration,ImportError: attempted relative import with no known parent package
+level1/salvozappa_gattino,G2c,1,1,3,0.0,2910,0,integration,ImportError: attempted relative import with no known parent package
+level1/salvozappa_gattino,G2c,2,1,3,0.0,4606,0,integration,ImportError: attempted relative import with no known parent package
+level1/salvozappa_gattino,G7,0,3,3,0.6923,5731,0,partial,
+level1/salvozappa_gattino,G7,1,3,3,0.0,5370,0,integration,ImportError: attempted relative import with no known parent package
+level1/salvozappa_gattino,G7,2,3,3,0.6923,5461,0,partial,
+level1/salvozappa_gattino,G7c,0,3,3,0.0,6761,0,integration,ImportError: attempted relative import with no known parent package
+level1/salvozappa_gattino,G7c,1,3,3,0.0,6832,0,integration,ImportError: attempted relative import with no known parent package
+level1/salvozappa_gattino,G7c,2,3,3,0.0,6650,0,integration,ImportError: attempted relative import with no known parent package
+level2/FreddyRodgers_emojichef,G2,0,1,3,0.28,6889,0,partial,
+level2/FreddyRodgers_emojichef,G2,1,1,3,0.3333,6828,0,partial,
+level2/FreddyRodgers_emojichef,G2,2,1,3,0.4,6564,0,partial,
+level2/FreddyRodgers_emojichef,G2c,0,1,3,0.16,7952,0,partial,
+level2/FreddyRodgers_emojichef,G2c,1,1,3,0.28,7557,0,partial,
+level2/FreddyRodgers_emojichef,G2c,2,1,3,0.2667,7175,0,partial,
+level2/FreddyRodgers_emojichef,G7,0,3,3,0.3733,11127,0,partial,
+level2/FreddyRodgers_emojichef,G7,1,3,3,0.3067,10991,0,partial,
+level2/FreddyRodgers_emojichef,G7,2,3,3,0.32,11278,0,partial,
+level2/FreddyRodgers_emojichef,G7c,0,3,3,0.0,13022,0,integration,ImportError: cannot import name 'EmojiChefCLI' from partially initialized module 'emojichef_cli' (most likely due to a c
+level2/FreddyRodgers_emojichef,G7c,1,3,3,0.2933,13570,0,partial,
+level2/FreddyRodgers_emojichef,G7c,2,3,3,0.16,13596,0,partial,
+level2/RafaelWO_pirel,G2,0,1,17,0.3158,9877,0,partial,
+level2/RafaelWO_pirel,G2,1,1,17,0.0,9355,0,missing_files,pirel/__main__.py;pirel/cli.py;pirel/logging.py
+level2/RafaelWO_pirel,G2,2,1,17,0.3158,9917,0,partial,
+level2/RafaelWO_pirel,G2c,0,1,17,0.3158,11235,0,partial,
+level2/RafaelWO_pirel,G2c,1,1,17,0.3158,11330,0,partial,
+level2/RafaelWO_pirel,G2c,2,1,17,0.2632,11105,0,partial,
+level2/RafaelWO_pirel,G7,0,17,17,0.0,101976,22,code_error,NameError: name 'PythonRelease' is not defined
+level2/RafaelWO_pirel,G7,1,17,17,0.0,101922,22,integration,ImportError: cannot import name 'DATE_NOW' from partially initialized module 'pirel.releases' (most likely due to a circ
+level2/RafaelWO_pirel,G7,2,17,17,0.0,99911,22,code_error,NameError: name 'Question' is not defined
+level2/RafaelWO_pirel,G7c,0,17,17,0.0,131174,22,integration,ImportError: cannot import name 'DateVersionQuestion' from partially initialized module 'pirel._guess' (most likely due 
+level2/RafaelWO_pirel,G7c,1,17,17,0.0,121252,22,code_error,NameError: name 'PythonRelease' is not defined
+level2/RafaelWO_pirel,G7c,2,17,17,0.3158,128526,22,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G2,0,1,2,0.1538,7726,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G2,1,1,2,0.1538,7687,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G2,2,1,2,0.1538,7390,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G2c,0,1,2,0.1538,8583,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G2c,1,1,2,0.1538,8757,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G2c,2,1,2,0.1538,8651,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G7,0,2,2,0.1154,9694,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G7,1,2,2,0.1538,11020,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G7,2,2,2,0.1538,10642,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G7c,0,2,2,0.1538,13214,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G7c,1,2,2,0.1154,12807,0,partial,
+level2/aliyun_alibabacloud-dms-mcp-server,G7c,2,2,2,0.1538,13303,0,partial,
+level2/antoine311200_torchcolor,G2,0,1,4,0.0,8618,0,test_interface,ImportError: cannot import name 'ColorStrategy' from 'torchcolor.printer' (/tmp/tmpd0o86r_r/proj/torchcolor/printer.py).
+level2/antoine311200_torchcolor,G2,1,1,4,0.0,8713,0,test_interface,ImportError: cannot import name 'ColorStrategy' from 'torchcolor.printer' (/tmp/tmp9raws3jm/proj/torchcolor/printer.py).
+level2/antoine311200_torchcolor,G2,2,1,4,0.0,7787,0,test_interface,ImportError: cannot import name 'ModuleStyle' from 'torchcolor.printer' (/tmp/tmpxry4xple/proj/torchcolor/printer.py)
+level2/antoine311200_torchcolor,G2c,0,1,4,0.0,8897,0,test_interface,ImportError: cannot import name 'ColorStrategy' from 'torchcolor.printer' (/tmp/tmp9usq8rnr/proj/torchcolor/printer.py).
+level2/antoine311200_torchcolor,G2c,1,1,4,0.0,8836,0,test_interface,ImportError: cannot import name 'ColorStrategy' from 'torchcolor.printer' (/tmp/tmpuopjv0zi/proj/torchcolor/printer.py).
+level2/antoine311200_torchcolor,G2c,2,1,4,0.0,8432,0,test_interface,ImportError: cannot import name 'ColorStrategy' from 'torchcolor.printer' (/tmp/tmpswtzbuve/proj/torchcolor/printer.py).
+level2/antoine311200_torchcolor,G7,0,4,4,0.0,20359,0,test_interface,ImportError: cannot import name 'ModuleStyle' from 'torchcolor.printer' (/tmp/tmpwvaq3ibn/proj/torchcolor/printer.py)
+level2/antoine311200_torchcolor,G7,1,4,4,0.0,20671,0,test_interface,ImportError: cannot import name 'ColorStrategy' from 'torchcolor.printer' (/tmp/tmpl0saodam/proj/torchcolor/printer.py).
+level2/antoine311200_torchcolor,G7,2,4,4,0.0,20900,0,missing_files,torchcolor/strategy.py
+level2/antoine311200_torchcolor,G7c,0,4,4,0.0,23544,0,test_interface,ImportError: cannot import name 'ModuleStyle' from 'torchcolor.printer' (/tmp/tmplllu4jrn/proj/torchcolor/printer.py)
+level2/antoine311200_torchcolor,G7c,1,4,4,0.0,23935,0,test_interface,ImportError: cannot import name 'ModuleStyle' from 'torchcolor.printer' (/tmp/tmpxmg5fkeb/proj/torchcolor/printer.py)
+level2/antoine311200_torchcolor,G7c,2,4,4,0.0,23474,0,test_interface,ImportError: cannot import name 'ColorStrategy' from 'torchcolor.printer' (/tmp/tmptkkn0hfh/proj/torchcolor/printer.py).
+level2/djetelina_tofuref,G2,0,1,16,0.5,10252,0,partial,
+level2/djetelina_tofuref,G2,1,1,16,0.5,9816,0,partial,
+level2/djetelina_tofuref,G2,2,1,16,0.0,10535,0,integration,ImportError: cannot import name 'SystemCommand' from 'textual.command' (/tmp/venvs/task/lib/python3.12/site-packages/tex
+level2/djetelina_tofuref,G2c,0,1,16,0.5,10745,0,partial,
+level2/djetelina_tofuref,G2c,1,1,16,0.5,10242,0,partial,
+level2/djetelina_tofuref,G2c,2,1,16,0.5,10359,0,partial,
+level2/djetelina_tofuref,G7,0,16,16,0.5,74997,4,partial,
+level2/djetelina_tofuref,G7,1,16,16,0.5,74099,4,partial,
+level2/djetelina_tofuref,G7,2,16,16,0.5,75845,4,partial,
+level2/djetelina_tofuref,G7c,0,16,16,0.5,90756,4,partial,
+level2/djetelina_tofuref,G7c,1,16,16,0.5,92325,4,partial,
+level2/djetelina_tofuref,G7c,2,16,16,0.5,90322,4,partial,
+level2/pab1it0_adx-mcp-server,G2,0,1,2,0.0,2369,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmpj05kcos3/proj/src/adx_mcp_server/server.py)
+level2/pab1it0_adx-mcp-server,G2,1,1,2,0.0,2669,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmp6x65lh87/proj/src/adx_mcp_server/server.py)
+level2/pab1it0_adx-mcp-server,G2,2,1,2,0.0,2765,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmps8oiia17/proj/src/adx_mcp_server/server.py)
+level2/pab1it0_adx-mcp-server,G2c,0,1,2,0.0,2842,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmpm8ioyri7/proj/src/adx_mcp_server/server.py)
+level2/pab1it0_adx-mcp-server,G2c,1,1,2,0.0,3556,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmpn6g1wkpl/proj/src/adx_mcp_server/server.py)
+level2/pab1it0_adx-mcp-server,G2c,2,1,2,0.0,3077,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmpjjfjevuc/proj/src/adx_mcp_server/server.py)
+level2/pab1it0_adx-mcp-server,G7,0,2,2,0.0,3896,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmp1qcwi3tc/proj/src/adx_mcp_server/server.py)
+level2/pab1it0_adx-mcp-server,G7,1,2,2,0.0,4049,0,test_interface,ImportError: cannot import name 'config' from 'adx_mcp_server.server' (/tmp/tmpwhnyqaqw/proj/src/adx_mcp_server/server.p
+level2/pab1it0_adx-mcp-server,G7,2,2,2,0.0,4430,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmp9wlu0l1g/proj/src/adx_mcp_server/server.py)
+level2/pab1it0_adx-mcp-server,G7c,0,2,2,0.0,4642,0,all_tests_fail,TypeError: non-default argument 'database' follows default argument
+level2/pab1it0_adx-mcp-server,G7c,1,2,2,0.0,4678,0,test_interface,ImportError: cannot import name 'config' from 'adx_mcp_server.server' (/tmp/tmp1ti4ty4f/proj/src/adx_mcp_server/server.p
+level2/pab1it0_adx-mcp-server,G7c,2,2,2,0.0,4892,0,test_interface,ImportError: cannot import name 'mcp' from 'server' (/tmp/tmp8zur146v/proj/src/adx_mcp_server/server.py)
+level2/rileydakota_crx-analyzer,G2,0,1,3,0.087,8926,0,partial,
+level2/rileydakota_crx-analyzer,G2,1,1,3,0.087,8346,0,partial,
+level2/rileydakota_crx-analyzer,G2,2,1,3,0.0,9199,0,missing_files,crx_analyzer/__init__.py
+level2/rileydakota_crx-analyzer,G2c,0,1,3,0.0,12169,0,code_error,SyntaxError: invalid syntax
+level2/rileydakota_crx-analyzer,G2c,1,1,3,0.087,9243,0,partial,
+level2/rileydakota_crx-analyzer,G2c,2,1,3,0.087,9052,0,partial,
+level2/rileydakota_crx-analyzer,G7,0,3,3,0.087,16449,0,partial,
+level2/rileydakota_crx-analyzer,G7,1,3,3,0.087,16435,0,partial,
+level2/rileydakota_crx-analyzer,G7,2,3,3,0.087,16293,0,partial,
+level2/rileydakota_crx-analyzer,G7c,0,3,3,0.087,18416,0,partial,
+level2/rileydakota_crx-analyzer,G7c,1,3,3,0.087,18319,0,partial,
+level2/rileydakota_crx-analyzer,G7c,2,3,3,0.087,17864,0,partial,
+level3/AI-Games-Hex,G2,0,1,15,0.5882,7480,0,partial,
+level3/AI-Games-Hex,G2,1,1,15,0.5882,11620,0,missing_files,agents/NaiveAgent_test.py
+level3/AI-Games-Hex,G2,2,1,15,0.4118,7238,0,partial,
+level3/AI-Games-Hex,G2c,0,1,15,0.3235,9172,0,partial,
+level3/AI-Games-Hex,G2c,1,1,15,0.3529,8774,0,partial,
+level3/AI-Games-Hex,G2c,2,1,15,0.6176,9071,0,partial,
+level3/AI-Games-Hex,G7,0,15,15,0.5882,62830,12,missing_files,agents/NaiveAgent_test.py
+level3/AI-Games-Hex,G7,1,15,15,0.0,64451,12,code_error,SyntaxError: unmatched '}'
+level3/AI-Games-Hex,G7,2,15,15,0.6176,63153,12,partial,
+level3/AI-Games-Hex,G7c,0,15,15,0.4706,77666,12,partial,
+level3/AI-Games-Hex,G7c,1,15,15,0.0,79607,12,all_tests_fail,TypeError: 'RED' already defined as 'R'
+level3/AI-Games-Hex,G7c,2,15,15,0.5588,78569,12,partial,
+level3/ManagementSystem,G2,0,1,12,0.0,15813,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G2,1,1,12,0.0,17225,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G2,2,1,12,0.0,15475,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G2c,0,1,12,0.0,14657,0,integration,ImportError: cannot import name 'Admins' from 'models' (/tmp/tmp9axysq4_/proj/models.py)
+level3/ManagementSystem,G2c,1,1,12,0.0,15337,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G2c,2,1,12,0.0,16623,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G7,0,12,12,0.0,75232,0,integration,ModuleNotFoundError: No module named 'sqlalchemy'
+level3/ManagementSystem,G7,1,12,12,0.0,74258,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G7,2,12,12,0.0,74643,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G7c,0,12,12,0.0,85995,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G7c,1,12,12,0.0,86479,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/ManagementSystem,G7c,2,12,12,0.0,85514,0,integration,ModuleNotFoundError: No module named 'flask_sqlalchemy'
+level3/Reconnaissance,G2,0,1,2,0.16,10025,0,partial,
+level3/Reconnaissance,G2,1,1,2,0.12,11173,0,partial,
+level3/Reconnaissance,G2,2,1,2,0.12,10388,0,partial,
+level3/Reconnaissance,G2c,0,1,2,0.2,11867,0,partial,
+level3/Reconnaissance,G2c,1,1,2,0.12,11194,0,partial,
+level3/Reconnaissance,G2c,2,1,2,0.16,11464,0,partial,
+level3/Reconnaissance,G7,0,2,2,0.12,14728,0,partial,
+level3/Reconnaissance,G7,1,2,2,0.16,14338,0,partial,
+level3/Reconnaissance,G7,2,2,2,0.2,15748,0,partial,
+level3/Reconnaissance,G7c,0,2,2,0.12,16415,0,missing_files,main.py
+level3/Reconnaissance,G7c,1,2,2,0.16,16159,0,partial,
+level3/Reconnaissance,G7c,2,2,2,0.16,15280,0,partial,
+level4/eqld_nlsh,G2,0,1,11,0.0,16566,0,test_interface,ImportError: cannot import name 'parse_args' from 'nlsh.git_commit' (/tmp/tmp9fmc3oqk/proj/nlsh/git_commit.py)
+level4/eqld_nlsh,G2,2,1,11,0.0,17865,0,missing_files,nlsh/git_commit.py
+level4/eqld_nlsh,G2c,0,1,11,0.5155,19102,0,partial,
+level4/eqld_nlsh,G2c,1,1,11,0.5567,19837,0,partial,
+level4/eqld_nlsh,G2c,2,1,11,0.4948,19620,0,missing_files,nlsh/main.py
+level4/eqld_nlsh,G7,0,11,11,0.0,114496,0,integration,ImportError: cannot import name 'ContextLengthExceededError' from partially initialized module 'nlsh.git_commit' (most l
+level4/eqld_nlsh,G7,1,11,11,0.0,114980,0,integration,ImportError: cannot import name 'ContextLengthExceededError' from 'nlsh' (/tmp/tmptapbonj_/proj/nlsh/__init__.py)
+level4/eqld_nlsh,G7,2,11,11,0.5155,114474,0,partial,
+level4/eqld_nlsh,G7c,0,11,11,0.0,129794,0,integration,ModuleNotFoundError: No module named 'nlsh.exceptions'
+level4/eqld_nlsh,G7c,1,11,11,0.5155,129916,0,partial,
+level4/eqld_nlsh,G7c,2,11,11,0.0,129764,0,test_interface,ImportError: cannot import name 'GitCommandError' from 'nlsh.git_commit' (/tmp/tmpbabuystm/proj/nlsh/git_commit.py)
+level4/yuvrajsinh5252_leetcode-cli,G2,0,1,9,0.3898,17381,0,partial,
+level4/yuvrajsinh5252_leetcode-cli,G2,1,1,9,0.0,14827,0,missing_files,src/lib/welcome.py
+level4/yuvrajsinh5252_leetcode-cli,G2,2,1,9,0.3729,13628,0,partial,
+level4/yuvrajsinh5252_leetcode-cli,G2c,0,1,9,0.0,14023,0,missing_files,src/lib/profile_ui.py;src/lib/submission_ui.py;src/lib/welcome.py
+level4/yuvrajsinh5252_leetcode-cli,G2c,1,1,9,0.0,16788,0,missing_files,src/lib/submission_ui.py
+level4/yuvrajsinh5252_leetcode-cli,G2c,2,1,9,0.3136,15099,0,partial,
+level4/yuvrajsinh5252_leetcode-cli,G7,0,9,9,0.4322,62442,0,partial,
+level4/yuvrajsinh5252_leetcode-cli,G7,1,9,9,0.4576,62269,0,partial,
+level4/yuvrajsinh5252_leetcode-cli,G7,2,9,9,0.4831,62512,0,partial,
+level4/yuvrajsinh5252_leetcode-cli,G7c,0,9,9,0.4915,74734,0,partial,
+level4/yuvrajsinh5252_leetcode-cli,G7c,1,9,9,0.4746,74405,0,partial,
+level4/yuvrajsinh5252_leetcode-cli,G7c,2,9,9,0.4492,73836,0,partial,

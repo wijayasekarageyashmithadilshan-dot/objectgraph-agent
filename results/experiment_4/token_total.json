@@ -1,0 +1,6 @@
+{
+ "provider_calls": 761,
+ "input_tokens": 3813150,
+ "output_tokens": 1162490,
+ "note": "tokens sent to the provider in runs 49819827300 (14 tasks) and 49871789328 (emojichef rerun); the calls of the crashed emojichef job in the first run were lost with its runner and are not counted"
+}

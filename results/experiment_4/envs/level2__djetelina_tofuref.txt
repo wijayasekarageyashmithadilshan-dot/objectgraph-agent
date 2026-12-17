@@ -1,0 +1,4 @@
+linkify-it-py==2.2.1
+mdit-py-plugins==0.8.0
+textual==8.2.8
+xdg-base-dirs==6.1.0

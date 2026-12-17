@@ -1,0 +1,106 @@
+{
+  "kept": {
+    "A": [
+      {
+        "task": "level1/KOSASIH_SpaceXplore-Core",
+        "k_star": 11,
+        "reference_passed": 80
+      },
+      {
+        "task": "level2/RafaelWO_pirel",
+        "k_star": 17,
+        "reference_passed": 19
+      },
+      {
+        "task": "level2/djetelina_tofuref",
+        "k_star": 16,
+        "reference_passed": 2
+      },
+      {
+        "task": "level3/AI-Games-Hex",
+        "k_star": 15,
+        "reference_passed": 34
+      },
+      {
+        "task": "level3/ManagementSystem",
+        "k_star": 12,
+        "reference_passed": 44
+      },
+      {
+        "task": "level4/eqld_nlsh",
+        "k_star": 11,
+        "reference_passed": 97
+      },
+      {
+        "task": "level4/yuvrajsinh5252_leetcode-cli",
+        "k_star": 9,
+        "reference_passed": 118
+      }
+    ],
+    "B": [
+      {
+        "task": "level1/draeician_crules",
+        "k_star": 2,
+        "reference_passed": 15
+      },
+      {
+        "task": "level1/salvozappa_gattino",
+        "k_star": 3,
+        "reference_passed": 13
+      },
+      {
+        "task": "level2/pab1it0_adx-mcp-server",
+        "k_star": 2,
+        "reference_passed": 25
+      },
+      {
+        "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+        "k_star": 2,
+        "reference_passed": 26
+      },
+      {
+        "task": "level2/rileydakota_crx-analyzer",
+        "k_star": 3,
+        "reference_passed": 23
+      },
+      {
+        "task": "level2/FreddyRodgers_emojichef",
+        "k_star": 3,
+        "reference_passed": 75
+      },
+      {
+        "task": "level2/antoine311200_torchcolor",
+        "k_star": 4,
+        "reference_passed": 21
+      },
+      {
+        "task": "level3/Reconnaissance",
+        "k_star": 2,
+        "reference_passed": 25
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "task": "level3/auto-trading-system",
+      "stratum": "A",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level4/PandaDoc_migration-lint",
+      "stratum": "A",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level4/wtbates99_opencv2-posture-corrector",
+      "stratum": "A",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level3/Camera",
+      "stratum": "B",
+      "reason": "reference passes no test in its own environment"
+    }
+  ],
+  "not_checked": {}
+}

@@ -1,0 +1,2190 @@
+{
+  "tasks": {
+    "A": [
+      "level1/KOSASIH_SpaceXplore-Core",
+      "level2/RafaelWO_pirel",
+      "level2/djetelina_tofuref",
+      "level3/AI-Games-Hex",
+      "level3/ManagementSystem",
+      "level4/eqld_nlsh",
+      "level4/yuvrajsinh5252_leetcode-cli"
+    ],
+    "B": [
+      "level1/draeician_crules",
+      "level1/salvozappa_gattino",
+      "level2/FreddyRodgers_emojichef",
+      "level2/aliyun_alibabacloud-dms-mcp-server",
+      "level2/antoine311200_torchcolor",
+      "level2/pab1it0_adx-mcp-server",
+      "level2/rileydakota_crx-analyzer",
+      "level3/Reconnaissance"
+    ],
+    "pooled": [
+      "level1/KOSASIH_SpaceXplore-Core",
+      "level2/RafaelWO_pirel",
+      "level2/djetelina_tofuref",
+      "level3/AI-Games-Hex",
+      "level3/ManagementSystem",
+      "level4/eqld_nlsh",
+      "level4/yuvrajsinh5252_leetcode-cli",
+      "level1/draeician_crules",
+      "level1/salvozappa_gattino",
+      "level2/FreddyRodgers_emojichef",
+      "level2/aliyun_alibabacloud-dms-mcp-server",
+      "level2/antoine311200_torchcolor",
+      "level2/pab1it0_adx-mcp-server",
+      "level2/rileydakota_crx-analyzer",
+      "level3/Reconnaissance"
+    ]
+  },
+  "floor_projects": [
+    "level3/ManagementSystem",
+    "level2/antoine311200_torchcolor",
+    "level2/pab1it0_adx-mcp-server"
+  ],
+  "questions": {
+    "pooled_Q1_G7c_vs_G7": {
+      "projects": 15,
+      "wins": 3,
+      "losses": 5,
+      "mean_pass_diff": -0.0454,
+      "pass_diff_ci90": [
+        -0.1035,
+        0.0006
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.8867,
+      "median_token_ratio": 1.1604,
+      "token_ratio_ci95": [
+        1.1324,
+        1.2223
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G7_pass": 0.2333,
+          "G7c_tokens": 54047,
+          "G7_tokens": 46575
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G7_pass": 0.0,
+          "G7c_tokens": 126984,
+          "G7_tokens": 101270
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G7_pass": 0.5,
+          "G7c_tokens": 91134,
+          "G7_tokens": 74980
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G7_pass": 0.4019,
+          "G7c_tokens": 78614,
+          "G7_tokens": 63478
+        },
+        {
+          "task": "level3/ManagementSystem",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.0,
+          "G7c_tokens": 85996,
+          "G7_tokens": 74711
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G7_pass": 0.1718,
+          "G7c_tokens": 129825,
+          "G7_tokens": 114650
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G7_pass": 0.4576,
+          "G7c_tokens": 74325,
+          "G7_tokens": 62408
+        },
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G7_pass": 0.7333,
+          "G7c_tokens": 9440,
+          "G7_tokens": 8904
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.4615,
+          "G7c_tokens": 6748,
+          "G7_tokens": 5521
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G7_pass": 0.3333,
+          "G7c_tokens": 13396,
+          "G7_tokens": 11132
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G7_pass": 0.141,
+          "G7c_tokens": 13108,
+          "G7_tokens": 10452
+        },
+        {
+          "task": "level2/antoine311200_torchcolor",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.0,
+          "G7c_tokens": 23651,
+          "G7_tokens": 20643
+        },
+        {
+          "task": "level2/pab1it0_adx-mcp-server",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.0,
+          "G7c_tokens": 4737,
+          "G7_tokens": 4125
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G7_pass": 0.087,
+          "G7c_tokens": 18200,
+          "G7_tokens": 16392
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G7_pass": 0.16,
+          "G7c_tokens": 15951,
+          "G7_tokens": 14938
+        }
+      ]
+    },
+    "pooled_Q3_G7c_vs_G2": {
+      "projects": 15,
+      "wins": 5,
+      "losses": 7,
+      "mean_pass_diff": -0.0505,
+      "pass_diff_ci90": [
+        -0.1421,
+        0.0281
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.7881,
+      "median_token_ratio": 2.8248,
+      "token_ratio_ci95": [
+        1.8214,
+        7.5411
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G2_pass": 0.325,
+          "G7c_tokens": 54047,
+          "G2_tokens": 7607
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G2_pass": 0.2105,
+          "G7c_tokens": 126984,
+          "G2_tokens": 9716
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G2_pass": 0.3333,
+          "G7c_tokens": 91134,
+          "G2_tokens": 10201
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G2_pass": 0.5294,
+          "G7c_tokens": 78614,
+          "G2_tokens": 8779
+        },
+        {
+          "task": "level3/ManagementSystem",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G7c_tokens": 85996,
+          "G2_tokens": 16171
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G2_pass": 0.0,
+          "G7c_tokens": 129825,
+          "G2_tokens": 17216
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G2_pass": 0.2542,
+          "G7c_tokens": 74325,
+          "G2_tokens": 15279
+        },
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G2_pass": 0.7555,
+          "G7c_tokens": 9440,
+          "G2_tokens": 6021
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.6667,
+          "G7c_tokens": 6748,
+          "G2_tokens": 2652
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G2_pass": 0.3378,
+          "G7c_tokens": 13396,
+          "G2_tokens": 6760
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G2_pass": 0.1538,
+          "G7c_tokens": 13108,
+          "G2_tokens": 7601
+        },
+        {
+          "task": "level2/antoine311200_torchcolor",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G7c_tokens": 23651,
+          "G2_tokens": 8373
+        },
+        {
+          "task": "level2/pab1it0_adx-mcp-server",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G7c_tokens": 4737,
+          "G2_tokens": 2601
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G2_pass": 0.058,
+          "G7c_tokens": 18200,
+          "G2_tokens": 8824
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G2_pass": 0.1333,
+          "G7c_tokens": 15951,
+          "G2_tokens": 10529
+        }
+      ]
+    },
+    "pooled_G7c_vs_G2c": {
+      "projects": 15,
+      "wins": 2,
+      "losses": 8,
+      "mean_pass_diff": -0.0288,
+      "pass_diff_ci90": [
+        -0.0873,
+        0.0332
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.7705,
+      "median_token_ratio": 2.7118,
+      "token_ratio_ci95": [
+        1.513,
+        6.651
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G2c_pass": 0.2792,
+          "G7c_tokens": 54047,
+          "G2c_tokens": 7998
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G2c_pass": 0.2983,
+          "G7c_tokens": 126984,
+          "G2c_tokens": 11223
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G2c_pass": 0.5,
+          "G7c_tokens": 91134,
+          "G2c_tokens": 10449
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G2c_pass": 0.4313,
+          "G7c_tokens": 78614,
+          "G2c_tokens": 9006
+        },
+        {
+          "task": "level3/ManagementSystem",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 85996,
+          "G2c_tokens": 15539
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G2c_pass": 0.5223,
+          "G7c_tokens": 129825,
+          "G2c_tokens": 19520
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G2c_pass": 0.1045,
+          "G7c_tokens": 74325,
+          "G2c_tokens": 15303
+        },
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G2c_pass": 0.6889,
+          "G7c_tokens": 9440,
+          "G2c_tokens": 7341
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 6748,
+          "G2c_tokens": 3476
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G2c_pass": 0.2356,
+          "G7c_tokens": 13396,
+          "G2c_tokens": 7561
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G2c_pass": 0.1538,
+          "G7c_tokens": 13108,
+          "G2c_tokens": 8664
+        },
+        {
+          "task": "level2/antoine311200_torchcolor",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 23651,
+          "G2c_tokens": 8722
+        },
+        {
+          "task": "level2/pab1it0_adx-mcp-server",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 4737,
+          "G2c_tokens": 3158
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G2c_pass": 0.058,
+          "G7c_tokens": 18200,
+          "G2c_tokens": 10155
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G2c_pass": 0.16,
+          "G7c_tokens": 15951,
+          "G2c_tokens": 11508
+        }
+      ]
+    },
+    "pooled_G2c_vs_G2": {
+      "projects": 15,
+      "wins": 4,
+      "losses": 6,
+      "mean_pass_diff": -0.0217,
+      "pass_diff_ci90": [
+        -0.1206,
+        0.0717
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.667,
+      "median_token_ratio": 1.1185,
+      "token_ratio_ci95": [
+        1.0417,
+        1.1551
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G2c_pass": 0.2792,
+          "G2_pass": 0.325,
+          "G2c_tokens": 7998,
+          "G2_tokens": 7607
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G2c_pass": 0.2983,
+          "G2_pass": 0.2105,
+          "G2c_tokens": 11223,
+          "G2_tokens": 9716
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G2c_pass": 0.5,
+          "G2_pass": 0.3333,
+          "G2c_tokens": 10449,
+          "G2_tokens": 10201
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G2c_pass": 0.4313,
+          "G2_pass": 0.5294,
+          "G2c_tokens": 9006,
+          "G2_tokens": 8779
+        },
+        {
+          "task": "level3/ManagementSystem",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G2c_tokens": 15539,
+          "G2_tokens": 16171
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G2c_pass": 0.5223,
+          "G2_pass": 0.0,
+          "G2c_tokens": 19520,
+          "G2_tokens": 17216
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G2c_pass": 0.1045,
+          "G2_pass": 0.2542,
+          "G2c_tokens": 15303,
+          "G2_tokens": 15279
+        },
+        {
+          "task": "level1/draeician_crules",
+          "G2c_pass": 0.6889,
+          "G2_pass": 0.7555,
+          "G2c_tokens": 7341,
+          "G2_tokens": 6021
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.6667,
+          "G2c_tokens": 3476,
+          "G2_tokens": 2652
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G2c_pass": 0.2356,
+          "G2_pass": 0.3378,
+          "G2c_tokens": 7561,
+          "G2_tokens": 6760
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G2c_pass": 0.1538,
+          "G2_pass": 0.1538,
+          "G2c_tokens": 8664,
+          "G2_tokens": 7601
+        },
+        {
+          "task": "level2/antoine311200_torchcolor",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G2c_tokens": 8722,
+          "G2_tokens": 8373
+        },
+        {
+          "task": "level2/pab1it0_adx-mcp-server",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G2c_tokens": 3158,
+          "G2_tokens": 2601
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G2c_pass": 0.058,
+          "G2_pass": 0.058,
+          "G2c_tokens": 10155,
+          "G2_tokens": 8824
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G2c_pass": 0.16,
+          "G2_pass": 0.1333,
+          "G2c_tokens": 11508,
+          "G2_tokens": 10529
+        }
+      ]
+    },
+    "pooled_interaction": {
+      "projects": 15,
+      "mean": -0.0237,
+      "ci90": [
+        -0.095,
+        0.0369
+      ],
+      "sign_flip_p_one_sided": 0.6641
+    },
+    "pooled_Q2_integration_G7_minus_G7c": {
+      "projects": 15,
+      "mean": -0.0444,
+      "ci90": [
+        -0.1333,
+        0.0444
+      ],
+      "wins": 1,
+      "losses": 2,
+      "sign_flip_p_one_sided": 0.875
+    },
+    "A_Q1_G7c_vs_G7": {
+      "projects": 7,
+      "wins": 3,
+      "losses": 1,
+      "mean_pass_diff": 0.0093,
+      "pass_diff_ci90": [
+        -0.0162,
+        0.0373
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.3125,
+      "median_token_ratio": 1.191,
+      "token_ratio_ci95": [
+        1.151,
+        1.2384
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G7_pass": 0.2333,
+          "G7c_tokens": 54047,
+          "G7_tokens": 46575
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G7_pass": 0.0,
+          "G7c_tokens": 126984,
+          "G7_tokens": 101270
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G7_pass": 0.5,
+          "G7c_tokens": 91134,
+          "G7_tokens": 74980
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G7_pass": 0.4019,
+          "G7c_tokens": 78614,
+          "G7_tokens": 63478
+        },
+        {
+          "task": "level3/ManagementSystem",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.0,
+          "G7c_tokens": 85996,
+          "G7_tokens": 74711
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G7_pass": 0.1718,
+          "G7c_tokens": 129825,
+          "G7_tokens": 114650
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G7_pass": 0.4576,
+          "G7c_tokens": 74325,
+          "G7_tokens": 62408
+        }
+      ]
+    },
+    "A_Q3_G7c_vs_G2": {
+      "projects": 7,
+      "wins": 3,
+      "losses": 3,
+      "mean_pass_diff": 0.0253,
+      "pass_diff_ci90": [
+        -0.0669,
+        0.1163
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.3438,
+      "median_token_ratio": 7.5411,
+      "token_ratio_ci95": [
+        5.3179,
+        8.9544
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G2_pass": 0.325,
+          "G7c_tokens": 54047,
+          "G2_tokens": 7607
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G2_pass": 0.2105,
+          "G7c_tokens": 126984,
+          "G2_tokens": 9716
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G2_pass": 0.3333,
+          "G7c_tokens": 91134,
+          "G2_tokens": 10201
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G2_pass": 0.5294,
+          "G7c_tokens": 78614,
+          "G2_tokens": 8779
+        },
+        {
+          "task": "level3/ManagementSystem",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G7c_tokens": 85996,
+          "G2_tokens": 16171
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G2_pass": 0.0,
+          "G7c_tokens": 129825,
+          "G2_tokens": 17216
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G2_pass": 0.2542,
+          "G7c_tokens": 74325,
+          "G2_tokens": 15279
+        }
+      ]
+    },
+    "A_G7c_vs_G2c": {
+      "projects": 7,
+      "wins": 1,
+      "losses": 4,
+      "mean_pass_diff": -0.0437,
+      "pass_diff_ci90": [
+        -0.1672,
+        0.0864
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.7188,
+      "median_token_ratio": 6.7578,
+      "token_ratio_ci95": [
+        5.5342,
+        8.7294
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G2c_pass": 0.2792,
+          "G7c_tokens": 54047,
+          "G2c_tokens": 7998
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G2c_pass": 0.2983,
+          "G7c_tokens": 126984,
+          "G2c_tokens": 11223
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G2c_pass": 0.5,
+          "G7c_tokens": 91134,
+          "G2c_tokens": 10449
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G2c_pass": 0.4313,
+          "G7c_tokens": 78614,
+          "G2c_tokens": 9006
+        },
+        {
+          "task": "level3/ManagementSystem",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 85996,
+          "G2c_tokens": 15539
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G2c_pass": 0.5223,
+          "G7c_tokens": 129825,
+          "G2c_tokens": 19520
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G2c_pass": 0.1045,
+          "G7c_tokens": 74325,
+          "G2c_tokens": 15303
+        }
+      ]
+    },
+    "A_G2c_vs_G2": {
+      "projects": 7,
+      "wins": 3,
+      "losses": 3,
+      "mean_pass_diff": 0.069,
+      "pass_diff_ci90": [
+        -0.0484,
+        0.2131
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.2812,
+      "median_token_ratio": 1.0258,
+      "token_ratio_ci95": [
+        1.0016,
+        1.1338
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G2c_pass": 0.2792,
+          "G2_pass": 0.325,
+          "G2c_tokens": 7998,
+          "G2_tokens": 7607
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G2c_pass": 0.2983,
+          "G2_pass": 0.2105,
+          "G2c_tokens": 11223,
+          "G2_tokens": 9716
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G2c_pass": 0.5,
+          "G2_pass": 0.3333,
+          "G2c_tokens": 10449,
+          "G2_tokens": 10201
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G2c_pass": 0.4313,
+          "G2_pass": 0.5294,
+          "G2c_tokens": 9006,
+          "G2_tokens": 8779
+        },
+        {
+          "task": "level3/ManagementSystem",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G2c_tokens": 15539,
+          "G2_tokens": 16171
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G2c_pass": 0.5223,
+          "G2_pass": 0.0,
+          "G2c_tokens": 19520,
+          "G2_tokens": 17216
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G2c_pass": 0.1045,
+          "G2_pass": 0.2542,
+          "G2c_tokens": 15303,
+          "G2_tokens": 15279
+        }
+      ]
+    },
+    "A_interaction": {
+      "projects": 7,
+      "mean": -0.0598,
+      "ci90": [
+        -0.2086,
+        0.0545
+      ],
+      "sign_flip_p_one_sided": 0.6562
+    },
+    "A_Q2_integration_G7_minus_G7c": {
+      "projects": 7,
+      "mean": 0.0476,
+      "ci90": [
+        0.0,
+        0.1429
+      ],
+      "wins": 1,
+      "losses": 0,
+      "sign_flip_p_one_sided": 0.5
+    },
+    "B_Q1_G7c_vs_G7": {
+      "projects": 8,
+      "wins": 0,
+      "losses": 4,
+      "mean_pass_diff": -0.0932,
+      "pass_diff_ci90": [
+        -0.1875,
+        -0.0144
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 1.0,
+      "median_token_ratio": 1.1471,
+      "token_ratio_ci95": [
+        1.0678,
+        1.2223
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G7_pass": 0.7333,
+          "G7c_tokens": 9440,
+          "G7_tokens": 8904
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.4615,
+          "G7c_tokens": 6748,
+          "G7_tokens": 5521
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G7_pass": 0.3333,
+          "G7c_tokens": 13396,
+          "G7_tokens": 11132
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G7_pass": 0.141,
+          "G7c_tokens": 13108,
+          "G7_tokens": 10452
+        },
+        {
+          "task": "level2/antoine311200_torchcolor",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.0,
+          "G7c_tokens": 23651,
+          "G7_tokens": 20643
+        },
+        {
+          "task": "level2/pab1it0_adx-mcp-server",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.0,
+          "G7c_tokens": 4737,
+          "G7_tokens": 4125
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G7_pass": 0.087,
+          "G7c_tokens": 18200,
+          "G7_tokens": 16392
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G7_pass": 0.16,
+          "G7c_tokens": 15951,
+          "G7_tokens": 14938
+        }
+      ]
+    },
+    "B_Q3_G7c_vs_G2": {
+      "projects": 8,
+      "wins": 2,
+      "losses": 4,
+      "mean_pass_diff": -0.1169,
+      "pass_diff_ci90": [
+        -0.2622,
+        -0.0102
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.9062,
+      "median_token_ratio": 1.9015,
+      "token_ratio_ci95": [
+        1.5679,
+        2.4437
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G2_pass": 0.7555,
+          "G7c_tokens": 9440,
+          "G2_tokens": 6021
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.6667,
+          "G7c_tokens": 6748,
+          "G2_tokens": 2652
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G2_pass": 0.3378,
+          "G7c_tokens": 13396,
+          "G2_tokens": 6760
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G2_pass": 0.1538,
+          "G7c_tokens": 13108,
+          "G2_tokens": 7601
+        },
+        {
+          "task": "level2/antoine311200_torchcolor",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G7c_tokens": 23651,
+          "G2_tokens": 8373
+        },
+        {
+          "task": "level2/pab1it0_adx-mcp-server",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G7c_tokens": 4737,
+          "G2_tokens": 2601
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G2_pass": 0.058,
+          "G7c_tokens": 18200,
+          "G2_tokens": 8824
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G2_pass": 0.1333,
+          "G7c_tokens": 15951,
+          "G2_tokens": 10529
+        }
+      ]
+    },
+    "B_G7c_vs_G2c": {
+      "projects": 8,
+      "wins": 1,
+      "losses": 4,
+      "mean_pass_diff": -0.0158,
+      "pass_diff_ci90": [
+        -0.0354,
+        0.0021
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.875,
+      "median_token_ratio": 1.6423,
+      "token_ratio_ci95": [
+        1.3861,
+        1.9414
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G2c_pass": 0.6889,
+          "G7c_tokens": 9440,
+          "G2c_tokens": 7341
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 6748,
+          "G2c_tokens": 3476
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G2c_pass": 0.2356,
+          "G7c_tokens": 13396,
+          "G2c_tokens": 7561
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G2c_pass": 0.1538,
+          "G7c_tokens": 13108,
+          "G2c_tokens": 8664
+        },
+        {
+          "task": "level2/antoine311200_torchcolor",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 23651,
+          "G2c_tokens": 8722
+        },
+        {
+          "task": "level2/pab1it0_adx-mcp-server",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 4737,
+          "G2c_tokens": 3158
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G2c_pass": 0.058,
+          "G7c_tokens": 18200,
+          "G2c_tokens": 10155
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G2c_pass": 0.16,
+          "G7c_tokens": 15951,
+          "G2c_tokens": 11508
+        }
+      ]
+    },
+    "B_G2c_vs_G2": {
+      "projects": 8,
+      "wins": 1,
+      "losses": 3,
+      "mean_pass_diff": -0.1011,
+      "pass_diff_ci90": [
+        -0.255,
+        -0.005
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.9375,
+      "median_token_ratio": 1.1453,
+      "token_ratio_ci95": [
+        1.093,
+        1.2192
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/draeician_crules",
+          "G2c_pass": 0.6889,
+          "G2_pass": 0.7555,
+          "G2c_tokens": 7341,
+          "G2_tokens": 6021
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.6667,
+          "G2c_tokens": 3476,
+          "G2_tokens": 2652
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G2c_pass": 0.2356,
+          "G2_pass": 0.3378,
+          "G2c_tokens": 7561,
+          "G2_tokens": 6760
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G2c_pass": 0.1538,
+          "G2_pass": 0.1538,
+          "G2c_tokens": 8664,
+          "G2_tokens": 7601
+        },
+        {
+          "task": "level2/antoine311200_torchcolor",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G2c_tokens": 8722,
+          "G2_tokens": 8373
+        },
+        {
+          "task": "level2/pab1it0_adx-mcp-server",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.0,
+          "G2c_tokens": 3158,
+          "G2_tokens": 2601
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G2c_pass": 0.058,
+          "G2_pass": 0.058,
+          "G2c_tokens": 10155,
+          "G2_tokens": 8824
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G2c_pass": 0.16,
+          "G2_pass": 0.1333,
+          "G2c_tokens": 11508,
+          "G2_tokens": 10529
+        }
+      ]
+    },
+    "B_interaction": {
+      "projects": 8,
+      "mean": 0.0079,
+      "ci90": [
+        -0.0306,
+        0.0614
+      ],
+      "sign_flip_p_one_sided": 0.5
+    },
+    "B_Q2_integration_G7_minus_G7c": {
+      "projects": 8,
+      "mean": -0.125,
+      "ci90": [
+        -0.25,
+        0
+      ],
+      "wins": 0,
+      "losses": 2,
+      "sign_flip_p_one_sided": 1.0
+    }
+  },
+  "sensitivity_without_floor": {
+    "pooled_Q1_G7c_vs_G7": {
+      "projects": 12,
+      "wins": 3,
+      "losses": 5,
+      "mean_pass_diff": -0.0568,
+      "pass_diff_ci90": [
+        -0.1272,
+        0.0008
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.8867,
+      "median_token_ratio": 1.1972,
+      "token_ratio_ci95": [
+        1.1213,
+        1.2304
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G7_pass": 0.2333,
+          "G7c_tokens": 54047,
+          "G7_tokens": 46575
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G7_pass": 0.0,
+          "G7c_tokens": 126984,
+          "G7_tokens": 101270
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G7_pass": 0.5,
+          "G7c_tokens": 91134,
+          "G7_tokens": 74980
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G7_pass": 0.4019,
+          "G7c_tokens": 78614,
+          "G7_tokens": 63478
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G7_pass": 0.1718,
+          "G7c_tokens": 129825,
+          "G7_tokens": 114650
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G7_pass": 0.4576,
+          "G7c_tokens": 74325,
+          "G7_tokens": 62408
+        },
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G7_pass": 0.7333,
+          "G7c_tokens": 9440,
+          "G7_tokens": 8904
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.4615,
+          "G7c_tokens": 6748,
+          "G7_tokens": 5521
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G7_pass": 0.3333,
+          "G7c_tokens": 13396,
+          "G7_tokens": 11132
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G7_pass": 0.141,
+          "G7c_tokens": 13108,
+          "G7_tokens": 10452
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G7_pass": 0.087,
+          "G7c_tokens": 18200,
+          "G7_tokens": 16392
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G7_pass": 0.16,
+          "G7c_tokens": 15951,
+          "G7_tokens": 14938
+        }
+      ]
+    },
+    "pooled_Q3_G7c_vs_G2": {
+      "projects": 12,
+      "wins": 5,
+      "losses": 7,
+      "mean_pass_diff": -0.0632,
+      "pass_diff_ci90": [
+        -0.1746,
+        0.0359
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.7881,
+      "median_token_ratio": 3.7047,
+      "token_ratio_ci95": [
+        1.853,
+        8.2375
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G2_pass": 0.325,
+          "G7c_tokens": 54047,
+          "G2_tokens": 7607
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G2_pass": 0.2105,
+          "G7c_tokens": 126984,
+          "G2_tokens": 9716
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G2_pass": 0.3333,
+          "G7c_tokens": 91134,
+          "G2_tokens": 10201
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G2_pass": 0.5294,
+          "G7c_tokens": 78614,
+          "G2_tokens": 8779
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G2_pass": 0.0,
+          "G7c_tokens": 129825,
+          "G2_tokens": 17216
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G2_pass": 0.2542,
+          "G7c_tokens": 74325,
+          "G2_tokens": 15279
+        },
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G2_pass": 0.7555,
+          "G7c_tokens": 9440,
+          "G2_tokens": 6021
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.6667,
+          "G7c_tokens": 6748,
+          "G2_tokens": 2652
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G2_pass": 0.3378,
+          "G7c_tokens": 13396,
+          "G2_tokens": 6760
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G2_pass": 0.1538,
+          "G7c_tokens": 13108,
+          "G2_tokens": 7601
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G2_pass": 0.058,
+          "G7c_tokens": 18200,
+          "G2_tokens": 8824
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G2_pass": 0.1333,
+          "G7c_tokens": 15951,
+          "G2_tokens": 10529
+        }
+      ]
+    },
+    "pooled_G7c_vs_G2c": {
+      "projects": 12,
+      "wins": 2,
+      "losses": 8,
+      "mean_pass_diff": -0.036,
+      "pass_diff_ci90": [
+        -0.1088,
+        0.0408
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.7705,
+      "median_token_ratio": 3.3991,
+      "token_ratio_ci95": [
+        1.6423,
+        7.74
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G2c_pass": 0.2792,
+          "G7c_tokens": 54047,
+          "G2c_tokens": 7998
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G2c_pass": 0.2983,
+          "G7c_tokens": 126984,
+          "G2c_tokens": 11223
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G2c_pass": 0.5,
+          "G7c_tokens": 91134,
+          "G2c_tokens": 10449
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G2c_pass": 0.4313,
+          "G7c_tokens": 78614,
+          "G2c_tokens": 9006
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G2c_pass": 0.5223,
+          "G7c_tokens": 129825,
+          "G2c_tokens": 19520
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G2c_pass": 0.1045,
+          "G7c_tokens": 74325,
+          "G2c_tokens": 15303
+        },
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G2c_pass": 0.6889,
+          "G7c_tokens": 9440,
+          "G2c_tokens": 7341
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 6748,
+          "G2c_tokens": 3476
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G2c_pass": 0.2356,
+          "G7c_tokens": 13396,
+          "G2c_tokens": 7561
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G2c_pass": 0.1538,
+          "G7c_tokens": 13108,
+          "G2c_tokens": 8664
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G2c_pass": 0.058,
+          "G7c_tokens": 18200,
+          "G2c_tokens": 10155
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G2c_pass": 0.16,
+          "G7c_tokens": 15951,
+          "G2c_tokens": 11508
+        }
+      ]
+    },
+    "pooled_G2c_vs_G2": {
+      "projects": 12,
+      "wins": 4,
+      "losses": 6,
+      "mean_pass_diff": -0.0271,
+      "pass_diff_ci90": [
+        -0.1517,
+        0.0934
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.667,
+      "median_token_ratio": 1.1262,
+      "token_ratio_ci95": [
+        1.0386,
+        1.153
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G2c_pass": 0.2792,
+          "G2_pass": 0.325,
+          "G2c_tokens": 7998,
+          "G2_tokens": 7607
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G2c_pass": 0.2983,
+          "G2_pass": 0.2105,
+          "G2c_tokens": 11223,
+          "G2_tokens": 9716
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G2c_pass": 0.5,
+          "G2_pass": 0.3333,
+          "G2c_tokens": 10449,
+          "G2_tokens": 10201
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G2c_pass": 0.4313,
+          "G2_pass": 0.5294,
+          "G2c_tokens": 9006,
+          "G2_tokens": 8779
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G2c_pass": 0.5223,
+          "G2_pass": 0.0,
+          "G2c_tokens": 19520,
+          "G2_tokens": 17216
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G2c_pass": 0.1045,
+          "G2_pass": 0.2542,
+          "G2c_tokens": 15303,
+          "G2_tokens": 15279
+        },
+        {
+          "task": "level1/draeician_crules",
+          "G2c_pass": 0.6889,
+          "G2_pass": 0.7555,
+          "G2c_tokens": 7341,
+          "G2_tokens": 6021
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.6667,
+          "G2c_tokens": 3476,
+          "G2_tokens": 2652
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G2c_pass": 0.2356,
+          "G2_pass": 0.3378,
+          "G2c_tokens": 7561,
+          "G2_tokens": 6760
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G2c_pass": 0.1538,
+          "G2_pass": 0.1538,
+          "G2c_tokens": 8664,
+          "G2_tokens": 7601
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G2c_pass": 0.058,
+          "G2_pass": 0.058,
+          "G2c_tokens": 10155,
+          "G2_tokens": 8824
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G2c_pass": 0.16,
+          "G2_pass": 0.1333,
+          "G2c_tokens": 11508,
+          "G2_tokens": 10529
+        }
+      ]
+    },
+    "pooled_interaction": {
+      "projects": 12,
+      "mean": -0.0296,
+      "ci90": [
+        -0.1206,
+        0.046
+      ],
+      "sign_flip_p_one_sided": 0.6641
+    },
+    "pooled_Q2_integration_G7_minus_G7c": {
+      "projects": 12,
+      "mean": -0.0556,
+      "ci90": [
+        -0.1667,
+        0.0556
+      ],
+      "wins": 1,
+      "losses": 2,
+      "sign_flip_p_one_sided": 0.875
+    },
+    "A_Q1_G7c_vs_G7": {
+      "projects": 6,
+      "wins": 3,
+      "losses": 1,
+      "mean_pass_diff": 0.0108,
+      "pass_diff_ci90": [
+        -0.0189,
+        0.0435
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.3125,
+      "median_token_ratio": 1.2032,
+      "token_ratio_ci95": [
+        1.1464,
+        1.2462
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G7_pass": 0.2333,
+          "G7c_tokens": 54047,
+          "G7_tokens": 46575
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G7_pass": 0.0,
+          "G7c_tokens": 126984,
+          "G7_tokens": 101270
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G7_pass": 0.5,
+          "G7c_tokens": 91134,
+          "G7_tokens": 74980
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G7_pass": 0.4019,
+          "G7c_tokens": 78614,
+          "G7_tokens": 63478
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G7_pass": 0.1718,
+          "G7c_tokens": 129825,
+          "G7_tokens": 114650
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G7_pass": 0.4576,
+          "G7c_tokens": 74325,
+          "G7_tokens": 62408
+        }
+      ]
+    },
+    "A_Q3_G7c_vs_G2": {
+      "projects": 6,
+      "wins": 3,
+      "losses": 3,
+      "mean_pass_diff": 0.0295,
+      "pass_diff_ci90": [
+        -0.081,
+        0.1392
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.3438,
+      "median_token_ratio": 8.2375,
+      "token_ratio_ci95": [
+        5.9848,
+        11.0118
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G2_pass": 0.325,
+          "G7c_tokens": 54047,
+          "G2_tokens": 7607
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G2_pass": 0.2105,
+          "G7c_tokens": 126984,
+          "G2_tokens": 9716
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G2_pass": 0.3333,
+          "G7c_tokens": 91134,
+          "G2_tokens": 10201
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G2_pass": 0.5294,
+          "G7c_tokens": 78614,
+          "G2_tokens": 8779
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G2_pass": 0.0,
+          "G7c_tokens": 129825,
+          "G2_tokens": 17216
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G2_pass": 0.2542,
+          "G7c_tokens": 74325,
+          "G2_tokens": 15279
+        }
+      ]
+    },
+    "A_G7c_vs_G2c": {
+      "projects": 6,
+      "wins": 1,
+      "losses": 4,
+      "mean_pass_diff": -0.051,
+      "pass_diff_ci90": [
+        -0.1881,
+        0.1036
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.7188,
+      "median_token_ratio": 7.74,
+      "token_ratio_ci95": [
+        5.7539,
+        10.0218
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G7c_pass": 0.2375,
+          "G2c_pass": 0.2792,
+          "G7c_tokens": 54047,
+          "G2c_tokens": 7998
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G7c_pass": 0.1053,
+          "G2c_pass": 0.2983,
+          "G7c_tokens": 126984,
+          "G2c_tokens": 11223
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G7c_pass": 0.5,
+          "G2c_pass": 0.5,
+          "G7c_tokens": 91134,
+          "G2c_tokens": 10449
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G7c_pass": 0.3431,
+          "G2c_pass": 0.4313,
+          "G7c_tokens": 78614,
+          "G2c_tokens": 9006
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G7c_pass": 0.1718,
+          "G2c_pass": 0.5223,
+          "G7c_tokens": 129825,
+          "G2c_tokens": 19520
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G7c_pass": 0.4718,
+          "G2c_pass": 0.1045,
+          "G7c_tokens": 74325,
+          "G2c_tokens": 15303
+        }
+      ]
+    },
+    "A_G2c_vs_G2": {
+      "projects": 6,
+      "wins": 3,
+      "losses": 3,
+      "mean_pass_diff": 0.0805,
+      "pass_diff_ci90": [
+        -0.0582,
+        0.2431
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.2812,
+      "median_token_ratio": 1.0386,
+      "token_ratio_ci95": [
+        1.0129,
+        1.1445
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/KOSASIH_SpaceXplore-Core",
+          "G2c_pass": 0.2792,
+          "G2_pass": 0.325,
+          "G2c_tokens": 7998,
+          "G2_tokens": 7607
+        },
+        {
+          "task": "level2/RafaelWO_pirel",
+          "G2c_pass": 0.2983,
+          "G2_pass": 0.2105,
+          "G2c_tokens": 11223,
+          "G2_tokens": 9716
+        },
+        {
+          "task": "level2/djetelina_tofuref",
+          "G2c_pass": 0.5,
+          "G2_pass": 0.3333,
+          "G2c_tokens": 10449,
+          "G2_tokens": 10201
+        },
+        {
+          "task": "level3/AI-Games-Hex",
+          "G2c_pass": 0.4313,
+          "G2_pass": 0.5294,
+          "G2c_tokens": 9006,
+          "G2_tokens": 8779
+        },
+        {
+          "task": "level4/eqld_nlsh",
+          "G2c_pass": 0.5223,
+          "G2_pass": 0.0,
+          "G2c_tokens": 19520,
+          "G2_tokens": 17216
+        },
+        {
+          "task": "level4/yuvrajsinh5252_leetcode-cli",
+          "G2c_pass": 0.1045,
+          "G2_pass": 0.2542,
+          "G2c_tokens": 15303,
+          "G2_tokens": 15279
+        }
+      ]
+    },
+    "A_interaction": {
+      "projects": 6,
+      "mean": -0.0697,
+      "ci90": [
+        -0.2343,
+        0.0636
+      ],
+      "sign_flip_p_one_sided": 0.6562
+    },
+    "A_Q2_integration_G7_minus_G7c": {
+      "projects": 6,
+      "mean": 0.0556,
+      "ci90": [
+        0.0,
+        0.1667
+      ],
+      "wins": 1,
+      "losses": 0,
+      "sign_flip_p_one_sided": 0.5
+    },
+    "B_Q1_G7c_vs_G7": {
+      "projects": 6,
+      "wins": 0,
+      "losses": 4,
+      "mean_pass_diff": -0.1243,
+      "pass_diff_ci90": [
+        -0.2456,
+        -0.0296
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 1.0,
+      "median_token_ratio": 1.1568,
+      "token_ratio_ci95": [
+        1.064,
+        1.2382
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G7_pass": 0.7333,
+          "G7c_tokens": 9440,
+          "G7_tokens": 8904
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G7_pass": 0.4615,
+          "G7c_tokens": 6748,
+          "G7_tokens": 5521
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G7_pass": 0.3333,
+          "G7c_tokens": 13396,
+          "G7_tokens": 11132
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G7_pass": 0.141,
+          "G7c_tokens": 13108,
+          "G7_tokens": 10452
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G7_pass": 0.087,
+          "G7c_tokens": 18200,
+          "G7_tokens": 16392
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G7_pass": 0.16,
+          "G7c_tokens": 15951,
+          "G7_tokens": 14938
+        }
+      ]
+    },
+    "B_Q3_G7c_vs_G2": {
+      "projects": 6,
+      "wins": 2,
+      "losses": 4,
+      "mean_pass_diff": -0.1558,
+      "pass_diff_ci90": [
+        -0.3422,
+        -0.0179
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.9062,
+      "median_token_ratio": 1.853,
+      "token_ratio_ci95": [
+        1.5415,
+        2.3036
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G2_pass": 0.7555,
+          "G7c_tokens": 9440,
+          "G2_tokens": 6021
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G2_pass": 0.6667,
+          "G7c_tokens": 6748,
+          "G2_tokens": 2652
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G2_pass": 0.3378,
+          "G7c_tokens": 13396,
+          "G2_tokens": 6760
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G2_pass": 0.1538,
+          "G7c_tokens": 13108,
+          "G2_tokens": 7601
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G2_pass": 0.058,
+          "G7c_tokens": 18200,
+          "G2_tokens": 8824
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G2_pass": 0.1333,
+          "G7c_tokens": 15951,
+          "G2_tokens": 10529
+        }
+      ]
+    },
+    "B_G7c_vs_G2c": {
+      "projects": 6,
+      "wins": 1,
+      "losses": 4,
+      "mean_pass_diff": -0.021,
+      "pass_diff_ci90": [
+        -0.0466,
+        0.0026
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.875,
+      "median_token_ratio": 1.6423,
+      "token_ratio_ci95": [
+        1.336,
+        1.8668
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/draeician_crules",
+          "G7c_pass": 0.6444,
+          "G2c_pass": 0.6889,
+          "G7c_tokens": 9440,
+          "G2c_tokens": 7341
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G7c_pass": 0.0,
+          "G2c_pass": 0.0,
+          "G7c_tokens": 6748,
+          "G2c_tokens": 3476
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G7c_pass": 0.1511,
+          "G2c_pass": 0.2356,
+          "G7c_tokens": 13396,
+          "G2c_tokens": 7561
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G7c_pass": 0.141,
+          "G2c_pass": 0.1538,
+          "G7c_tokens": 13108,
+          "G2c_tokens": 8664
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G7c_pass": 0.087,
+          "G2c_pass": 0.058,
+          "G7c_tokens": 18200,
+          "G2c_tokens": 10155
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G7c_pass": 0.1467,
+          "G2c_pass": 0.16,
+          "G7c_tokens": 15951,
+          "G2c_tokens": 11508
+        }
+      ]
+    },
+    "B_G2c_vs_G2": {
+      "projects": 6,
+      "wins": 1,
+      "losses": 3,
+      "mean_pass_diff": -0.1348,
+      "pass_diff_ci90": [
+        -0.3355,
+        -0.0081
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.9375,
+      "median_token_ratio": 1.1453,
+      "token_ratio_ci95": [
+        1.1058,
+        1.265
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/draeician_crules",
+          "G2c_pass": 0.6889,
+          "G2_pass": 0.7555,
+          "G2c_tokens": 7341,
+          "G2_tokens": 6021
+        },
+        {
+          "task": "level1/salvozappa_gattino",
+          "G2c_pass": 0.0,
+          "G2_pass": 0.6667,
+          "G2c_tokens": 3476,
+          "G2_tokens": 2652
+        },
+        {
+          "task": "level2/FreddyRodgers_emojichef",
+          "G2c_pass": 0.2356,
+          "G2_pass": 0.3378,
+          "G2c_tokens": 7561,
+          "G2_tokens": 6760
+        },
+        {
+          "task": "level2/aliyun_alibabacloud-dms-mcp-server",
+          "G2c_pass": 0.1538,
+          "G2_pass": 0.1538,
+          "G2c_tokens": 8664,
+          "G2_tokens": 7601
+        },
+        {
+          "task": "level2/rileydakota_crx-analyzer",
+          "G2c_pass": 0.058,
+          "G2_pass": 0.058,
+          "G2c_tokens": 10155,
+          "G2_tokens": 8824
+        },
+        {
+          "task": "level3/Reconnaissance",
+          "G2c_pass": 0.16,
+          "G2_pass": 0.1333,
+          "G2c_tokens": 11508,
+          "G2_tokens": 10529
+        }
+      ]
+    },
+    "B_interaction": {
+      "projects": 6,
+      "mean": 0.0105,
+      "ci90": [
+        -0.0408,
+        0.0826
+      ],
+      "sign_flip_p_one_sided": 0.5
+    },
+    "B_Q2_integration_G7_minus_G7c": {
+      "projects": 6,
+      "mean": -0.1667,
+      "ci90": [
+        -0.3333,
+        0
+      ],
+      "wins": 0,
+      "losses": 2,
+      "sign_flip_p_one_sided": 1.0
+    }
+  },
+  "holm": {
+    "pooled_Q3_G7c_vs_G2": 1.0,
+    "pooled_Q2_integration_G7_minus_G7c": 1.0,
+    "pooled_Q1_G7c_vs_G7": 1.0
+  }
+}
