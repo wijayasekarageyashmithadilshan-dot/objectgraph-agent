@@ -74,8 +74,9 @@ def main(project="python/stocktrends"):
         inp = [bt[t]["input_tokens"] for t in tags]
         out = [bt[t]["output_tokens"] for t in tags]
         col = "#1D9E75" if c == "G7" else "#B4B2A9"
-        ax.bar(x, inp, width, color=col, alpha=0.55, label=f"{c} input")
-        ax.bar(x, out, width, bottom=inp, color=col, label=f"{c} output")
+        hatch = None if c == "G7" else "////"
+        ax.bar(x, inp, width, color=col, alpha=0.55, hatch=hatch, edgecolor="#444441", linewidth=0.4, label=f"{c} input")
+        ax.bar(x, out, width, bottom=inp, color=col, hatch=hatch, edgecolor="#444441", linewidth=0.4, label=f"{c} output")
     ax.set_xticks(np.arange(3), ["A1", "A2", "A3"], fontsize=7)
     ax.set_ylabel("tokens (run 0)", fontsize=7)
     ax.tick_params(labelsize=6.5)

@@ -323,7 +323,8 @@ def main() -> None:
         import numpy as np
         pj = list(T)
         fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9))
-        colors = {"G2": "#888780", "G4": "#B4B2A9", "GC": "#7F77DD", "G6": "#378ADD", "G7": "#1D9E75"}
+        HATCH = {"G2": None, "G4": "////", "GC": "....", "G6": "xxxx", "G7": None}
+        colors = {"G2": "#D3D1C7", "G4": "#B4B2A9", "GC": "#7F77DD", "G6": "#378ADD", "G7": "#0F6E56"}
         w = 0.16
         for i, c in enumerate(COND):
             x = np.arange(len(pj)) + (i - 2) * w
@@ -332,9 +333,10 @@ def main() -> None:
                 for p in pj:
                     v = T[p]["conditions"].get(c, {}).get(key)
                     vals.append(0 if v is None else (v * 100 if key == "pass_rate" else v / 1000))
-                ax.bar(x, vals, w, color=colors[c], label=f"{c} {NAME[c]}")
+                ax.bar(x, vals, w, color=colors[c], hatch=HATCH[c], edgecolor="#444441", linewidth=0.4,
+                       label=f"{c} {NAME[c]}")
         for ax, lab in zip(axes, ("tests passed (%)", "tokens per run (thousands)")):
-            ax.set_xticks(np.arange(len(pj)), [p.split("/")[1] for p in pj], fontsize=8)
+            ax.set_xticks(np.arange(len(pj)), [p.split("/")[1].replace("particle-swarm-optimization", "PSO") for p in pj], fontsize=8)
             ax.set_ylabel(lab, fontsize=8)
             ax.tick_params(labelsize=7)
             ax.spines[["top", "right"]].set_visible(False)
