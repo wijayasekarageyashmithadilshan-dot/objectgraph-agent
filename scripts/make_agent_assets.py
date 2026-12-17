@@ -266,7 +266,7 @@ def main() -> None:
                     if D.get("rule_single_agent_best_when_kstar_1", {}).get("passed") else ""))
                 if vword == "NO-GO" else "")
              + (". The C++ and Java pilot tasks of the plan were not run, because the floor effect already showed that DevBench’s "
-                "tests could not separate the conditions, so the decision stayed provisional and the study moved to RealBench "
+                "tests could not separate the conditions, so the decision stayed provisional, and the study moved to RealBench "
                 "(Section VII). " if prov else ". ")) +
             ((lambda e: (f"Experiment 1b, registered before its runs, adds two fresh projects for which the criterion "
                          f"recommends one agent (geotext and particle-swarm-optimization). Over these and lice, the single "

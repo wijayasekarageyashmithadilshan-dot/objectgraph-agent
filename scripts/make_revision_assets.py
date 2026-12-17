@@ -89,7 +89,7 @@ def main() -> None:
         f"the same as a single agent). Replies reached the 8,000-token output cap in {sum(capn.values())} of {dn['runs']} runs.")
     REV["exp2b_rows"] = rows2b
     REV["rean1"] = (
-        "All cached runs of Experiments 2 and 2b were re-analysed without new model calls (scripts/reanalyse_cached.py): a ledger "
+        "All cached runs of Experiments 2 and 2b were reanalyzed without new model calls (scripts/reanalyse_cached.py): a ledger "
         "of every run with tokens, cap hits, files written and test counts; project-level paired effects with bootstrap intervals; "
         "a failure class for every run that passed no test; and the number of classes each team splits (Table @@T:paired@@). "
         f"Against random teams of the same sizes, the mean pass-rate difference was {pm(ds['G4']['mean_diff_pass'])} "
@@ -107,7 +107,7 @@ def main() -> None:
         "the same class, which costs tokens whatever the model does. A zero-call replay separates the two effects: when every "
         "agent returns its share of the reference code (so output is fixed), the criterion’s teams still cost a median "
         f"{rep_med:.2f} of the random teams’ tokens on the six replayable tasks, against {mod_med:.2f} with the model. On the two "
-        f"largest designs nearly all of the saving is structural (alibaba-dms-mcp {big['alibaba-dms-mcp']['replay_G7_over_G4']} "
+        f"largest designs nearly all the saving is structural (alibaba-dms-mcp {big['alibaba-dms-mcp']['replay_G7_over_G4']} "
         f"replayed against {big['alibaba-dms-mcp']['model_G7_over_G4']} with the model; torchcolor "
         f"{big['torchcolor']['replay_G7_over_G4']} against {big['torchcolor']['model_G7_over_G4']}); on the small designs the model "
         f"wrote less output for the criterion’s teams (median output ratio {out_med:.2f}). The confirmatory study therefore "
@@ -121,8 +121,8 @@ def main() -> None:
         "absent from the design, which no partition can fix. The cap was hit by "
         f"{capd['G2']} of 27 single-agent runs and {capd['G7']} of 27 criterion-team runs with the first model, and by "
         f"{capn['G2']} of 8 and {capn['G7']} of 8 with the second, so a per-call cap also limits a single agent that must write "
-        f"the whole project in one reply. {len(dd['projects_zero_in_all_conditions'])} of 9 and "
-        f"{len(dn['projects_zero_in_all_conditions'])} of 8 projects scored zero in every condition; they are kept in every analysis.")
+        f"the whole project in one reply. In every condition, {len(dd['projects_zero_in_all_conditions'])} of 9 and "
+        f"{len(dn['projects_zero_in_all_conditions'])} of 8 projects scored zero; they are kept in every analysis.")
     m = plan["margins"]
     E3 = json.loads((ROOT / "results/experiment_3/summary.json").read_text())
     Q = E3["questions"]
@@ -252,14 +252,14 @@ def main() -> None:
         "{i:Best tested size:} among the sizes run along the criterion’s own hierarchy (one agent, k* − 1, k* and k* + 1), the "
         f"criterion’s size was the best or tied on {cb['single']} of {cb['n_single']} single-agent projects with any passing "
         f"test (mean shortfall {OC['mean_shortfall']['single']:.3f}) but on only {cb['team']} of {cb['n_team']} team projects "
-        f"(mean shortfall {OC['mean_shortfall']['team']:.2f}); choosing the best of noisy means favours this oracle. "
+        f"(mean shortfall {OC['mean_shortfall']['team']:.2f}); choosing the best of noisy means favors this oracle. "
         "{i:Design coupling and run-time failure:} across "
         f"{cc['runs']} multi-agent runs, the weight of design dependencies cut between agents was only weakly related to "
         f"integration failure (Spearman ρ = {cc['spearman_rho']:.2f}, p = {cc['p']:.2f}), so coupling in the design is at best "
         "a weak proxy for coordination cost at run time. "
         f"For orientation only, the single agent passed a mean {statistics.mean(g2):.0%} of the reference tests over the "
-        f"{len(g2)} projects, while the RealBench authors report a best average test pass rate of about 19% for six LLMs "
-        "{cite:li2026realbench}; models, project subsets, normalisation and generation strategies differ, so the figures are "
+        f"{len(g2)} projects, while the RealBench authors report that the best of six LLMs passed about 19% of the tests on average "
+        "{cite:li2026realbench}; models, project subsets, normalization and generation strategies differ, so the figures are "
         "not directly comparable.")
     E4 = json.loads((ROOT / "results/experiment_4/summary.json").read_text())
     Q4x = E4["questions"]; D4 = json.loads((ROOT / "results/experiment_4/diagnosis.json").read_text())["by_team_size"]
@@ -377,7 +377,7 @@ def main() -> None:
         "{cite:zhang2026rethinking}, and it extends them to design-based splitting of coding work with registered tests.")
     REV["rq2_discussion"] = (
         "{i:RQ2, whether recommended teams pay.} They did not. The criterion’s teams used fewer tokens than duty-level random "
-        "teams, but part of this saving is structural and it disappears against class-atomic random teams. With none of the "
+        "teams, but part of this saving is structural, and it disappears against class-atomic random teams. With none of the "
         "four models did the recommended teams pass reliably more tests than one agent, and every team cost more. The rule’s "
         "grouping is principled, since it never splits a class, but in these data its choice of size added nothing to the "
         "default of one agent, and a penalty on head count barely moves k* on these designs.")
@@ -386,7 +386,7 @@ def main() -> None:
         "inter-agent misalignment that Cemri et al. {cite:cemri2025why} identify as a major cause of multi-agent failure. A "
         "shared interface contract written before the agents start did not reduce these failures and, on small designs, "
         "lowered pass rates. Coordination therefore fails for reasons that a static list of names and signatures does not "
-        "reach, such as differing assumptions about behaviour, data formats and control flow. Splitting by the design thus "
+        "reach, such as differing assumptions about behavior, data formats and control flow. Splitting by the design thus "
         "fails at the interfaces between agents, and neither a better partition nor a shared list of names repairs it.")
     REV["mde_note"] = (
         f"With 80% power at a one-sided level of 0.05, the team stratum of Experiment 3 could detect only differences of about "
