@@ -1,0 +1,329 @@
+{
+ "note": "Exploratory, not registered. No model calls.",
+ "margin": 0.1,
+ "team_minus_one_agent": [
+  {
+   "experiment": "Experiment 2",
+   "model": "DeepSeek V4.1 Flash",
+   "projects": 9,
+   "wins": 3,
+   "losses": 2,
+   "mean": 0.0345,
+   "ci90": [
+    -0.0202,
+    0.0936
+   ],
+   "reading": "equivalent within 0.10",
+   "median_token_ratio": 1.5729
+  },
+  {
+   "experiment": "Experiment 2b",
+   "model": "Nemotron 3 Ultra",
+   "projects": 8,
+   "wins": 0,
+   "losses": 1,
+   "mean": -0.025,
+   "ci90": [
+    -0.075,
+    0.0
+   ],
+   "reading": "equivalent within 0.10",
+   "median_token_ratio": 1.929
+  },
+  {
+   "experiment": "Experiment 3 (team stratum)",
+   "model": "gpt-6-luna",
+   "projects": 6,
+   "wins": 2,
+   "losses": 3,
+   "mean": -0.1309,
+   "ci90": [
+    -0.2669,
+    0.0033
+   ],
+   "reading": "inconclusive (a loss of 0.10 or more is not excluded)",
+   "median_token_ratio": 3.084,
+   "token_ratio_ci95": [
+    1.4719,
+    5.5031
+   ],
+   "sign_flip_p_one_sided": 0.9062,
+   "mde_80": 0.223
+  },
+  {
+   "experiment": "Experiment 4",
+   "model": "gpt-6-luna",
+   "projects": 15,
+   "wins": 5,
+   "losses": 7,
+   "mean": -0.0051,
+   "ci90": [
+    -0.0562,
+    0.0457
+   ],
+   "reading": "equivalent within 0.10",
+   "median_token_ratio": 2.4656,
+   "token_ratio_ci95": [
+    1.5859,
+    6.6597
+   ],
+   "sign_flip_p_one_sided": 0.5659,
+   "mde_80": 0.079
+  },
+  {
+   "experiment": "Experiments 3 and 4 pooled",
+   "model": "gpt-6-luna",
+   "projects": 21,
+   "wins": 7,
+   "losses": 10,
+   "mean": -0.041,
+   "ci90": [
+    -0.0981,
+    0.015
+   ],
+   "reading": "equivalent within 0.10",
+   "median_token_ratio": 2.4656,
+   "token_ratio_ci95": [
+    1.6467,
+    5.2267
+   ],
+   "sign_flip_p_one_sided": 0.8707,
+   "mde_80": 0.087
+  }
+ ],
+ "policy_vs_always_one_agent": {
+  "experiment_3_registered_Q2": {
+   "projects": 20,
+   "wins": 2,
+   "losses": 3,
+   "mean": -0.0393,
+   "ci90": [
+    -0.0878,
+    0.0032
+   ],
+   "reading": "equivalent within 0.10",
+   "median_token_ratio": 1.0,
+   "token_ratio_ci95": [
+    1.0,
+    1.1913
+   ],
+   "sign_flip_p_one_sided": 0.9062,
+   "mde_80": 0.071
+  },
+  "all_gpt6luna_projects": {
+   "projects": 35,
+   "wins": 7,
+   "losses": 10,
+   "mean": -0.0246,
+   "ci90": [
+    -0.0599,
+    0.0086
+   ],
+   "reading": "equivalent within 0.10",
+   "median_token_ratio": 1.4789,
+   "token_ratio_ci95": [
+    1.0,
+    2.082
+   ],
+   "sign_flip_p_one_sided": 0.8707,
+   "mde_80": 0.053
+  },
+  "projects_where_policy_differs_from_one_agent": 21
+ },
+ "minimum_detectable_effect_80": {
+  "Exp3 Q4: G2 - Hp (single stratum)": {
+   "projects": 14,
+   "sd": 0.252,
+   "mde": 0.168
+  },
+  "Exp3 Q1: G7 - G4a (team stratum)": {
+   "projects": 6,
+   "sd": 0.137,
+   "mde": 0.139
+  },
+  "Exp3 Q2: policy - G2 (all)": {
+   "projects": 20,
+   "sd": 0.128,
+   "mde": 0.071
+  },
+  "Exp3: G7 - G2 (team stratum)": {
+   "projects": 6,
+   "sd": 0.219,
+   "mde": 0.223
+  },
+  "Exp4 Q1: G7c - G7": {
+   "projects": 15,
+   "sd": 0.13,
+   "mde": 0.084
+  },
+  "Exp4 Q3: G7c - G2": {
+   "projects": 15,
+   "sd": 0.209,
+   "mde": 0.134
+  },
+  "Exp3+4 pooled: G7 - G2": {
+   "projects": 21,
+   "sd": 0.161,
+   "mde": 0.087
+  }
+ },
+ "loo_exp3_G2_minus_Hp": {
+  "min_mean": 0.0803,
+  "max_mean": 0.1499,
+  "min_lower_bound": 0.0246,
+  "all_lower_bounds_above_zero": true,
+  "max_p_one_sided": 0.0117,
+  "runs": [
+   {
+    "dropped": "level1/avict18_speedtester",
+    "mean": 0.1469,
+    "ci90": [
+     0.0438,
+     0.273
+    ],
+    "p_one_sided": 0.0059
+   },
+   {
+    "dropped": "level1/joseph-crowley_directory-to-markdown",
+    "mean": 0.1469,
+    "ci90": [
+     0.0438,
+     0.273
+    ],
+    "p_one_sided": 0.0059
+   },
+   {
+    "dropped": "level1/leronru_InfiNet",
+    "mean": 0.1469,
+    "ci90": [
+     0.0438,
+     0.273
+    ],
+    "p_one_sided": 0.0059
+   },
+   {
+    "dropped": "level1/maximalmaxx_clipboardy",
+    "mean": 0.1396,
+    "ci90": [
+     0.0355,
+     0.2669
+    ],
+    "p_one_sided": 0.0117
+   },
+   {
+    "dropped": "level2/AlienMajik_SnoopR",
+    "mean": 0.1341,
+    "ci90": [
+     0.0297,
+     0.2605
+    ],
+    "p_one_sided": 0.0117
+   },
+   {
+    "dropped": "level2/The-Swarm-Corporation_swarm-shield",
+    "mean": 0.1446,
+    "ci90": [
+     0.0412,
+     0.2697
+    ],
+    "p_one_sided": 0.0098
+   },
+   {
+    "dropped": "level2/cbornet_blockbuster",
+    "mean": 0.146,
+    "ci90": [
+     0.0429,
+     0.2709
+    ],
+    "p_one_sided": 0.0098
+   },
+   {
+    "dropped": "level2/semgrep_mcp",
+    "mean": 0.1445,
+    "ci90": [
+     0.0412,
+     0.2702
+    ],
+    "p_one_sided": 0.0098
+   },
+   {
+    "dropped": "level3/dbfriend",
+    "mean": 0.1445,
+    "ci90": [
+     0.0411,
+     0.2702
+    ],
+    "p_one_sided": 0.0098
+   },
+   {
+    "dropped": "level3/geeknik_jwt-scanner",
+    "mean": 0.1085,
+    "ci90": [
+     0.0246,
+     0.2307
+    ],
+    "p_one_sided": 0.0117
+   },
+   {
+    "dropped": "level3/gpubench",
+    "mean": 0.1303,
+    "ci90": [
+     0.0277,
+     0.2562
+    ],
+    "p_one_sided": 0.0117
+   },
+   {
+    "dropped": "level3/langchain_mcp_tools",
+    "mean": 0.0803,
+    "ci90": [
+     0.0251,
+     0.149
+    ],
+    "p_one_sided": 0.0117
+   },
+   {
+    "dropped": "level3/muhammadibrahim",
+    "mean": 0.1499,
+    "ci90": [
+     0.0487,
+     0.2735
+    ],
+    "p_one_sided": 0.002
+   },
+   {
+    "dropped": "level3/nsm_port_scanner",
+    "mean": 0.1469,
+    "ci90": [
+     0.0454,
+     0.272
+    ],
+    "p_one_sided": 0.0059
+   }
+  ]
+ },
+ "size_and_team_effect": {
+  "projects": 21,
+  "duties_range": [
+   11,
+   95
+  ],
+  "duties_max_all35": 95,
+  "projects_all": 35,
+  "spearman_duties_vs_G7_minus_G2": [
+   0.095,
+   0.683
+  ],
+  "spearman_duties_vs_G2_pass_all35": [
+   -0.007,
+   0.969
+  ]
+ },
+ "single_agent_output": {
+  "runs": 98,
+  "runs_with_expected_files_missing": 4,
+  "runs_stopped_by_budget": 0,
+  "max_output_tokens_one_call": 11893,
+  "completion_limit": 16000
+ }
+}

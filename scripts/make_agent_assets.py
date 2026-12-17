@@ -265,11 +265,14 @@ def main() -> None:
                  + (" and the single agent is at least as correct as split teams where k* = 1"
                     if D.get("rule_single_agent_best_when_kstar_1", {}).get("passed") else ""))
                 if vword == "NO-GO" else "")
-             + ("; the decision becomes final once the C++ and Java pilot projects are scored. " if prov else ". ")) +
-            ((lambda e: (f"Experiment 1b, registered before its runs, adds fresh projects for which the criterion "
-                         f"recommends one agent: the single agent used fewer tokens than both split teams on "
+             + (". The C++ and Java pilot tasks of the plan were not run, because the floor effect already showed that DevBench’s "
+                "tests could not separate the conditions, so the decision stayed provisional and the study moved to RealBench "
+                "(Section VII). " if prov else ". ")) +
+            ((lambda e: (f"Experiment 1b, registered before its runs, adds two fresh projects for which the criterion "
+                         f"recommends one agent (geotext and particle-swarm-optimization). Over these and lice, the single "
+                         f"agent used fewer tokens than both split teams on "
                          f"{'every one' if e['H3a_G2_fewer_tokens_on_every_k1_task'] else 'not every one'} of the "
-                         f"{e['k1_tasks']} such projects (H3a), and it was at least as correct as the split teams on "
+                         f"{e['k1_tasks']} projects (H3a, lower cost), and it was at least as correct as the split teams on "
                          f"{e['H3b_wins']} of the {e['H3b_informative_tasks']} projects on which any condition passed "
                          f"a test (H3b). " + "".join(
                              f"Against the Infomap team of {r['G6_k']} agents on {r['project'].split('/')[1]} "

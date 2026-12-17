@@ -1,4 +1,4 @@
-"""Graphical abstract for IEEE Access: the two panels of Fig. 8 side by side, 660 x 295 px JPG under 45 KB."""
+"""Graphical abstract for IEEE Access: Fig. 9 (synthesis) and Fig. 8(b) side by side, 660 x 295 px JPG under 45 KB."""
 import json
 from pathlib import Path
 import matplotlib
@@ -12,19 +12,28 @@ D = json.loads((ROOT / "results/experiment_3/diagnosis.json").read_text())["by_t
 BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.edgecolor": MUTED, "xtick.color": MUTED})
 fig, (ax, bx) = plt.subplots(1, 2, figsize=(6.6, 2.95), dpi=100, gridspec_kw={"width_ratios": [1.25, 1]})
-rows = [("Q4_G2_vs_Hp", "k*=1: one agent vs best 2-agent split", True),
-        ("Q2_team_G7_vs_G2", "k*>1: criterion team vs one agent", False),
-        ("Q2_team_G7_vs_G8", "k*>1: criterion team vs LLM architect", False)]
-for y, (k, lab, good) in zip([2.2, 1.1, 0.0], rows):
-    q = S[k]; lo, hi = q["pass_diff_ci90"]
-    ax.plot([lo, hi], [y, y], color=BLUE if good else ORANGE, lw=2.4, solid_capstyle="round")
-    ax.plot(q["mean_pass_diff"], y, "o", ms=5.5, color=BLUE if good else ORANGE, mec="white", mew=1)
-    ax.text(-0.5, y + 0.33, lab, fontsize=6.8, color=INK)
-ax.text(0.27, 2.2, "Holm p = 0.024", va="center", fontsize=6.5, color=INK)
-ax.axvline(0, color=MUTED, lw=0.8); ax.set_xlim(-0.5, 0.45); ax.set_ylim(-0.4, 2.85); ax.set_yticks([])
-for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
-ax.set_xlabel("Difference in pass rate (90% CI)", fontsize=6.8)
-ax.set_title("When is one coding agent enough?", loc="left", fontsize=8.5, color=INK, fontweight="bold")
+SY = json.loads((ROOT / "results/synthesis/summary.json").read_text())["team_minus_one_agent"]
+SHORT = {"Experiment 2": "Exp. 2", "Experiment 2b": "Exp. 2b", "Experiment 3 (team stratum)": "Exp. 3",
+         "Experiment 4": "Exp. 4", "Experiments 3 and 4 pooled": "Exp. 3 + 4 pooled"}
+n = len(SY)
+for i, r in enumerate(SY):
+    y = n - 1 - i
+    lo, hi = r["ci90"]
+    pooled = "pooled" in r["experiment"]
+    ax.plot([lo, hi], [y, y], color=INK, lw=1.6 if pooled else 1.2, solid_capstyle="butt")
+    ax.plot(r["mean"], y, "D" if pooled else "s", ms=5.5 if pooled else 4.5, color=INK, mec="white", mew=0.6)
+    ax.text(-0.62, y, f"{SHORT[r['experiment']]} · {r['model']}", va="center", ha="left", fontsize=6.3,
+            color=INK, fontweight="bold" if pooled else "normal")
+    ax.text(0.26, y, f"×{r['median_token_ratio']:.1f}", va="center", ha="right", fontsize=6.3, color=INK)
+ax.text(0.26, n - 0.45, "tokens", va="bottom", ha="right", fontsize=5.8, color=MUTED)
+ax.axvline(0, color=INK, lw=0.7)
+for xv in (-0.10, 0.10):
+    ax.axvline(xv, color=MUTED, lw=0.7, ls=(0, (3, 2)))
+ax.set_xlim(-0.62, 0.27); ax.set_ylim(-0.6, n - 0.05); ax.set_yticks([])
+ax.set_xticks([-0.3, -0.2, -0.1, 0, 0.1]); ax.set_xticklabels(["−0.3", "−0.2", "−0.1", "0", "0.1"], fontsize=6.3)
+for s_ in ("top", "right", "left"): ax.spines[s_].set_visible(False)
+ax.set_xlabel("Team − one agent, share of tests passed (90% CI)", fontsize=6.6, loc="right")
+ax.set_title("Is one coding agent enough? No team reliably beat it", loc="left", fontsize=8.5, color=INK, fontweight="bold")
 bands = list(D); x = range(len(bands))
 integ = [D[b]["integration_share"] for b in bands]
 other = [D[b]["zero_pass_share"] - D[b]["integration_share"] for b in bands]
@@ -38,7 +47,7 @@ bx.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0)); bx.tick_p
 bx.grid(axis="y", color=GRID, lw=0.6); bx.set_axisbelow(True)
 for s in ("top", "right"): bx.spines[s].set_visible(False)
 bx.legend(frameon=False, fontsize=6.2, loc="upper left")
-bx.set_title("Runs passing no test", loc="left", fontsize=8.5, color=INK, fontweight="bold")
+bx.set_title("Runs passing no test (Exp. 3)", loc="left", fontsize=8.5, color=INK, fontweight="bold")
 fig.tight_layout(w_pad=1.5)
 png = ROOT / "paper/figures_docx/graphical_abstract.png"
 fig.savefig(png, dpi=100)

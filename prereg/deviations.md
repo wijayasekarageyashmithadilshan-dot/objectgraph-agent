@@ -185,3 +185,31 @@ kills the whole process group at the time limit, and removes API keys and other 
 environment. These limits only stop runaway programs; emojichef's reference code still passes 75 of 75 tests.
 Only the failed task is run again (workflow input only_task) with the same plan (prereg-v1.15) and model; the
 14 completed tasks are not re-run, and their results are merged with the rerun before the registered analysis.
+
+## 2026-12-17 — Paper v1.23: exploratory synthesis and corrections (no model calls)
+**Exploratory synthesis (not registered, written after every registered analysis).**
+scripts/synthesis_analyses.py and scripts/make_synthesis_figure.py read only saved project-level results:
+team (G7) minus one agent (G2) in every experiment and pooled over the 21 distinct gpt-6-luna team projects
+(Experiment 3 team stratum and Experiment 4; the two Experiment 3 development-gate tasks stay out of the
+Experiment 3 part, as registered); the criterion's policy against always one agent over all 35 gpt-6-luna
+projects; equivalence readings of every 90% interval against the registered margin of 0.10; minimum detectable
+effects (80% power, one-sided 0.05, normal approximation); leave-one-project-out for Experiment 3 Q4 (G2 - Hp);
+design size against the team effect; and the single agent's output budget. The exact sign-flip test is
+computed by a vectorised function that gives the same values as analyse_exp3.sign_flip (checked on random
+inputs); zero differences are dropped because they cannot change a signed sum. At most 21 non-zero differences
+occur, so no Monte Carlo approximation was needed.
+
+**Corrections to the paper (v1.21-v1.22 text).**
+- Experiment 4 eligibility: 15 of 19 projects were kept (7 in pool A, 8 in pool B); the text said "7 and 9".
+- Experiment 4 Q2 is G7 - G7c; the text now states that integration failures were 0.04 higher with the
+  contract instead of "mean change -0.04", which read like a reduction.
+- Pool B: two of its tasks (crules, crx-analyzer) had been run with gpt-6-luna (G2, G7) in the Experiment 3
+  development gate; the text said "run only with other models".
+- H3 status: changed from "Supported for k* = 1 only" to "Not supported overall". The registered Experiment 3
+  comparison of the criterion's policy with always one agent (Q2) was not supported; the k* = 1 verdicts were
+  confirmed by Q4. The abstract, title and conclusion now report both.
+- Hp in the single-agent stratum is registered as "the best two-agent split"; the paper now describes it as the
+  two-agent cut of the criterion's own hierarchy, which is what the condition is.
+- Recorded late: the C++ and Java pilot tasks of plan v1 (cpp/xlsx2csv, java/idcenter) were never run. The
+  Python floor effect showed that DevBench's tests could not separate the conditions, and the study moved to
+  RealBench. The pilot's go/no-go decision therefore stays provisional.
