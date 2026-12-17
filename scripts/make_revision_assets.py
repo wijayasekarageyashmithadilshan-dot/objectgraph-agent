@@ -253,6 +253,76 @@ def main() -> None:
         f"{len(g2)} projects, while the RealBench authors report a best average test pass rate of about 19% for six LLMs "
         "{cite:li2026realbench}; models, project subsets, normalisation and generation strategies differ, so the figures are "
         "not directly comparable.")
+    E4 = json.loads((ROOT / "results/experiment_4/summary.json").read_text())
+    Q4x = E4["questions"]; D4 = json.loads((ROOT / "results/experiment_4/diagnosis.json").read_text())["by_team_size"]
+    T4 = json.loads((ROOT / "results/experiment_4/token_total.json").read_text())
+    SEL4 = json.loads((ROOT / "results/experiment_4/exp4_selected.json").read_text())
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    import analyse_exp3 as _A
+    import yaml as _yaml
+    _p4 = _yaml.safe_load((ROOT / "prereg/plan.yaml").read_text())["experiment_4"]
+    _pr = _A.load(ROOT / "results/experiment_4")
+    _A_tasks = [t for t in _pr if t in _p4["pools"]["A"]]; _B_tasks = [t for t in _pr if t in _p4["pools"]["B"]]
+    t2all = _A.compare(_pr, list(_pr), "G7", "G2", _p4["margins"])
+    t2A = _A.compare(_pr, _A_tasks, "G7", "G2", _p4["margins"])
+    n4, nA4, nB4 = len(_pr), len(_A_tasks), len(_B_tasks)
+    nkept4 = sum(len(v) for v in SEL4["kept"].values())
+    q41, q42, q43 = Q4x["pooled_Q1_G7c_vs_G7"], Q4x["pooled_Q2_integration_G7_minus_G7c"], Q4x["pooled_Q3_G7c_vs_G2"]
+    b1, b2c = Q4x["B_Q1_G7c_vs_G7"], Q4x["B_G2c_vs_G2"]
+    big4 = D4["k=7-9"]
+    REV["exp4_numbers"] = {"q1": q41["mean_pass_diff"], "t2_diff": t2all["mean_pass_diff"], "t2_ratio": t2all["median_token_ratio"], "n": n4}
+    REV["exp4"] = [
+        "The failure analysis of Experiment 3 suggests a remedy: if teams fail because separately written modules do not fit "
+        "together, a shared interface fixed before the agents start should help. Experiment 4 tests this. It was registered after "
+        "the Experiment 3 results and before any of its own calls (release tag prereg-v1.15), and it does not use the projects "
+        "of Experiment 3, from which the idea came. The {i:contract} is built from the design without a model call: for every "
+        "file, the classes with their method signatures, the functions and the variables it must define, with four rules "
+        "(define each listed name only in its home file, import names only from their home file, put imports needed by two "
+        "files that use each other inside the function that uses them, and create no other modules). The conditions are the "
+        "single agent (G2), the single agent with the contract (G2c), the criterion’s team (G7) and the criterion’s team with "
+        "the contract (G7c), each run three times with the model of Experiment 3.",
+        f"Pool A holds every RealBench design with 9 ≤ k* ≤ 20 that no earlier experiment used, and pool B the nine Experiment 2 "
+        f"tasks, which had been run only with other models and never with a contract. With the eligibility rule of Experiment 3, "
+        f"{nkept4} projects were kept ({nA4} and {nB4 + 1}). One task job of pool B stopped when its GitHub runner lost contact, most "
+        f"likely because a generated program flooded memory during its tests; the test runner was given memory and output limits "
+        f"and that task alone was run again, so {n4} projects ({nA4} and {nB4}) enter the analysis. The registered questions "
+        "are whether the contract makes the team pass more tests (Q1), whether it reduces integration failures (Q2) and whether "
+        "the contract team passes more tests than one agent (Q3), with Holm correction across the three.",
+        f"{{i:Results:}} none of the three was supported (Table @@T:exp4@@). With the contract, the team won {q41['wins']} projects "
+        f"and lost {q41['losses']} (mean difference {iv(q41)}), integration failures did not fall (mean change "
+        f"{q42['mean']:+.2f}), and the contract team did not beat one agent ({iv(q43)}) while using a median "
+        f"{q43['median_token_ratio']:.1f} times its tokens. On the smaller designs of pool B the contract lowered pass rates both "
+        f"for teams ({iv(b1)}) and for the single agent ({iv(b2c)}), so its extra rules appear to cost more than they save. "
+        f"Without the contract, the criterion’s team again tied one agent over the {n4} projects (mean difference {iv(t2all)}) at a "
+        f"median {t2all['median_token_ratio']:.1f} times the tokens, and on the large fresh designs of pool A at "
+        f"{t2A['median_token_ratio']:.1f} times the tokens ({iv(t2A)}; descriptive, not a registered test). Large teams failed less "
+        f"often than in Experiment 3: {big4['zero_pass_share']:.0%} of runs with seven or more agents passed no test, "
+        f"{big4['integration_share']:.0%} by integration. In total {T4['provider_calls']} calls sent "
+        f"{T4['input_tokens'] / 1e6:.1f} million input and {T4['output_tokens'] / 1e6:.1f} million output tokens.",
+    ]
+    REV["exp4_rows"] = []
+    for key, lab in (("pooled_Q1_G7c_vs_G7", "Q1: G7c − G7"), ("pooled_Q3_G7c_vs_G2", "Q3: G7c − G2"),
+                     ("pooled_G7c_vs_G2c", "G7c − G2c"), ("pooled_G2c_vs_G2", "G2c − G2")):
+        q = Q4x[key]
+        REV["exp4_rows"].append(["All", lab, str(q["projects"]), f"{q['wins']}/{q['losses']}", iv(q), tr(q),
+                                 f"{E4['holm'][key]:.2f}" if key in E4["holm"] else "–"])
+        if key == "pooled_Q1_G7c_vs_G7":
+            REV["exp4_rows"].append(["All", "Q2: integration, G7 − G7c", str(q42["projects"]), f"{q42['wins']}/{q42['losses']}",
+                                     f"{q42['mean']:+.3f} [{q42['ci90'][0]:.3f}, {q42['ci90'][1]:.3f}]".replace("-", "−"), "–",
+                                     f"{E4['holm']['pooled_Q2_integration_G7_minus_G7c']:.2f}"])
+    for key, lab in (("A_Q1_G7c_vs_G7", "Q1: G7c − G7"), ("B_Q1_G7c_vs_G7", "Q1: G7c − G7")):
+        q = Q4x[key]
+        REV["exp4_rows"].append(["A" if key[0] == "A" else "B", lab, str(q["projects"]), f"{q['wins']}/{q['losses']}", iv(q), tr(q), "–"])
+    REV["exp4_rows"].append(["All", "G7 − G2 (no contract)", str(t2all["projects"]), f"{t2all['wins']}/{t2all['losses']}", iv(t2all), tr(t2all), "–"])
+    REV["exp4_discussion"] = (
+        "Experiment 4 removes the most direct explanation for the failure of teams. A shared interface written before the agents "
+        "start did not make teams better, did not reduce integration failures and, on small designs, made both teams and single "
+        "agents worse. Coordination therefore fails for reasons that a static list of names and signatures does not reach, such "
+        "as differing assumptions about behaviour, data formats and control flow. Across both registered studies, a team "
+        "recommended by the design graph never beat one agent on average and always cost more, which strengthens the practical "
+        "message: use the rule to detect when one agent is enough, and do not expect a design-based split alone to make a "
+        "team better.")
     REV["exp3_discussion"] = (
         "The registered study gives one confirmed positive result and one clear negative one. The criterion is useful as a "
         "{i:no-split detector}: when it says one agent is enough, one agent is more correct than the best two-agent split and "
@@ -260,7 +330,7 @@ def main() -> None:
         "agent, and the largest teams fail by integration. The rule therefore answers {i:whether} to split better than "
         "{i:how much} to split. Because a penalty on head count barely moves k* on these designs, the failure analysis points to "
         "two other directions: sizing that models the cost of agreeing on interfaces, and shared interface contracts written "
-        "before the agents start, so that separately written modules fit together. Both must be tested on fresh projects.")
+        "before the agents start, so that separately written modules fit together. Section IX tests the second on fresh projects.")
     REV["discussion"] = (
         "Three results hold within the limits above. First, against random teams of the same sizes, the criterion’s teams used "
         "fewer tokens on every project with both models, but Section VII-E shows that part of this is structural, because "
@@ -274,15 +344,16 @@ def main() -> None:
     REV["conclusion"] = (
         "Before coordinating LLM agents, one must decide whether to split the work and into how many parts. This article gave a "
         "deterministic, design-conditioned rule for that decision, with exact conventions, a closed-form random baseline and "
-        "measured cost, and studied it on 22 DevBench and 61 RealBench designs and in four pre-registered agent experiments with "
+        "measured cost, and studied it on 22 DevBench and 61 RealBench designs and in five pre-registered agent experiments with "
         "four models. On these benchmarks the rule groups whole classes and is close to a class-level hierarchy. In the registered "
         f"confirmatory study on {nS + nT} fresh projects, its single-agent recommendations were confirmed: one agent beat the best "
         f"two-agent split on {q4['wins']} of {nS} projects, lost on {q4['losses']}, and used {100 * (1 - q4['median_token_ratio']):.0f}% "
         "fewer tokens. Its team recommendations were not: teams did not beat one agent, and teams of seven to nine agents mostly "
-        "failed because their modules did not fit together. The practical message is that a cheap structural check can tell when "
-        "one coding agent is enough, and that splitting beyond a few agents needs explicit interface coordination. Future work will "
-        "test coordination-aware sizing and interface contracts on fresh projects, designs written from requirements, a repair loop "
-        "and further models.")
+        "failed because their modules did not fit together. A further registered experiment on {n4} projects showed that a shared "
+        f"interface contract does not repair this, and teams again tied one agent at {t2all['median_token_ratio']:.1f} times the "
+        "tokens. The practical message is that a cheap structural check can tell when one coding agent is enough, while making a "
+        "team better than one agent needs more than a design-based split and an interface list. Future work will test sizing that "
+        "models coordination cost, integration repair between agents, designs written from requirements and further models.")
     REV["abstract"] = (
         "Multi-agent systems built on large language models (LLMs) increasingly write software, yet whether to use one agent or "
         "several, and how many, is usually decided by hand or by costly search. We study a cheap alternative: ObjectGraph-Agent, a "
@@ -297,8 +368,10 @@ def main() -> None:
         f"{100 * (1 - q4['median_token_ratio']):.0f}% fewer tokens. Its team recommendations did not: on {nT} team projects, teams "
         f"passed fewer tests than one agent (mean −{abs(q2t['mean_pass_diff']):.2f}) at {q2t['median_token_ratio']:.1f} times the "
         f"tokens, and {bt['k=7-9']['zero_pass_share']:.0%} of runs with seven to nine agents passed no test, mostly because "
-        "separately written modules did not fit together. Earlier pre-registered experiments with two model families agree. The "
+        "separately written modules did not fit together; a second registered study found that interface contracts do not repair this. The "
         "rule is a useful no-split detector, not a team designer.")
+    REV["abstract"] = REV["abstract"].replace("(mean -", "(mean −")
+    REV["exp4"] = [t.replace("change -", "change −") for t in REV["exp4"]]
     (ROOT / "paper/generated/revision.json").write_text(json.dumps(REV, indent=1, ensure_ascii=False))
     print("abstract words:", len(REV["abstract"].split()))
 

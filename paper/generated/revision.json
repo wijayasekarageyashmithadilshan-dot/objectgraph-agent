@@ -253,8 +253,94 @@
  "exp3_fig_caption": "Experiment 3. (a) Registered comparisons: mean difference in pass rate with 90% project-bootstrap interval; the dashed line is the −0.10 non-inferiority margin. (b) Share of runs, over all conditions and projects, that passed no test, by number of agents; orange marks runs in which the generated modules did not fit together (exploratory).",
  "exp3_diag": "{bi:Why large teams failed (exploratory, not registered):} every run was classified from its saved test log (scripts/diagnose_exp3.py, no model calls). The share of runs that passed no test rose with the number of agents: 35% with one agent, 45% with two or three, 57% with four to six and 82% with seven to nine (33 runs). The rise is mostly integration failure, in which separately written modules do not fit together (a name imported but never defined, a circular import, mixed import styles), so no test can be collected:  9%, 15%, 43% and 48% of runs in the same bands. Team size is confounded with project size across projects, so the two largest designs were examined separately. There, large teams were all-or-nothing: of 30 runs with seven to nine agents, whether formed by the criterion, at random or class by class, 25 passed no test, while the 5 whose modules fitted together passed 62%–84% of the reference tests; the architect’s teams of three to six agents passed 74–86% and one agent 29% and 64%. The failure is therefore one of coordination rather than capability: the design graph measures coupling in the design, not the cost of agreeing on interfaces, which grows with every additional owner. The same all-or-nothing pattern explains the run-to-run variation: in 26 of 69 conditions with distinct repeated runs, one run passed no test and another passed some. The optional per-agent penalty would not have avoided these teams: in the λ curves computed before Experiment 3 (Section V), k* stays at 8 for both large designs up to λ = 0.3, and for ducopy up to λ = 1. A penalty on head count is therefore not a substitute for a model of interface coordination.",
  "exp3_extra": "Two further exploratory checks answer questions raised by external readers (scripts/exp3_oracle_coupling.py). {i:Best tested size:} among the sizes run along the criterion’s own hierarchy (one agent, k* − 1, k* and k* + 1), the criterion’s size was the best or tied on 10 of 11 single-agent projects with any passing test (mean shortfall 0.004) but on only 2 of 6 team projects (mean shortfall 0.17); choosing the best of noisy means favours this oracle. {i:Design coupling and run-time failure:} across 159 multi-agent runs, the weight of design dependencies cut between agents was only weakly related to integration failure (Spearman ρ = 0.14, p = 0.09), so coupling in the design is at best a weak proxy for coordination cost at run time. For orientation only, the single agent passed a mean 35% of the reference tests over the 20 projects, while the RealBench authors report a best average test pass rate of about 19% for six LLMs {cite:li2026realbench}; models, project subsets, normalisation and generation strategies differ, so the figures are not directly comparable.",
- "exp3_discussion": "The registered study gives one confirmed positive result and one clear negative one. The criterion is useful as a {i:no-split detector}: when it says one agent is enough, one agent is more correct than the best two-agent split and cheaper. When it recommends a team, the team is not better than one agent, and the largest teams fail by integration. The rule therefore answers {i:whether} to split better than {i:how much} to split. Because a penalty on head count barely moves k* on these designs, the failure analysis points to two other directions: sizing that models the cost of agreeing on interfaces, and shared interface contracts written before the agents start, so that separately written modules fit together. Both must be tested on fresh projects.",
+ "exp4_numbers": {
+  "q1": -0.0454,
+  "t2_diff": -0.0051,
+  "t2_ratio": 2.4656,
+  "n": 15
+ },
+ "exp4": [
+  "The failure analysis of Experiment 3 suggests a remedy: if teams fail because separately written modules do not fit together, a shared interface fixed before the agents start should help. Experiment 4 tests this. It was registered after the Experiment 3 results and before any of its own calls (release tag prereg-v1.15), and it does not use the projects of Experiment 3, from which the idea came. The {i:contract} is built from the design without a model call: for every file, the classes with their method signatures, the functions and the variables it must define, with four rules (define each listed name only in its home file, import names only from their home file, put imports needed by two files that use each other inside the function that uses them, and create no other modules). The conditions are the single agent (G2), the single agent with the contract (G2c), the criterion’s team (G7) and the criterion’s team with the contract (G7c), each run three times with the model of Experiment 3.",
+  "Pool A holds every RealBench design with 9 ≤ k* ≤ 20 that no earlier experiment used, and pool B the nine Experiment 2 tasks, which had been run only with other models and never with a contract. With the eligibility rule of Experiment 3, 15 projects were kept (7 and 9). One task job of pool B stopped when its GitHub runner lost contact, most likely because a generated program flooded memory during its tests; the test runner was given memory and output limits and that task alone was run again, so 15 projects (7 and 8) enter the analysis. The registered questions are whether the contract makes the team pass more tests (Q1), whether it reduces integration failures (Q2) and whether the contract team passes more tests than one agent (Q3), with Holm correction across the three.",
+  "{i:Results:} none of the three was supported (Table @@T:exp4@@). With the contract, the team won 3 projects and lost 5 (mean difference −0.045 [−0.103, 0.001]), integration failures did not fall (mean change −0.04), and the contract team did not beat one agent (−0.051 [−0.142, 0.028]) while using a median 2.8 times its tokens. On the smaller designs of pool B the contract lowered pass rates both for teams (−0.093 [−0.188, −0.014]) and for the single agent (−0.101 [−0.255, −0.005]), so its extra rules appear to cost more than they save. Without the contract, the criterion’s team again tied one agent over the 15 projects (mean difference −0.005 [−0.056, 0.046]) at a median 2.5 times the tokens, and on the large fresh designs of pool A at 6.7 times the tokens (+0.016 [−0.080, 0.112]; descriptive, not a registered test). Large teams failed less often than in Experiment 3: 45% of runs with seven or more agents passed no test, 31% by integration. In total 761 calls sent 3.8 million input and 1.2 million output tokens."
+ ],
+ "exp4_rows": [
+  [
+   "All",
+   "Q1: G7c − G7",
+   "15",
+   "3/5",
+   "−0.045 [−0.103, 0.001]",
+   "1.16 [1.13, 1.22]",
+   "1.00"
+  ],
+  [
+   "All",
+   "Q2: integration, G7 − G7c",
+   "15",
+   "1/2",
+   "−0.044 [−0.133, 0.044]",
+   "–",
+   "1.00"
+  ],
+  [
+   "All",
+   "Q3: G7c − G2",
+   "15",
+   "5/7",
+   "−0.051 [−0.142, 0.028]",
+   "2.82 [1.82, 7.54]",
+   "1.00"
+  ],
+  [
+   "All",
+   "G7c − G2c",
+   "15",
+   "2/8",
+   "−0.029 [−0.087, 0.033]",
+   "2.71 [1.51, 6.65]",
+   "–"
+  ],
+  [
+   "All",
+   "G2c − G2",
+   "15",
+   "4/6",
+   "−0.022 [−0.121, 0.072]",
+   "1.12 [1.04, 1.16]",
+   "–"
+  ],
+  [
+   "A",
+   "Q1: G7c − G7",
+   "7",
+   "3/1",
+   "+0.009 [−0.016, 0.037]",
+   "1.19 [1.15, 1.24]",
+   "–"
+  ],
+  [
+   "B",
+   "Q1: G7c − G7",
+   "8",
+   "0/4",
+   "−0.093 [−0.188, −0.014]",
+   "1.15 [1.07, 1.22]",
+   "–"
+  ],
+  [
+   "All",
+   "G7 − G2 (no contract)",
+   "15",
+   "5/7",
+   "−0.005 [−0.056, 0.046]",
+   "2.47 [1.59, 6.66]",
+   "–"
+  ]
+ ],
+ "exp4_discussion": "Experiment 4 removes the most direct explanation for the failure of teams. A shared interface written before the agents start did not make teams better, did not reduce integration failures and, on small designs, made both teams and single agents worse. Coordination therefore fails for reasons that a static list of names and signatures does not reach, such as differing assumptions about behaviour, data formats and control flow. Across both registered studies, a team recommended by the design graph never beat one agent on average and always cost more, which strengthens the practical message: use the rule to detect when one agent is enough, and do not expect a design-based split alone to make a team better.",
+ "exp3_discussion": "The registered study gives one confirmed positive result and one clear negative one. The criterion is useful as a {i:no-split detector}: when it says one agent is enough, one agent is more correct than the best two-agent split and cheaper. When it recommends a team, the team is not better than one agent, and the largest teams fail by integration. The rule therefore answers {i:whether} to split better than {i:how much} to split. Because a penalty on head count barely moves k* on these designs, the failure analysis points to two other directions: sizing that models the cost of agreeing on interfaces, and shared interface contracts written before the agents start, so that separately written modules fit together. Section IX tests the second on fresh projects.",
  "discussion": "Three results hold within the limits above. First, against random teams of the same sizes, the criterion’s teams used fewer tokens on every project with both models, but Section VII-E shows that part of this is structural, because duty-level random teams split classes; against the class-atomic control in Section VIII the saving disappears (median ratio 1.00). Second, compared with a single agent, every team cost more tokens and none passed more tests, so on these small projects splitting did not pay. Third, very large teams can fail badly. With the first model, one agent per class passed nothing on 7 of 9 projects, but this did not recur with the second model, and team size is confounded with project size. Correctness differences could not be established in either direction: with 4 non-tied projects even 4 wins of 4 would give p = 0.0625, the intervals are wide, and 3 of 9 and 4 of 8 projects scored zero in every condition.",
- "conclusion": "Before coordinating LLM agents, one must decide whether to split the work and into how many parts. This article gave a deterministic, design-conditioned rule for that decision, with exact conventions, a closed-form random baseline and measured cost, and studied it on 22 DevBench and 61 RealBench designs and in four pre-registered agent experiments with four models. On these benchmarks the rule groups whole classes and is close to a class-level hierarchy. In the registered confirmatory study on 20 fresh projects, its single-agent recommendations were confirmed: one agent beat the best two-agent split on 9 of 14 projects, lost on 1, and used 31% fewer tokens. Its team recommendations were not: teams did not beat one agent, and teams of seven to nine agents mostly failed because their modules did not fit together. The practical message is that a cheap structural check can tell when one coding agent is enough, and that splitting beyond a few agents needs explicit interface coordination. Future work will test coordination-aware sizing and interface contracts on fresh projects, designs written from requirements, a repair loop and further models.",
- "abstract": "Multi-agent systems built on large language models (LLMs) increasingly write software, yet whether to use one agent or several, and how many, is usually decided by hand or by costly search. We study a cheap alternative: ObjectGraph-Agent, a deterministic rule that sizes a coding-agent team from a supplied Unified Modeling Language (UML) class diagram before any code is generated. It builds a weighted graph of the design’s duties and cuts an average-linkage hierarchy at the size that maximizes modularization quality, which may be a single agent. On 22 DevBench and 61 RealBench designs the rule ran in under a second, never split a class and chose one agent for 11 and 20 designs. In a confirmatory study on 20 fresh RealBench projects, registered before any model call and run three times per condition, its single-agent recommendations held: one agent passed more tests than the best two-agent split on 9 of 14 projects and fewer on 1 (mean +0.14; Holm-adjusted p = 0.024) with 31% fewer tokens. Its team recommendations did not: on 6 team projects, teams passed fewer tests than one agent (mean −0.13) at 3.1 times the tokens, and 82% of runs with seven to nine agents passed no test, mostly because separately written modules did not fit together. Earlier pre-registered experiments with two model families agree. The rule is a useful no-split detector, not a team designer."
+ "conclusion": "Before coordinating LLM agents, one must decide whether to split the work and into how many parts. This article gave a deterministic, design-conditioned rule for that decision, with exact conventions, a closed-form random baseline and measured cost, and studied it on 22 DevBench and 61 RealBench designs and in five pre-registered agent experiments with four models. On these benchmarks the rule groups whole classes and is close to a class-level hierarchy. In the registered confirmatory study on 20 fresh projects, its single-agent recommendations were confirmed: one agent beat the best two-agent split on 9 of 14 projects, lost on 1, and used 31% fewer tokens. Its team recommendations were not: teams did not beat one agent, and teams of seven to nine agents mostly failed because their modules did not fit together. A further registered experiment on {n4} projects showed that a shared interface contract does not repair this, and teams again tied one agent at 2.5 times the tokens. The practical message is that a cheap structural check can tell when one coding agent is enough, while making a team better than one agent needs more than a design-based split and an interface list. Future work will test sizing that models coordination cost, integration repair between agents, designs written from requirements and further models.",
+ "abstract": "Multi-agent systems built on large language models (LLMs) increasingly write software, yet whether to use one agent or several, and how many, is usually decided by hand or by costly search. We study a cheap alternative: ObjectGraph-Agent, a deterministic rule that sizes a coding-agent team from a supplied Unified Modeling Language (UML) class diagram before any code is generated. It builds a weighted graph of the design’s duties and cuts an average-linkage hierarchy at the size that maximizes modularization quality, which may be a single agent. On 22 DevBench and 61 RealBench designs the rule ran in under a second, never split a class and chose one agent for 11 and 20 designs. In a confirmatory study on 20 fresh RealBench projects, registered before any model call and run three times per condition, its single-agent recommendations held: one agent passed more tests than the best two-agent split on 9 of 14 projects and fewer on 1 (mean +0.14; Holm-adjusted p = 0.024) with 31% fewer tokens. Its team recommendations did not: on 6 team projects, teams passed fewer tests than one agent (mean −0.13) at 3.1 times the tokens, and 82% of runs with seven to nine agents passed no test, mostly because separately written modules did not fit together; a second registered study found that interface contracts do not repair this. The rule is a useful no-split detector, not a team designer."
 }
