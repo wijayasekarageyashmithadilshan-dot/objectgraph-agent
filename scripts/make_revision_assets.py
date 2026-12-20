@@ -100,7 +100,7 @@ def main() -> None:
         f"cost {ds['G2']['median_of_ratios']:.1f} and {nm['G2']['median_of_ratios']:.1f} times as many tokens and were never cheaper.")
     REV["paired_rows"] = paired_rows
     REV["rean2"] = (
-        f"{'Random teams split classes'}: G4 assigns duties at random, so it split at least one class in every project "
+        f"{'Random teams split classes'}: a random team assigns duties at random, so it split at least one class in every project "
         f"({g4f_ds['projects_with_split_class']} of {g4f_ds['projects']} and {g4f_nm['projects_with_split_class']} of "
         f"{g4f_nm['projects']}; {g4f_ds['classes_split_total']} of {g4f_ds['classes_total']} classes with the first model), "
         "whereas the criterion, one agent per class and Infomap never did. A split class makes two agents receive and rewrite "
@@ -169,14 +169,14 @@ def main() -> None:
         "for the output cap and are not pooled.",
         "{bi:Conditions:} in the team stratum, the single agent (G2), the criterion’s team (G7), class-atomic random teams with the "
         "same number of agents and classes per agent (G4a), duty-level random teams as before (G4), the criterion’s own hierarchy at "
-        "k* − 1 (Hm) and k* + 1 (Hp), and a one-call LLM architect (G8). In the single-agent stratum, G2 against the two-agent cut "
-        "of the criterion’s own hierarchy (Hp), class-atomic random two-agent teams (G4a), one agent per class (GC) and G8. Every condition runs three times "
+        "k* − 1 (Hm) and k* + 1 (Hp), and a one-call LLM architect (G8). In the single-agent stratum, one agent is compared with the two-agent cut "
+        "of the criterion’s own hierarchy (Hp), class-atomic random two-agent teams, one agent per class (GC) and the LLM architect. Every condition runs three times "
         "(random ones with three different teams), averaged within project; the deployment did not accept a temperature, so its "
         "default sampling was used.",
-        "{bi:Decision rules:} grouping is judged efficient if the median token ratio of G7 to G4a is at most "
+        "{bi:Decision rules:} grouping is judged efficient if the median token ratio of the criterion’s team to class-atomic random teams is at most "
         f"{1 - m['meaningful_saving']:.2f} with a 95% upper bound below 1 and the 90% interval of the pass-rate difference lies above "
-        f"−{m['delta_pass']:.2f}; splitting is judged useful only if G7 passes more tests than G2 with a 90% interval above zero; in "
-        "the single-agent stratum, G2 is judged non-inferior to each split if the 90% interval lies above −0.10. Intervals are "
+        f"−{m['delta_pass']:.2f}; splitting is judged useful only if the criterion’s team passes more tests than one agent with a 90% interval above zero; in "
+        "the single-agent stratum, one agent is judged non-inferior to each split if the 90% interval lies above −0.10. Intervals are "
         "project bootstraps; exact one-sided sign-flip tests are secondary, with Holm correction across the four registered "
         "superiority tests, and p > 0.05 is never read as parity (scripts/analyse_exp3.py, written before any call).",
         "{bi:Results:} Table @@T:exp3@@ and Fig. @@F:exp3fig@@ give every registered comparison. "
@@ -196,13 +196,13 @@ def main() -> None:
         f"not supported either. The two policies differ only on the {nT} team projects, where one agent was at least as good, so "
         f"the criterion’s policy passed slightly fewer tests overall (mean difference {iv(q2all)}; Holm-adjusted p = "
         f"{H['Q2_all_P_vs_G2']:.2f}) at the same median cost. "
-        f"{{i:Grouping:}} against class-atomic random teams of the same sizes, G7 won {q1a['wins']} projects and lost "
+        f"{{i:Grouping:}} against class-atomic random teams of the same sizes, the criterion’s team won {q1a['wins']} projects and lost "
         f"{q1a['losses']} (mean difference {iv(q1a)}; Holm-adjusted p = {H['Q1_G7_vs_G4a']:.2f}), but used the same tokens "
         f"(median ratio {q1a['median_token_ratio']:.2f}), so the registered efficiency condition was not met; of the three ties, "
         "two are projects on which the criterion’s team is one agent per class and so coincides with every class-atomic draw, "
         "and the third is the largest design, on which both passed no test. "
         f"{{i:Against the architect:}} over all {nS + nT} projects the criterion’s policy used a median "
-        f"{100 * (1 - q2g8['median_token_ratio']):.0f}% fewer tokens than G8 but was not shown non-inferior in correctness (mean "
+        f"{100 * (1 - q2g8['median_token_ratio']):.0f}% fewer tokens than the LLM architect but was not shown non-inferior in correctness (mean "
         f"difference {iv(q2g8)}). Adjacent sizes (Hm, Hp) gave no consistent direction; the intervals are wide. In total "
         f"{TT['provider_calls']} calls sent {TT['input_tokens'] / 1e6:.1f} million input and {TT['output_tokens'] / 1e6:.1f} "
         "million output tokens.",
@@ -289,14 +289,14 @@ def main() -> None:
         "single agent (G2), the single agent with the contract (G2c), the criterion’s team (G7) and the criterion’s team with "
         "the contract (G7c), each run three times with the same model.",
         f"Pool A holds every RealBench design with 9 ≤ k* ≤ 20 that no earlier experiment used, and pool B the nine Experiment 2 "
-        f"tasks, which had been run before with other models (two of them, crules and crx-analyzer, also with G2 and G7 in the "
+        f"tasks, which had been run before with other models (two of them, crules and crx-analyzer, also with one agent and the criterion’s team in the "
         f"development gate of Experiment 3) but never with a contract. With the eligibility rule of Experiment 3, "
         f"{nkept4} of {nkept4 + len(SEL4['excluded'])} projects were kept ({nA4} and {nB4}); the others’ reference code passed no "
         f"test in its own environment. One task job of pool B stopped when its GitHub runner lost contact, most "
         f"likely because a generated program flooded memory during its tests; the test runner was given memory and output limits "
         f"and that task alone was run again, so all {n4} projects enter the analysis. The registered questions "
         "are whether the contract makes the team pass more tests (Q1), whether it reduces integration failures (Q2) and whether "
-        "the contract team passes more tests than one agent (Q3), with Holm correction across the three.",
+        "the contract team passes more tests than one agent (Q3), all three with Holm correction.",
         f"{{i:Results:}} none of the three was supported (Table @@T:exp4@@). With the contract, the team won {q41['wins']} projects "
         f"and lost {q41['losses']} (mean difference {iv(q41)}), integration failures did not fall (the share of runs that failed "
         f"at integration was {-q42['mean']:.2f} higher with the contract, 90% interval "

@@ -113,7 +113,7 @@ def main() -> None:
         "themselves change the outcome, DevBench’s reference implementation is cut into the fragments that each "
         "agent of each condition would own, merged by the same deterministic merge step as agent output, and "
         f"scored. Every condition must reach the score of the unsplit reference code, and every condition does "
-        f"({per}, for G2, G4, GC, G6 and G7{'' if allok else '; see the released log for exceptions'}). "
+        f"({per}, for all five conditions{'' if allok else '; see the released log for exceptions'}). "
         "A smoke run before the pilot exposed four defects in the harness, all fixed before any comparison and "
         "applied identically to every condition: a missing package installer on the host, subclasses merged "
         "before their base class, traceability markers written by the model without a comment sign, and classes "

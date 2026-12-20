@@ -298,8 +298,8 @@ def write_supplement(path: Path, resolve) -> None:
     st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(10)
     doc.add_heading("Supplementary Material", level=1)
     doc.add_paragraph("ObjectGraph-Agent: Is One Coding Agent Enough? Pre-Registered Tests of Team Sizing From UML Class "
-                      "Diagrams. Y. Dilshan, A. Aponso and M. Edirisooriya. These tables and figures support Sections VI "
-                      "and VII of the article; every value is generated from the repository's results files.")
+                      "Diagrams. Y. Dilshan, A. Aponso and M. Edirisooriya. These tables and figures support Sections V "
+                      "to VII of the article; every value is generated from the repository's results files.")
     for item in SUPP:
         if item[0] == "t":
             _, key, title, header, rows, notes = item
@@ -461,8 +461,8 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             [1340, 570, 575, 575, 570, 575, 575], size=14, key="alt",
             notes="DB: DevBench (22 designs). RB: RealBench (61 designs). Counts of designs. Same team: adjusted Rand index of 1 with the criterion. Seeded Infomap and Louvain (seed 20261121). Source: results/alternatives/summary.json.")
     d.h2("Robustness")
-    d.p("Changing λ ∈ {0.05, 0.1, 0.2} changes {i:k}* in no DevBench design and in 1, 3 and 6 of the 61 RealBench designs, and setting λ = 1 changes it in 3 and 21. At the registered default λ = 0, (3) is therefore a structural heuristic with an optional penalty, not a calibrated token-cost optimizer. Scaling each of the four weights by 0.5, 1 or 1.5 (3{sup:4} = 81 settings) leaves {i:k}* unchanged in {N:WeightStableAll}% of settings on average ({N:WeightStableMulti}% for multi-agent projects, with a mean adjusted Rand index of {N:WeightARIMulti} against the default team). Fig. 3 shows representative MQ curves: most have one clear peak, and where a curve has a second peak (redis-cache), the weight grid shows lower stability.", first=True)
-    d.figure(ROOT / "paper/figures_docx/fig_mq.png",
+    d.p("Changing λ ∈ {0.05, 0.1, 0.2} changes {i:k}* in no DevBench design and in 1, 3 and 6 of the 61 RealBench designs, and setting λ = 1 changes it in 3 and 21. At the registered default λ = 0, (3) is therefore a structural heuristic with an optional penalty, not a calibrated token-cost optimizer. Scaling each of the four weights by 0.5, 1 or 1.5 (3{sup:4} = 81 settings) leaves {i:k}* unchanged in {N:WeightStableAll}% of settings on average ({N:WeightStableMulti}% for multi-agent projects, with a mean adjusted Rand index of {N:WeightARIMulti} against the default team). Fig. @@F:mq@@ in the supplementary file shows representative MQ curves: most have one clear peak, and where a curve has a second peak (redis-cache), the weight grid shows lower stability.", first=True)
+    supp_figure(d, "mq", ROOT / "paper/figures_docx/fig_mq.png",
              "MQ of the average-linkage team at each size k for four representative projects; the dashed line marks the selected size k*.")
 
     d.h2("What the structural results do and do not show")
@@ -546,7 +546,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             REV["paired_rows"], [1150, 1350, 900, 1500, 1700, 700], size=14, key="paired",
             notes="CI: confidence interval. Project-level means over runs; intervals from 10,000 paired project bootstrap resamples (seed 20261215). Token ratio: median over projects of the within-project ratio. Source: results/reanalysis/paired_summary.json.")
     d.section_break(1)
-    d.figure(ROOT / "results/reanalysis/fig_pareto.png", REV["pareto_caption"], width_in=3.45, key="pareto")
+    supp_figure(d, "pareto", ROOT / "results/reanalysis/fig_pareto.png", REV["pareto_caption"])
     d.p(REV["rean2"])
     d.p(REV["rean3"])
 
@@ -572,8 +572,8 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.p(_res[_cut:], first=True)
     d.h2("Why large teams failed")
     d.p(REV["exp3_diag"].replace("{bi:Why large teams failed (exploratory, not registered):} every", "This analysis is exploratory and was not registered. Every"), first=True)
-    d.figure(ROOT / "paper/figures_docx/fig_exp3.png", REV["exp3_fig_caption"], width_in=3.45, key="exp3fig")
     d.p(REV["exp3_extra"])
+    d.figure(ROOT / "paper/figures_docx/fig_exp3.png", REV["exp3_fig_caption"], width_in=3.45, key="exp3fig")
 
     d.h1("Registered Follow-Up: Contract-First Teams (Experiment 4)")
     d.p("{b:Key result:} giving every agent the same interface contract before it starts did not help. Teams with the contract passed no more tests, failed at integration no less often and, on small designs, did worse. A contract fixes names and signatures but not behavior, data formats or the order of calls, which suggests that the modules of different agents disagreed on those rather than on names.", first=True)
@@ -591,8 +591,8 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.p("This section draws together what all the experiments show in common: a synthesis of the team-versus-one-agent results, the answers to the research questions and the threats to validity.", first=True)
     d.h2("Synthesis across experiments (exploratory)")
     d.p(REV["synthesis"], first=True)
-    d.figure(ROOT / "paper/figures_docx/fig_synthesis.png", REV["synth_caption"], width_in=3.45, key="synth")
     d.p(REV["rbcmp"])
+    d.figure(ROOT / "paper/figures_docx/fig_synthesis.png", REV["synth_caption"], width_in=3.45, key="synth")
     d.table("Test Pass Rate (%) by RealBench Level: This Study and the RealBench Paper",
             ["Level", "Projects here", "One agent here", "Rule’s policy here", "RealBench best", "RealBench mean"],
             REV["rbcmp_rows"], [700, 750, 800, 850, 850, 850], size=14, key="rbcmp",
@@ -623,13 +623,13 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             t = r.get(k)
             cells.append("–" if t is None else f"{t['passed']}/{t['passed'] + t['failed'] + t['errors']}")
         rr.append([name, *cells])
-    d.table("DevBench Reference Code Tested Against Its Own Tests (Python)", ["Project", "Unit tests", "Acceptance tests"],
-            rr, [2300, 1200, 1300], size=15, key="devref",
+    supp_table(d, "devref", "DevBench Reference Code Tested Against Its Own Tests (Python)", ["Project", "Unit tests", "Acceptance tests"],
+            rr,
             notes="Fresh virtual environment per project, with coverage flags removed. TextCNN needs a model download that this build environment blocks; on Google Colab, its reference code passes 5 of 13 tests, so it is excluded from the pilot.")
 
     d.h1("Datasets and Code", numbered=False)
     d.p("{i:Code and results of this study:} all code, the pre-registration file with its dated amendments and release tags (prereg-v1 to prereg-v1.15), prompts, cached model responses, generated tables and figures are available at https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent. The version used for this article is archived on Zenodo with the DOI [Zenodo DOI to be added]. Running bash reproduce.sh regenerates every structural result, and the agent tables can be rebuilt offline from the cached responses.", first=True)
-    d.p("{i:Supplementary material:} the model probe, the pilot results, the per-task results of Experiments 2 and 2b and two pilot figures are Tables S1 to S4 and Figs. S1 and S2 of the supplementary file that accompanies this article.")
+    d.p("{i:Supplementary material:} the model probe, the pilot results, the per-task results of Experiments 2 and 2b, the DevBench reference-code check and four side figures are Tables S1 to S5 and Figs. S1 to S4 of the supplementary file.")
     d.p("{i:DevBench} {cite:li2024devbench} provides the 22 designs of the structural study and the pilot. It is used at commit {N:DevBenchCommit} of the public repository https://github.com/open-compass/DevBench.")
     d.p("{i:RealBench} {cite:li2026realbench} provides the 61 designs and the projects of Experiments 2, 2b, 3 and 4. Its license does not permit redistribution, so the repository contains only project names, counts and results, together with the script that downloads the benchmark from its authors.")
     d.p("{i:Software:} the analysis uses Python with NumPy, SciPy, NetworkX and Infomap {cite:rosvall2008infomap}, and Louvain {cite:blondel2008louvain} for the comparison policies. Versions are pinned in the repository.")

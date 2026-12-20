@@ -234,3 +234,7 @@ No experiment, registered analysis, threshold or result was changed. All changes
   Haritha Thilakarathna) to compare with public benchmark results; it was not planned and does not enter any
   registered decision.
 - Short last lines of paragraphs removed by rewording, without changing content.
+- Later the same day: condition codes (G2, G4, G7, ...) replaced by plain names in running text, keeping them in
+  tables, table notes, definitions in parentheses and the registered hypothesis wording. Three more side items moved
+  to the supplementary file: the MQ-curve figure, the pass-rate-against-tokens figure of Experiments 2 and 2b and
+  the DevBench reference-code table (now Figs. S1 and S4 and Table S5). Numbers unchanged.
