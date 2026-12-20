@@ -366,8 +366,9 @@ def main() -> None:
     REV["rbcmp"] = (
         "{i:Where the results sit on a public benchmark:} Table @@T:rbcmp@@ places the test pass rates of this study next to "
         "those published by the RealBench authors for six LLMs {cite:li2026realbench}. Over the 35 gpt-6-luna projects, one "
-        f"agent passed {RL['all']['one_agent']:.1f}% of the tests on average and the rule’s policy {RL['all']['policy']:.1f}%, "
-        "above the mean of the published systems on every level and below their best model on levels 1 and 4. The "
+        f"agent passed {RL['all']['one_agent']:.1f}% of the tests on average and the rule’s policy {RL['all']['policy']:.1f}%. "
+        "The single agent was above the mean of the published systems on every level, and below their best model only on "
+        "levels 1 and 4 (level 4 has two projects). The "
         "single agent here is therefore at least as strong as published ones, so the lack of a team benefit does not come "
         "from an unusually weak single agent. The figures are not directly comparable: the models "
         "differ, this study used only the projects whose reference code passed its tests here, and its pass rate divides by "
