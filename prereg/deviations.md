@@ -238,3 +238,16 @@ No experiment, registered analysis, threshold or result was changed. All changes
   tables, table notes, definitions in parentheses and the registered hypothesis wording. Three more side items moved
   to the supplementary file: the MQ-curve figure, the pass-rate-against-tokens figure of Experiments 2 and 2b and
   the DevBench reference-code table (now Figs. S1 and S4 and Table S5). Numbers unchanged.
+
+## Plan v1.16 (2026-12-21): Experiment 5, MetaGPT baseline (registered before any of its calls)
+
+Added after external reviewers asked for a comparison with a published open-source multi-agent system. The
+registration (prereg/plan.yaml, experiment_5), the relay (scripts/llm_relay.py), the runner
+(scripts/run_metagpt.py, scripts/metagpt_once.py), the frozen MetaGPT environment
+(scripts/metagpt_requirements.txt), the workflow (.github/workflows/exp5.yml) and the analysis
+(scripts/analyse_exp5.py) were written and dry-run against a fake model (tests/fake_openai_upstream.py) before
+any Experiment 5 call. Installation notes, recorded here because they differ from a plain `pip install metagpt`:
+MetaGPT 0.8.1 pins lancedb 0.4.0, which is no longer on PyPI (the software-company flow does not use it), and
+its pinned typer and openai versions need click 8.1.7 and httpx 0.27.2. MetaGPT always requests streaming; the
+relay calls the provider without streaming and returns the reply as a single stream chunk, which changes
+nothing in the content MetaGPT receives.

@@ -1,0 +1,271 @@
+# Experiment 5 (plan v1.16): MetaGPT as an open-source baseline, on GitHub's servers - no laptop needed.
+# Start it from the Actions tab: "Experiment 5 (MetaGPT baseline, v1.16)" -> Run workflow.
+# Two stages, so that you decide on the spending after seeing the first numbers:
+#   stage = dev         one tiny test call + ONE MetaGPT run on the development task (crules).
+#                       Its log prints the registered number of runs per project and the cap per run.
+#   stage = evaluation  the 20 projects, with the runs and cap that the dev stage printed.
+# Needs the repository secrets AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT (same as Experiments 3 and 4).
+# MetaGPT never sees the key: it talks to a local relay (scripts/llm_relay.py) that holds it and enforces the cap.
+name: Experiment 5 (MetaGPT baseline, v1.16)
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "dev (one MetaGPT run on crules) or evaluation (the 20 projects)"
+        required: true
+        default: dev
+        type: choice
+        options: [dev, evaluation]
+      runs:
+        description: "evaluation only: runs per project, as printed by the dev stage (1, 2 or 3)"
+        required: false
+        default: ""
+      run_cap:
+        description: "evaluation only: token cap per run, as printed by the dev stage"
+        required: false
+        default: ""
+      only_task:
+        description: "evaluation only: run just this project (e.g. level1/avict18_speedtester); empty = all 20"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  PIP_MAIN: numpy scipy networkx pandas matplotlib scikit-learn infomap pyyaml openai httpx
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the inputs
+        run: |
+          if [ "${{ inputs.stage }}" = "evaluation" ]; then
+            case "${{ inputs.runs }}" in 1|2|3) ;; *) echo "runs must be 1, 2 or 3 (from the dev stage)"; exit 1;; esac
+            [ -n "${{ inputs.run_cap }}" ] && [ "${{ inputs.run_cap }}" -le 600000 ] || { echo "run_cap must be set and at most 600000"; exit 1; }
+            [ $(( ${{ inputs.runs }} * ${{ inputs.run_cap }} )) -le 600000 ] || { echo "runs x run_cap must be at most 600000 (plan v1.16)"; exit 1; }
+          fi
+      - name: Main environment
+        run: python3 -m venv /tmp/main && /tmp/main/bin/pip -q install pyyaml gdown
+      - name: Download RealBench once and keep the Experiment 5 projects
+        id: pick
+        run: |
+          /tmp/main/bin/gdown 1RB3jUmD-6JvqvE5M1E5w_xYaxz3PC_T3 -O /tmp/rb.zip
+          cd /tmp && unzip -q rb.zip -x "__MACOSX/*" && cd -
+          DATA=$(find /tmp -type d -name projs_filtered_uml | head -1)
+          /tmp/main/bin/python - "$DATA" "${{ inputs.only_task }}" <<'EOF'
+          import json, shutil, sys, os
+          from pathlib import Path
+          data, only = Path(sys.argv[1]), sys.argv[2]
+          sel = json.load(open("results/experiment_3/exp3_selected.json"))
+          tasks = [k["task"] for s in ("single", "team") for k in sel["kept"][s]]
+          assert len(tasks) == 20, len(tasks)
+          if only:
+              assert only in tasks, f"{only} is not an Experiment 5 project"
+              tasks = [only]
+          for t in tasks + ["level1/draeician_crules"]:
+              level, name = t.split("/", 1)
+              src = next(p for p in (data / level).glob(f"*/{name}") if p.is_dir())
+              shutil.copytree(src, Path("/tmp/subset/projs_filtered_uml") / level / src.parent.name / name)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("matrix=" + json.dumps(tasks) + "\n")
+          print(len(tasks), "evaluation projects:", tasks)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realbench-subset-e5
+          path: /tmp/subset
+          retention-days: 2
+
+  dev:
+    if: inputs.stage == 'dev'
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the run checks plan.yaml against the prereg-* tags
+      - uses: actions/setup-python@v5
+        id: py311
+        with:
+          python-version: "3.11"
+          update-environment: false
+      - name: Environments (tests, main, MetaGPT 0.8.1 frozen)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
+          /usr/bin/python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
+          ${{ steps.py311.outputs.python-path }} -m venv /tmp/mgpt
+          /tmp/mgpt/bin/pip -q install --no-deps -r scripts/metagpt_requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: realbench-subset-e5
+          path: /tmp/rb
+      - name: Test environment for crules (Experiment 4 freeze) and the free mapping check
+        run: |
+          DATA=$(find /tmp/rb -type d -name projs_filtered_uml | head -1)
+          D=$(find "$DATA" -type d -path "*/level1/*/draeician_crules" | head -1)
+          PY=$(/tmp/main/bin/python scripts/project_env.py "$D" /tmp/venvs/task \
+                 --freeze-in results/experiment_4/envs/level1__draeician_crules.txt | tail -1)
+          echo "DATA=$DATA" >> "$GITHUB_ENV"; echo "PY=$PY" >> "$GITHUB_ENV"
+          /tmp/main/bin/python scripts/run_metagpt.py --data "$DATA" --task level1/draeician_crules \
+              --runs 1 --run-cap 1 --python "$PY" --check-mapping
+      - name: One tiny test call (checks key, endpoint and model; about 30 tokens)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+        run: |
+          /tmp/main/bin/python - <<'EOF'
+          import os, yaml
+          from openai import OpenAI
+          m = yaml.safe_load(open("prereg/plan.yaml"))["exp3_model"]
+          c = OpenAI(base_url=os.environ["AZURE_OPENAI_ENDPOINT"], api_key=os.environ["AZURE_OPENAI_API_KEY"])
+          r = c.chat.completions.create(model=m["name"], messages=[{"role": "user", "content": "Reply with OK."}],
+                                        max_completion_tokens=200, reasoning_effort=m.get("reasoning_effort"))
+          print("model replied:", (r.choices[0].message.content or "").strip()[:40], "| tokens:", r.usage.total_tokens)
+          EOF
+      - name: Development gate - one MetaGPT run on crules (cap 600,000 tokens)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          /tmp/main/bin/python scripts/run_metagpt.py --data "$DATA" --task level1/draeician_crules \
+              --runs 1 --run-cap 600000 --task-ceiling 600000 --python "$PY" \
+              --out runs/experiment_5_dev --results results/experiment_5/dev
+      - name: Registered rule - runs per project and cap per run
+        run: |
+          /tmp/main/bin/python - <<'EOF'
+          import json, math
+          d = json.load(open("results/experiment_5/dev/level1__draeician_crules.json"))
+          r = d["rows"][0]
+          D = max(r["tokens"], 1)
+          R = min(3, math.floor(600000 / (1.5 * D)))
+          print(f"Development run: {D:,} tokens, {r['calls']} calls, {r['files_generated']} Python files, "
+                f"pass rate {r['pass_rate']}, stopped by budget {r['stopped_by_budget']}, timed out {r['timed_out']}")
+          if r["files_generated"] == 0:
+              raise SystemExit("GATE STOP: MetaGPT wrote no Python file. Do not run the evaluation; report this.")
+          if R == 0:
+              raise SystemExit("GATE STOP: one MetaGPT run needs more than 400,000 tokens; the evaluation does not run.")
+          cap = 600000 // R
+          print("=" * 70)
+          print(f"REGISTERED SETTINGS FOR THE EVALUATION STAGE:  runs = {R}   run_cap = {cap}")
+          print(f"Maximum MetaGPT tokens for the 20 projects: {20 * R * cap:,} (expected about {20 * R * D:,})")
+          print("=" * 70)
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp5-dev
+          path: |
+            results/experiment_5/dev
+            runs/experiment_5_dev
+
+  task:
+    if: inputs.stage == 'evaluation'
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        task: ${{ fromJson(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        id: py311
+        with:
+          python-version: "3.11"
+          update-environment: false
+      - name: Environments (tests, main, MetaGPT 0.8.1 frozen)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
+          /usr/bin/python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
+          ${{ steps.py311.outputs.python-path }} -m venv /tmp/mgpt
+          /tmp/mgpt/bin/pip -q install --no-deps -r scripts/metagpt_requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: realbench-subset-e5
+          path: /tmp/rb
+      - name: Rebuild this project's environment from the Experiment 3 freeze; free mapping check
+        run: |
+          DATA=$(find /tmp/rb -type d -name projs_filtered_uml | head -1)
+          T="${{ matrix.task }}"
+          D=$(find "$DATA" -type d -path "*/${T%%/*}/*/${T#*/}" | head -1)
+          PY=$(/tmp/main/bin/python scripts/project_env.py "$D" /tmp/venvs/task \
+                 --freeze-in "results/experiment_3/envs/${T//\//__}.txt" | tail -1)
+          echo "DATA=$DATA" >> "$GITHUB_ENV"; echo "PY=$PY" >> "$GITHUB_ENV"
+          /tmp/main/bin/python scripts/run_metagpt.py --data "$DATA" --task "$T" --runs 1 --run-cap 1 \
+              --python "$PY" --check-mapping
+      - name: One agent re-run now (G2_now, 3 runs)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          /tmp/main/bin/python scripts/run_realbench.py --block experiment_5 --data "$DATA" --task "${{ matrix.task }}" \
+              --fresh-reference --python "$PY" --cache cache
+      - name: MetaGPT runs
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          /tmp/main/bin/python scripts/run_metagpt.py --data "$DATA" --task "${{ matrix.task }}" \
+              --runs ${{ inputs.runs }} --run-cap ${{ inputs.run_cap }} --python "$PY" \
+              --reference results/experiment_5/reference.json
+      - name: Name for the artifact
+        if: always()
+        run: |
+          echo "ART=$(echo '${{ matrix.task }}' | tr '/' '_')" >> "$GITHUB_ENV"
+          for f in cache/azure__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp5-${{ env.ART }}
+          path: |
+            results/experiment_5
+            runs/experiment_5
+            cache/azure__*
+          if-no-files-found: warn
+
+  analyse:
+    if: always() && inputs.stage == 'evaluation'
+    needs: task
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+          pattern: exp5-*
+      - name: Merge and run the registered analysis
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install numpy pyyaml
+          mkdir -p results/experiment_5/metagpt runs/experiment_5 cache
+          for d in /tmp/parts/exp5-*; do
+            cp -r "$d"/results/experiment_5/. results/experiment_5/ 2>/dev/null || true
+            cp -r "$d"/runs/experiment_5/. runs/experiment_5/ 2>/dev/null || true
+            cp "$d"/cache/azure__* cache/ 2>/dev/null || true
+          done
+          /tmp/main/bin/python scripts/analyse_exp5.py --results results/experiment_5 | tee results/experiment_5/summary_print.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp5_results
+          path: |
+            results/experiment_5
+            runs/experiment_5
+            cache/azure__*
