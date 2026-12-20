@@ -1,15 +1,18 @@
 cff-version: 1.2.0
-message: "If you use this code, please cite it as below."
-title: "ObjectGraph-Agent: Sizing LLM multi-agent teams from domain models"
+message: "If you use this code or these results, please cite them as below."
+title: "ObjectGraph-Agent: Is One Coding Agent Enough? Pre-Registered Tests of Team Sizing From UML Class Diagrams"
 authors:
   - family-names: Dilshan
     given-names: Yashmitha
-    affiliation: "School of Computing, University of Westminster, London, UK (with Informatics Institute of Technology, Colombo)"
+    affiliation: "School of Computing, Informatics Institute of Technology, Colombo, Sri Lanka"
     orcid: "https://orcid.org/0009-0002-2591-6018"
+  - family-names: Aponso
+    given-names: Achala
+    affiliation: "Curtin University, Bentley, WA, Australia"
   - family-names: Edirisooriya
     given-names: Maninda
-    affiliation: "School of Computing, University of Westminster, London, UK (with Informatics Institute of Technology, Colombo)"
+    affiliation: "School of Computing, Informatics Institute of Technology, Colombo, Sri Lanka"
 license: MIT
 repository-code: "https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent"
-version: "0.4.0"
-date-released: "2026-11-22"
+version: "1.25.0"
+date-released: "2026-12-20"

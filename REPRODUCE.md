@@ -1,5 +1,20 @@
 # Where every number comes from
 
+**Current paper (v1.25, December 2026).** Every number in the IEEE Access manuscript is written by a script from the files in `results/`, never typed by hand:
+
+| Paper section | Results | Script |
+|---|---|---|
+| V, structural study | `results/structural.json`, `results/alternatives/` | `run_structural.py`, `run_realbench_structural.py`, `structural_alternatives.py` |
+| VI, pilot and Experiment 1b | `results/pilot/`, `results/pilot_summary.json` | `analyse_pilot.py`, `make_agent_assets.py` |
+| VII, Experiments 2 and 2b | `results/experiment_2/`, `results/experiment_2b/`, `results/reanalysis/` | `analyse_exp2.py`, `reanalyse_cached.py` |
+| VIII, Experiment 3 | `results/experiment_3/` | `analyse_exp3.py`, `diagnose_exp3.py`, `exp3_supplementary.py`, `exp3_oracle_coupling.py` |
+| IX, Experiment 4 | `results/experiment_4/` | `analyse_exp4.py` |
+| X-D, synthesis (exploratory) | `results/synthesis/summary.json` | `synthesis_analyses.py` |
+| Manuscript | `paper/generated/revision.json` | `make_revision_assets.py`, `make_ieee_docx.py` |
+
+The sections below record the first structural study (November 2026) and are kept for history.
+
+
 All numbers come from `results/structural.json` (made by `scripts/run_structural.py`) or `results/reference_tests.json` (made by `scripts/run_reference_tests.py`). Nothing is typed in by hand. DevBench is pinned to commit `bb593c1`, and the seed is `20261121`.
 
 | Claim (as of 21 Nov 2026) | Value | Source |

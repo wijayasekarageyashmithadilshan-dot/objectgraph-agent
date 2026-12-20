@@ -30,7 +30,17 @@ from diagnose_exp3 import classify                                # noqa: E402
 
 
 def integ_share(runs: Path, task: str, cond: str) -> float | None:
+    """Share of a condition's runs that failed at integration.
+
+    Uses the raw runs when they are present. Without them (a fresh clone), it reads the same
+    per-run categories from results/experiment_4/diagnosis.csv, written by diagnose_exp3.classify.
+    """
     d = runs / task.replace("/", "__") / cond
+    if not runs.exists():
+        import csv
+        rows = [r for r in csv.DictReader(open(ROOT / "results/experiment_4/diagnosis.csv"))
+                if r["project"] == task and r["condition"] == cond]
+        return statistics.mean(int(r["category"] == "integration") for r in rows) if rows else None
     vals = []
     for f in sorted(d.glob("run*/summary.json")):
         s = json.loads(f.read_text())

@@ -1,78 +1,61 @@
 # ObjectGraph-Agent
 
-Code and data for the paper *"When Should a Software Task Be Split Across Large Language Model Agents? Sizing Multi-Agent Teams from Domain Models"* (Yashmitha Dilshan, Informatics Institute of Technology, Colombo).
+Code, pre-registrations and results for the paper **"ObjectGraph-Agent: Is One Coding Agent Enough? Pre-Registered Tests of Team Sizing From UML Class Diagrams"** by Yashmitha Dilshan, Achala Aponso and Maninda Edirisooriya (Informatics Institute of Technology, Colombo, and Curtin University). The paper is under preparation for IEEE Access.
 
-ObjectGraph-Agent turns a software design (a UML class diagram) into a graph of duties and scores cohesion and coupling. From that it decides whether the work should be split across LLM agents, how many agents to use, and which duties each agent owns. It does all of this before any code is written.
+ObjectGraph-Agent reads a UML class diagram, builds a graph of the design's duties (one per method) and picks a team size for LLM coding agents. It cuts an average-linkage hierarchy at the size that maximizes modularization quality (MQ), and that size may be one agent. No model is called to make this choice.
 
-**Status (11 Nov 2026):**
-- The structural results on all 22 DevBench projects are complete and reproducible.
-- The agent pipeline (Claude API, five comparison teams, DevBench scoring, step-by-step reports) is built and tested with a fake model.
-- The pilot runs are in progress.
+## Main findings
 
-## What is in this repository
+| Question | Answer | Where |
+|---|---|---|
+| Does the rule run on real designs? | Yes: 22 DevBench and 61 RealBench designs, under a second each, never splitting a class | `results/structural.json`, `results/alternatives/` |
+| When it says one agent, is one agent better than splitting? | Yes. On 14 fresh projects, one agent beat the rule's own two-agent split on 9 and lost on 1 (Holm p = 0.024), with 31% fewer tokens | `results/experiment_3/summary.json` |
+| When it says a team, does the team beat one agent? | No, with any of four models. On 21 projects with one model the two were equivalent within 0.10 at 2.5 times the tokens | `results/synthesis/summary.json` |
+| Is the rule better than always using one agent? | No. The pre-registered comparison was not supported | `results/experiment_3/summary.json` (Q2) |
+| Why do large teams fail? | Mostly at integration: separately written modules do not fit together. A shared interface contract did not fix this | `results/experiment_3/diagnosis.json`, `results/experiment_4/` |
 
-| Folder / file | What it contains |
-|---|---|
-| `objectgraph/` | The method: UML parser, duty graph, MQ criterion, the five teams, the agent orchestrator, scoring, replay cache, reports |
-| `scripts/` | One script per step: structural study, scorer check, pilot runs, analysis, paper figures, IEEE Word manuscript |
-| `tests/` | Unit tests (`python -m pytest tests`) |
-| `results/` | Generated results: `structural.json`, tables, figures, reference-test checks |
-| `prereg/plan.yaml` | The pre-registered experiment rules, tagged `prereg-v1` before the first run |
-| `paper/` | Manuscript sources: IEEE Access (Word and LaTeX) and ICML (LaTeX) |
-| `cache/`, `runs/` | Added after agent runs: every Claude reply and every run's code, scores and report |
-| `RUN_PILOT.md`, `pilot_colab.ipynb` | How to run the experiment (laptop, Colab or Codespaces) |
-| `REPRODUCE.md` | Where every number in the paper comes from |
+## Experiments and benchmarks
 
-DevBench itself is not copied here: `scripts/fetch_devbench.sh` downloads it at the pinned commit (Apache-2.0).
+Each experiment's rules were frozen in `prereg/plan.yaml` and tagged as a GitHub release before any model call (`prereg-v1` to `prereg-v1.15`). Every change after a tag is logged in `prereg/deviations.md`.
 
-## Reproduce everything
+| Experiment | Benchmark | Model | Projects | Results |
+|---|---|---|---|---|
+| Structural study (no LLM) | DevBench, RealBench | none | 22 + 61 designs | `results/structural.json`, `results/realbench_table.csv` |
+| 1 and 1b (pilot) | DevBench (Python) | Qwen3-Coder-30B | 4 | `results/pilot/`, `results/pilot_summary.md` |
+| 2 | RealBench | DeepSeek V4.1 Flash | 9 | `results/experiment_2/` |
+| 2b | RealBench | Nemotron 3 Ultra | 8 | `results/experiment_2b/` |
+| 3 (confirmatory) | RealBench | gpt-6-luna | 20 | `results/experiment_3/` |
+| 4 (interface contracts) | RealBench | gpt-6-luna | 15 | `results/experiment_4/` |
+| Synthesis (exploratory) | all of the above | all | 35 + 17 | `results/synthesis/` |
+
+Experiments 2 to 4 ran on GitHub Actions (`.github/workflows/exp2b.yml`, `exp3.yml`, `exp4.yml`). Every model reply is cached, so the analyses can be rerun without new calls.
+
+**Benchmark data.** Neither benchmark is copied into this repository. `scripts/fetch_devbench.sh` downloads DevBench at commit `bb593c1` (Apache-2.0). RealBench is not redistributed under its license terms; `docs/realbench_mapping.md` lists the projects used, and the results files carry only project names, counts and scores.
+
+## Reproduce
 
 ```bash
-bash reproduce.sh
+pip install -r requirements.txt
+bash reproduce.sh                          # structural study: about 45 s, byte-identical on rerun
+python scripts/analyse_exp3.py             # Experiment 3 registered analysis from saved results
+python scripts/analyse_exp4.py             # Experiment 4 registered analysis
+python scripts/synthesis_analyses.py       # exploratory synthesis across experiments
+python scripts/make_ieee_docx.py --template paper/Access-Template-2024.docx --out paper.docx
 ```
 
-This runs four steps:
+All random draws use fixed seeds (`20261121` for the structural study, `20261215` for the bootstrap). New agent runs need your own API key, stored as a GitHub or Colab secret, never in the code. See `REPRODUCE.md` and `AGENT_RUNS.md`.
 
-1. Installs pinned dependencies.
-2. Fetches DevBench at commit `bb593c1`.
-3. Runs the unit tests.
-4. Regenerates every table and figure in `results/`.
+## Repository map
 
-The structural run takes about 45 s on 2 CPU cores. All random draws use the fixed seed `20261121`, and running it twice gives byte-identical `results/structural.json`.
-
-## Method in one paragraph
-
-1. Each method in the class diagram becomes a **duty**. A class with no methods becomes a single state duty.
-2. Duties are linked with weighted edges:
-   - same class: 1.0
-   - composition, aggregation or inheritance: 0.5
-   - "uses" or association: 0.25
-   - a method signature that names another class: 0.5
-3. Average-linkage clustering gives a team for every size k = 1..n.
-4. Each team is scored with Mancoridis' MQ.
-5. The chosen size is **k\* = argmax MQ(k) − λ(k−1)/(n−1)**.
-
-## Controls computed
-
-| Control | What it checks |
+| Folder | Contents |
 |---|---|
-| 2,000 random partitions with the same group sizes | Gives a p-value for the cut weight |
-| Closed-form expected random cut | Checks the sampled random baseline |
-| One agent per class (GC) | Is the team better than splitting by class? |
-| Louvain and Infomap | Infomap is Co-Coder's partitioner |
-| λ ∈ {0, 0.05, 0.1, 0.2} | Sensitivity to the per-agent cost |
-| 81-point ±50% weight grid | Sensitivity to the edge weights |
-
-## Layout
-
-```
-objectgraph/   uml.py (Mermaid parser) · graph.py (duty graph) · criterion.py (MQ, k*, controls)
-scripts/       run_structural.py · run_reference_tests.py · fetch_devbench.sh
-tests/         unit tests (parser, MQ, closed form)
-results/       generated: structural.json, table_*.csv, figures/mq_curves.png
-```
-
-See `REPRODUCE.md` for which script produces which number, `RUN_WITH_CLAUDE.md` for a single run, and `RUN_PILOT.md` for Experiment 1.
+| `objectgraph/` | The method: UML parser, duty graph, MQ criterion, conditions, orchestrator, interface contract, scoring, replay cache |
+| `scripts/` | One script per step: runs, registered analyses, synthesis, figures, IEEE Access manuscript |
+| `prereg/` | `plan.yaml` (frozen rules), `deviations.md` (every change), candidate lists |
+| `results/` | Every number in the paper, per experiment |
+| `tests/` | Unit tests (`python -m pytest tests`) |
+| `paper/` | Manuscript generator, figures and the IEEE Access template |
 
 ## License and citation
-The code is released under the MIT License (`LICENSE`). See `CITATION.cff` for how to cite it.
+
+MIT License (`LICENSE`). See `CITATION.cff` for how to cite. A Zenodo archive with a DOI will be added at submission.
