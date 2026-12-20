@@ -99,7 +99,7 @@ def main() -> None:
                            f"release, accessed through the Vercel AI Gateway)")
     A["hardware"] = ("Agent runs for Python projects were executed on Google Colab (Python 3.13); every scoring run "
                      "builds a fresh virtual environment. C++ and Java projects are scored in DevBench’s container "
-                     "image in GitHub Codespaces.")
+                     "on GitHub Codespaces.")
 
     # ---------------------------------------------------------------- verification
     H = json.loads((ROOT / "results" / "harness_check.json").read_text())
@@ -133,8 +133,8 @@ def main() -> None:
         "before the probe: switch to a larger reasoning model only if it passes at least three more tests in "
         "total, and add DevBench’s sequence diagram to every agent’s input only if it does not lower the score. "
         "Neither condition was met (Table IV): the larger model passed the same number of tests at about five "
-        "times the tokens, and the sequence diagram did not help, so the pilot keeps the cheaper model and the "
-        "original inputs.")
+        "times the tokens, and the sequence diagram did not help, so the pilot keeps the cheaper model and "
+        "inputs.")
 
     # ---------------------------------------------------------------- pilot
     ps = ROOT / "results" / "pilot_summary.json"
@@ -287,7 +287,7 @@ def main() -> None:
             "same split and merge. The main study therefore needs tasks on which the model passes a meaningful "
             "share of tests; Section VII discusses this. "
             f"The whole Python pilot used {sum((v.get('tokens') or 0) * (v.get('runs') or 0) for t in T.values() for v in t['conditions'].values() if not v.get('same_as')):,.0f} "
-            "tokens, which cost less than one US dollar with this model.")
+            "tokens, which cost less than one US dollar.")
         lo_all = min(x[1] for x in single_proj) if single_proj else None
         hi_all = max(x[2] for x in single_proj) if single_proj else None
         if all_same and single_proj:

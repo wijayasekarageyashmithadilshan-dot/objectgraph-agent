@@ -272,8 +272,75 @@ class Doc:
 REV = json.loads((ROOT / "paper/generated/revision.json").read_text())
 
 
+SUPP: list = []   # material moved to the supplementary file: ("t", key, title, header, rows, notes) or ("f", key, png, caption)
+
+
+def supp_table(d: Doc, key: str, title: str, header: list, rows: list, notes: str = "") -> None:
+    d.tkeys[key] = f"S{sum(1 for x in SUPP if x[0] == 't') + 1}"
+    SUPP.append(("t", key, title, header, rows, notes))
+
+
+def supp_figure(d: Doc, key: str, png: Path, caption: str) -> None:
+    d.fkeys[key] = f"S{sum(1 for x in SUPP if x[0] == 'f') + 1}"
+    SUPP.append(("f", key, png, caption))
+
+
+def write_supplement(path: Path, resolve) -> None:
+    """Supplementary material: side tables and figures moved out of the article (comment from the external reviewer)."""
+    import docx
+    from docx.shared import Pt, Inches
+
+    def plain(t: str) -> str:
+        t = resolve(str(t))
+        t = re.sub(r"\{(?:i|b|bi|sub|sup):([^{}]*)\}", r"\1", t)
+        return re.sub(r"\{N:(\w+)\}", lambda m: NUMS.get(m.group(1), m.group(1)), t)
+    doc = docx.Document()
+    st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(10)
+    doc.add_heading("Supplementary Material", level=1)
+    doc.add_paragraph("ObjectGraph-Agent: Is One Coding Agent Enough? Pre-Registered Tests of Team Sizing From UML Class "
+                      "Diagrams. Y. Dilshan, A. Aponso and M. Edirisooriya. These tables and figures support Sections VI "
+                      "and VII of the article; every value is generated from the repository's results files.")
+    for item in SUPP:
+        if item[0] == "t":
+            _, key, title, header, rows, notes = item
+            n = [x[1] for x in SUPP if x[0] == "t"].index(key) + 1
+            c = doc.add_paragraph(); r = c.add_run(f"TABLE S{n}. {plain(title)}"); r.bold = True
+            c.paragraph_format.keep_with_next = True
+            tb = doc.add_table(rows=1, cols=len(header)); tb.style = "Table Grid"
+            from docx.oxml import OxmlElement
+            from docx.oxml.ns import qn
+            trPr = tb.rows[0]._tr.get_or_add_trPr(); h_el = OxmlElement("w:tblHeader"); h_el.set(qn("w:val"), "true"); trPr.append(h_el)
+            for k, h in enumerate(header):
+                tb.rows[0].cells[k].text = plain(h)
+                for run in tb.rows[0].cells[k].paragraphs[0].runs:
+                    run.bold = True
+            for row in rows:
+                cells = tb.add_row().cells
+                for k, v in enumerate(row):
+                    cells[k].text = plain(v)
+            for i_row, row in enumerate(tb.rows):
+                tp = row._tr.get_or_add_trPr(); cs = OxmlElement("w:cantSplit"); cs.set(qn("w:val"), "true"); tp.append(cs)
+                for cell in row.cells:
+                    for para in cell.paragraphs:
+                        if i_row < 2:
+                            para.paragraph_format.keep_with_next = True
+                        for run in para.runs:
+                            run.font.size = Pt(8)
+            if notes:
+                q = doc.add_paragraph(plain(notes)); q.runs[0].font.size = Pt(8)
+        else:
+            _, key, png, caption = item
+            n = [x[1] for x in SUPP if x[0] == "f"].index(key) + 1
+            doc.add_picture(str(png), width=Inches(6.0))
+            doc.paragraphs[-1].paragraph_format.keep_with_next = True
+            c = doc.add_paragraph(); r = c.add_run(f"FIGURE S{n}. "); r.bold = True; c.add_run(plain(caption))
+    doc.save(path)
+
+
 def build_content(d: Doc, S: dict, REFT: list) -> dict:
     AG = json.loads((ROOT / "paper/generated/agent.json").read_text())
+    AG = {k: (v.replace("Fig. 4", "Fig. @@F:pilotfig@@").replace("Fig. 5", "Fig. @@F:teamsfig@@") if isinstance(v, str) else v)
+          for k, v in AG.items()}
     E2 = json.loads((ROOT / "paper/generated/exp2.json").read_text())
     E2["protocol"] = E2["protocol"].replace("Seventeen projects qualify; ", "Seventeen projects qualify, and ").replace(" are unusable because", " of them are unusable because")
     E2["structural"] = E2["structural"].replace("and the recommended size grows with difficulty: on average", "and the recommended size varies with difficulty and is largest at level 4: on average")
@@ -284,28 +351,27 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     single_list = ", ".join(f'{p["project"]} ({p["duty"]["n"]})' for p in single)
 
     d.h1("Introduction", first=True)
-    d.p("Multi-agent systems built on large language models (LLMs) split one software task among several agents {cite:hong2024metagpt,qian2024chatdev,wu2023autogen}. Someone must decide how many agents to use and what each one owns. Current practice takes one of three routes: fix the roles by hand {cite:hong2024metagpt,qian2024chatdev}, let a model propose a team {cite:ke2025maszero}, or search for or learn a team from scored executions {cite:hu2025adas,zhang2025aflow,zhang2025maas}. None of these routes gives a rule that can be stated, tested and repeated before the work starts.", first=True)
-    d.p("Peer-reviewed studies make the question pressing. Automatically generated multi-agent systems often trail a single agent at several times the cost {cite:jwalapuram2026illusion}, many reported efficiency gains appear in settings where a single agent or a randomly pruned system already does well {cite:zhang2026rethinking}, and unclear role specification is a major cause of multi-agent failure {cite:cemri2025why}. Recent preprints report consistent trends: multi-agent coordination can hurt on tasks with sequential dependencies {cite:kim2025scaling}, the best number of agents may depend on the task and on the model {cite:li2026scalingbehavior}, and the effective size of a team may grow more slowly than its head count {cite:bertalanic2026ringelmann}. We cite these preprints as motivation, not as established results. The first decision, whether and how to split, therefore deserves its own method and controls.")
-    d.p("Software engineering has long studied a closely related problem. A good decomposition keeps strongly related responsibilities together and keeps dependencies between parts few {cite:parnas1972criteria,chidamber1994metrics}, and Conway observed that a system’s structure mirrors the communication structure of the team that builds it {cite:conway1968committees}. We take this idea literally for LLM agents: if the parts of a design are cohesive and loosely coupled, agents that each own one part should need to communicate less.")
-    d.p("We study {i:pre-execution team sizing}: choosing the number of agents and their responsibilities from a supplied domain model, here a Unified Modeling Language (UML) class diagram, before code generation. It asks three questions: can the design tell when one agent is enough (RQ1), are the teams it recommends better or cheaper than one agent and than random teams (RQ2), and why do large teams fail, and does a shared interface prevent it (RQ3)? The contributions of this article are as follows:")
+    d.p("Coding agents built on large language models (LLMs) now write whole programs, and many systems split a program among several agents that each play a role, such as architect, programmer or tester {cite:hong2024metagpt,qian2024chatdev,wu2023autogen}. Before such a team starts, someone must decide how many agents to use and which part of the program each one writes. Today this is done with fixed role templates {cite:hong2024metagpt,qian2024chatdev}, by asking a model to propose a team {cite:ke2025maszero}, or by searching for a team with scored runs {cite:hu2025adas,zhang2025aflow,zhang2025maas}. None of these gives a rule that can be stated, tested and repeated before the work starts.", first=True)
+    d.p("Splitting is not free. Jwalapuram {i:et al.} found that automatically generated multi-agent systems often perform worse than a single agent at several times the cost {cite:jwalapuram2026illusion}, Zhang {i:et al.} found that many reported efficiency gains appear where a single agent or a randomly pruned system already does well {cite:zhang2026rethinking}, and Cemri {i:et al.} identified unclear role specification as a major cause of multi-agent failure {cite:cemri2025why}. Kim {i:et al.} report that coordination can hurt on tasks whose steps depend on each other {cite:kim2025scaling}, Li {i:et al.} that the best number of agents depends on the task and the model {cite:li2026scalingbehavior}, and Bertalanič and Fortuna that the effective size of a team grows more slowly than its head count {cite:bertalanic2026ringelmann}. Whether to split, and how, therefore needs its own method and its own controls.")
+    d.p("Software engineering offers a natural place to look for such a rule. In design-first development, a class diagram is written before the code: it lists the classes a program will have, the methods each class provides and how the classes depend on each other, and LLM pipelines can now produce such diagrams from requirements {cite:giannouris2025nomad,yang2026cocoder}. A good decomposition keeps related responsibilities together and dependencies between parts few {cite:parnas1972criteria,chidamber1994metrics}, and Conway observed that the structure of a system mirrors the communication structure of the team that builds it {cite:conway1968committees}. If each agent receives a part that is cohesive and loosely coupled, the agents should need to coordinate less. A Unified Modeling Language (UML) class diagram is therefore a candidate input for deciding, before any code exists, whether to split the work and how.")
+    d.p("This article tests that idea. ObjectGraph-Agent turns a class diagram into a graph of {i:duties}, one per method, cuts the graph at the size that maximizes modularization quality and returns the number of agents, possibly one, with the duties each agent owns. No model is called. The article asks three questions: can the design tell when one agent is enough (RQ1), are the teams it recommends better or cheaper than one agent and than random teams (RQ2), and why do large teams fail, and does a shared interface prevent it (RQ3)? It answers them with a structural study of 83 public designs and five pre-registered experiments with four LLMs on two public benchmarks.")
+    d.p("{bi:Main contribution:} pre-registered evidence that, for current coding agents, splitting a program by its design does not pay. The rule is right when it says one agent, because splitting such designs cost both correctness and tokens. But no team it recommended reliably beat a single agent with any of the four models, and the teams used about 2.5 times as many tokens. Large teams failed mainly because modules written by different agents did not fit together, and a shared interface did not fix this. The practical lesson is to start with one agent and to test any method that sizes agent teams against that default. In detail, the article contributes the following:")
     for t in [
-        "1) A formulation of pre-execution team sizing as cutting a design-derived {i:duty graph}, in which a single agent is a legitimate answer, with exact conventions for degenerate designs (Section III).",
-        "2) A deterministic heuristic that takes the best cut of one average-linkage hierarchy by modularization quality (MQ), with an optional per-agent penalty, a closed-form expected cut for random teams of equal sizes, and measured runtimes (Section IV).",
-        "3) A structural study on all {N:NProjects} DevBench and 61 RealBench designs that compares the rule with simpler policies: a class-level hierarchy, connected components, one agent per class, Infomap, Louvain and a single agent (Section V).",
-        "4) Pre-registered agent experiments on DevBench and RealBench with three models, with a zero-call harness check, a run ledger, paired effects with intervals and a zero-call replay that separates structural from model-driven token differences (Sections VI and VII).",
-        "5) A confirmatory study on 20 fresh projects, registered before any of its calls, with per-project test environments and three runs per condition, that separates the decision to split from the choice of size, with a failure analysis of large teams (Section VIII), a registered test of interface contracts as a remedy (Section IX) and an exploratory synthesis of all experiments (Section X-D).",
-        "6) Released code, pre-registration history and cached model responses, from which every table can be rebuilt without calling a model (Appendix A).",
+        "1) A formulation of team sizing before execution as cutting a design-derived duty graph, in which one agent is a legitimate answer, and a deterministic rule that solves it with modularization quality (MQ) and a closed-form random baseline (Sections III and IV).",
+        "2) A structural study on all {N:NProjects} DevBench and 61 RealBench designs that compares the rule with simpler policies and community detection (Section V).",
+        "3) Five pre-registered agent experiments with four models, including a confirmatory study on 20 fresh projects that separates the decision to split from the choice of size, a failure analysis of large teams and a registered test of interface contracts (Sections VI to IX), followed by a synthesis of all experiments (Section X).",
+        "4) Released code, pre-registration history and cached model responses, from which every table can be rebuilt without calling a model (Appendix A).",
     ]:
         d.p(t)
-    d.p("{bi:Findings in brief:} The rule is right when it says one agent, but it is no better than always using one agent. When it recommends a single agent, splitting hurts: in the registered study one agent passed more tests than the rule’s own two-agent split on 9 of 14 projects and fewer on 1 (Holm-adjusted p = 0.024), with 31% fewer tokens. When it recommends a team, the team was not better than one agent with any of the four models, and over 21 projects with one model the two were equivalent within 0.10 at about 2.5 times the tokens. Teams of seven to nine agents mostly failed because separately written modules did not fit together, and a shared interface contract did not repair this in a second registered study. None of the designs studied, of up to 95 duties, needed a team.")
 
     d.h1("Related Work")
+    d.p("Work on sizing agent teams falls into five groups: teams fixed by hand or proposed by a model, teams found by search or learning, studies of how many agents a task needs, design-first partitioning of code, and software modularization. The first three size teams from roles or from scored executions, while this article sizes them from a design before execution. The closest work, Co-Coder, also partitions a design, and Table @@T:cmp@@ compares the approaches.", first=True)
     d.h2("Hand-designed and model-designed teams")
     d.p("MetaGPT and ChatDev encode software-company roles by hand {cite:hong2024metagpt,qian2024chatdev}, and AutoGen provides conversation primitives without a sizing rule {cite:wu2023autogen}. MAS-Zero has a meta-agent build a system per problem from its own feedback, with no validation set {cite:ke2025maszero}. OOPMAS treats agents as objects and generates query-level workflows {cite:cheng2026oopmas}, and RADIANT combines model-driven engineering with a fixed multi-agent pipeline to derive traceable system models from requirements {cite:wei2026modeldriven}. CodeTeam lets Architect agents propose project-specific plans that fix the number of Developer agents and assign each file an owner, and a CTO agent chooses among them {cite:wang2026codeteam}. These systems decide roles by convention or by model judgment; they do not derive the number of agents from a measurable property of the design or compare that choice with random teams.", first=True)
     d.h2("Searched, learned and pruned teams")
     d.p("Automated design of agentic systems (ADAS) and AFlow search over agent programs and workflows using scored executions {cite:hu2025adas,zhang2025aflow}, and multi-agent architecture search (MaAS) learns a query-dependent distribution over architectures {cite:zhang2025maas}. A second line learns communication topologies over a given pool of agents: G-Designer builds a communication graph per task with a graph auto-encoder {cite:zhang2025gdesigner}, AgentPrune and AgentDropout remove redundant messages and agents {cite:zhang2025agentprune,wang2025agentdropout}, and ARG-Designer generates the collaboration graph autoregressively {cite:li2026argdesigner}. For software development, EvoMAC revises a team of coding agents using test feedback {cite:hu2025evomac}. All of these methods need scored tasks, training runs or test feedback, and most start from a given pool of agents. The criterion proposed here needs none of these and is applied once per design; for the same reason, search methods such as AFlow and MaAS are not run as baselines, since they would choose a team with test feedback that the other conditions do not receive.", first=True)
     d.h2("How many agents?")
-    d.p("In peer-reviewed work, Zhang {i:et al.} {cite:zhang2026rethinking} recommend evaluating efficiency methods against random and single-agent baselines, and Jwalapuram {i:et al.} {cite:jwalapuram2026illusion} find that automatically generated multi-agent systems often underperform a single agent. Three recent preprints point in the same direction: Kim {i:et al.} {cite:kim2025scaling} model how agent-system performance depends on coordination structure, model capability and task properties and report that coordination can hurt on sequential tasks; Li {i:et al.} {cite:li2026scalingbehavior} report that the best number of agents depends on the task and the model; and Bertalanič and Fortuna {cite:bertalanic2026ringelmann} fit a scaling law for effective team size from small pilot runs on reasoning benchmarks. These studies size teams from executions on reasoning or tool-use tasks; this article sizes them from the structure of a software design, before execution. It adopts the random-team and single-agent controls recommended in the peer-reviewed study of Zhang {i:et al.} {cite:zhang2026rethinking}.", first=True)
+    d.p("Zhang {i:et al.} {cite:zhang2026rethinking} recommend evaluating efficiency methods against random and single-agent baselines, and Jwalapuram {i:et al.} {cite:jwalapuram2026illusion} find that automatically generated multi-agent systems often underperform a single agent. Kim {i:et al.} {cite:kim2025scaling} model how agent-system performance depends on coordination structure, model capability and task properties and report that coordination can hurt on sequential tasks; Li {i:et al.} {cite:li2026scalingbehavior} report that the best number of agents depends on the task and the model; and Bertalanič and Fortuna {cite:bertalanic2026ringelmann} fit a scaling law for effective team size from small pilot runs on reasoning benchmarks. These studies size teams from executions on reasoning or tool-use tasks; this article sizes them from the structure of a software design, before execution. It adopts the random-team and single-agent controls recommended by Zhang {i:et al.} {cite:zhang2026rethinking}.", first=True)
     d.h2("Closest work: cohesion-aware partitioning of code")
     d.p("Co-Coder is the closest work {cite:yang2026cocoder}. It also works before code generation. An LLM turns product specifications and UML class and sequence diagrams into a repository interface blueprint, which a self-critique loop refines. A file-level dependency graph is built from that blueprint, hub files are isolated, and the rest is partitioned with Infomap {cite:rosvall2008infomap}, whose number of groups follows from the partition and can be one. A dependency-aware scheduler with test-driven repair then executes the groups. Design-first operation and the single-agent case are therefore not new. The differences are narrower. Here the unit of assignment is a duty read directly from a supplied class diagram, with no planning call when the design is valid. The team size is chosen by an explicit score over the cuts of one deterministic hierarchy, with an optional per-agent penalty. The evaluation also isolates grouping from size with size-matched and class-atomic random teams, which Co-Coder’s evaluation does not include. Condition G6 applies Infomap to the same duty graph; it is an ablation of the partitioner, not a reimplementation of Co-Coder. Table @@T:cmp@@ compares these approaches with MQ-based modularization and an LLM architect.", first=True)
     d.section_break(2)
@@ -320,26 +386,28 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             notes="Entries for Co-Coder and CodeTeam summarize the published descriptions; neither is reimplemented here. G8 is a simplified one-call architect (Section VIII).")
     d.section_break(1)
     d.h2("Software modularization and design generation")
-    d.p("MQ and the Bunch tool cluster existing source code into modules {cite:mancoridis1998bunch,mitchell2006bunch}, and responsibility-driven design and CRC cards assign duties to objects {cite:wirfsbrock1989responsibility,beck1989crc}, which is where the notion of a responsibility used here comes from. Agent-oriented methodologies such as Gaia, Tropos and Prometheus also assign roles and responsibilities to agents during analysis {cite:wooldridge2000gaia,bresciani2004tropos,padgham2002prometheus}, but by hand and without a rule for the number of agents. NOMAD, a preprint, generates UML class diagrams from natural-language requirements with a multi-agent pipeline {cite:giannouris2025nomad}. It is cited as one example of producing designs before code, and no result here depends on it.", first=True)
+    d.p("MQ and the Bunch tool cluster existing source code into modules {cite:mancoridis1998bunch,mitchell2006bunch}, and responsibility-driven design and CRC cards assign duties to objects {cite:wirfsbrock1989responsibility,beck1989crc}, which is where the notion of a responsibility used here comes from. Agent-oriented methodologies such as Gaia, Tropos and Prometheus also assign roles and responsibilities to agents during analysis {cite:wooldridge2000gaia,bresciani2004tropos,padgham2002prometheus}, but by hand and without a rule for the number of agents. NOMAD generates UML class diagrams from natural-language requirements with a multi-agent pipeline {cite:giannouris2025nomad}, one example of producing designs before code.", first=True)
 
     d.h1("Problem Formulation")
-    d.p("A {i:domain model} 𝓜 is a class diagram with classes, their methods and attributes, and typed relations (association, dependency, aggregation, composition, inheritance and realization).", first=True)
+    d.p("This section states the problem precisely: the input (a class diagram), the graph built from it, what a team is, and the quantity that the method tries to keep small, which is the dependency that crosses between agents.", first=True)
+    d.p("A {i:domain model} 𝓜 is a class diagram with classes, their methods and attributes, and typed relations.")
     d.p("{bi:Definition 1 (Duty graph):} The duty graph {i:G}(𝓜) = ({i:V}, {i:W}) has one node, or {i:duty}, per method of each class; a class without methods contributes one {i:state duty}. The symmetric weight {i:W}{sub:uv} ≥ 0 is the sum of four terms: {i:w}{sub:in} if {i:u} and {i:v} belong to the same class; {i:w}{sub:str} if their classes are linked by composition, aggregation, inheritance or realization; {i:w}{sub:weak} if their classes are linked by association or dependency; and {i:w}{sub:sig} if the signature of {i:u} names the class of {i:v}, or vice versa. Weights are scaled so that max {i:W} = 1.")
     d.p("Weights are undirected, the diagonal is zero, and a graph without edges is left unscaled (all weights zero).")
-    d.p("A {i:team} is a partition π = {{i:C}{sub:1}, …, {i:C}{sub:k}} of {i:V}; agent {i:i} owns the duties in {i:C}{sub:i} and the code that implements them. Writing {i:W}({i:C}{sub:i}, {i:C}{sub:j}) for the total weight of edges between groups {i:C}{sub:i} and {i:C}{sub:j}, the {i:cut} of a team is the total dependency that crosses agent boundaries:")
+    d.p("A {i:team} is a partition π = {{i:C}{sub:1}, …, {i:C}{sub:k}} of {i:V}; agent {i:i} owns the duties in {i:C}{sub:i} and the code that implements them. Writing {i:W}({i:C}{sub:i}, {i:C}{sub:j}) for the total weight of edges between groups {i:C}{sub:i} and {i:C}{sub:j}, the {i:cut} of a team is the dependency crossing agent boundaries:")
     d.eq("cut(π) = Σ{sub:i<j} {i:W}({i:C}{sub:i}, {i:C}{sub:j}).", 1)
-    d.p("{bi:Pre-execution team sizing:} given only 𝓜, with no code and no scored executions, choose {i:k} and π so that a team of {i:k} agents, each implementing its part, produces correct software at low cost. The choice {i:k} = 1 must be allowed, because splitting is not always beneficial {cite:jwalapuram2026illusion}.")
+    d.p("{bi:Pre-execution team sizing:} given only 𝓜, with no code and no scored executions, choose {i:k} and π so that a team of {i:k} agents, each implementing its part, produces correct software at low cost. The choice {i:k} = 1 must be allowed, because splitting is not always beneficial {cite:jwalapuram2026illusion}. Section IV answers this problem with a cheap proxy: it keeps the cut small relative to the cohesion inside each group and lets that trade-off, not a fixed head count, decide {i:k}.")
 
     d.h1("Method")
+    d.p("The method turns the problem of Section III into three steps. It scores every candidate team by MQ, which rewards cohesion inside groups and penalizes coupling between them, and picks the best size (Section IV-A). It compares the chosen team with random teams of the same sizes, whose expected cut has a closed form (Section IV-B). It then states the assumption under which a smaller cut should mean fewer messages between agents (Section IV-C).", first=True)
     d.h2("Criterion")
     d.p("For a team π with group sizes {i:N}{sub:i} = |{i:C}{sub:i}|, let μ{sub:i} be the total weight inside group {i:i} (counted in both orders) and ε{sub:ij} the total weight between groups {i:i} and {i:j}. Following Mancoridis {i:et al.} {cite:mancoridis1998bunch}, the intra-connectivity (cohesion) of group {i:i} is {i:A}{sub:i} = μ{sub:i}/{i:N}{sub:i}{sup:2}, the inter-connectivity (coupling) of groups {i:i} and {i:j} is {i:E}{sub:ij} = ε{sub:ij}/({i:N}{sub:i}{i:N}{sub:j}), and", first=True)
     d.eq("MQ(π) = mean{sub:i} {i:A}{sub:i} − mean{sub:i<j} {i:E}{sub:ij},", 2)
     d.p("where the first mean runs over the {i:k} groups and the second over the {i:k}({i:k}−1)/2 pairs of groups, with MQ(π) = {i:A}{sub:1} when {i:k} = 1. Average-linkage agglomerative clustering on the distance 1 − {i:W} yields a nested family π{sub:1}, …, π{sub:n} with exactly {i:k} groups at level {i:k}. The selected team size is")
     d.eq("{i:k}* = arg max{sub:k} [MQ(π{sub:k}) − λ({i:k}−1)/({i:n}−1)],", 3)
-    d.p("with ties broken toward fewer agents. The penalty λ ≥ 0 charges for each additional agent, and the pre-registered default is λ = 0. In summary, the procedure (i) builds the duty graph, (ii) computes the average-linkage cut for every {i:k}, (iii) scores each cut with (3), and (iv) returns {i:k}* and π{sub:k*}, one agent per group.")
+    d.p("with ties broken toward fewer agents. The penalty λ ≥ 0 charges for each extra agent, and the registered default is λ = 0. In summary, the procedure (i) builds the duty graph, (ii) computes the average-linkage cut for every {i:k}, (iii) scores each cut with (3), and (iv) returns {i:k}* and π{sub:k*}, one agent per group.")
     d.p("{bi:Conventions:} Within-group weight is counted in both orders and between-group weight once, as in (2). Ties in the hierarchy follow SciPy’s deterministic order, and ties in (3) go to fewer agents. A design with one duty, or a graph without edges, gets {i:k}* = 1 with zero cut and zero penalty. Equation (3) searches only the nested family of one hierarchy, so π{sub:k*} is the best cut within that hierarchy, not over all partitions; for the 16 designs with at most 10 duties, exhaustive search over all partitions finds a higher MQ in one case (by 0.003). Building the hierarchy takes O({i:n}{sup:2} log {i:n}) time and scoring all {i:n} cuts O({i:n}{sup:3}) in this implementation; on one CPU core the procedure took a median of 5 ms on DevBench and 33 ms on RealBench designs, and at most 0.94 s (141 duties). Fig. 1 illustrates the procedure on one DevBench project.")
     d.h2("Cost of a random team of the same sizes")
-    d.p("A fair control keeps the team sizes fixed and changes only {i:which} duties go together {cite:zhang2026rethinking}. Its expected cut has a closed form.", first=True)
+    d.p("A fair control fixes the team sizes and changes only {i:which} duties go together {cite:zhang2026rethinking}. Its expected cut has a closed form.", first=True)
     d.p("{bi:Proposition 1:} Let σ be a uniformly random assignment of the {i:n} duties to groups of fixed sizes {i:N}{sub:1}, …, {i:N}{sub:k}, and let {i:W}{sub:tot} = Σ{sub:u<v} {i:W}{sub:uv} be the total weight over unordered pairs ({i:n} ≥ 2). Then")
     d.eq("E[cut(σ)] = {i:W}{sub:tot} (1 − {i:q}),", 4)
     d.p("where {i:q} = Σ{sub:i} {i:N}{sub:i}({i:N}{sub:i}−1) / ({i:n}({i:n}−1)) is the probability that two given duties fall in the same group.")
@@ -352,10 +420,11 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
              "The method on the DevBench project stocktrends. (a) Duty graph: each marker is a method (duty), and line width is dependency weight; colors and marker shapes show the three agents of the selected team, and dashed lines are dependencies between agents. (b) MQ of the average-linkage team at every size; the best score selects k* = 3.")
 
     d.h1("Structural Study on DevBench")
+    d.p("Before any agent runs, this section asks what the rule does on real designs: how often it splits, whether its teams cut less dependency than random teams and how it compares with simpler policies. {b:Key result:} the rule chooses one agent for half of the DevBench designs, and where it splits, its teams cut 52 to 97% less dependency than random teams of the same sizes without splitting a class. The reason is the structure of class diagrams: methods of the same class share the strongest edges, so the best cuts fall between classes.", first=True)
     d.h2("Data and pre-set choices")
     d.p("DevBench {cite:li2024devbench}, also released as DevEval, provides {N:NProjects} software projects in Python, C++, Java and JavaScript, each with a product requirements document, a UML class diagram, an architecture design and executable tests. The study uses commit {N:DevBenchCommit}. All {N:NProjects} class diagrams parse, and the designs range from {N:DutyMin} to {N:DutyMax} duties. The weights are {i:w}{sub:in} = 1, {i:w}{sub:str} = 0.5, {i:w}{sub:weak} = 0.25 and {i:w}{sub:sig} = 0.5, with λ = 0 and {N:Draws} random teams per project (seed {N:Seed}). These values were fixed before any agent run, and no language model is called in this section. The analysis runs in Python {N:PythonVersion} with NumPy {N:NumpyVersion}.", first=True)
     d.h2("When to split")
-    d.p(f"The criterion recommends a single agent for {{N:NSingle}} projects: {single_list} (duty counts in parentheses). For the remaining {{N:NMulti}} it recommends teams of {{N:KMin}} to {{N:KMax}} agents (Table @@T:devbench@@, which also compares each team with one agent per class, denoted GC): {{N:NMultiPython}} Python, {{N:NMultiCpp}} C++, {{N:NMultiJava}} Java and {{N:NMultiJS}} JavaScript projects. Whether the single-agent recommendations are {{i:correct}} is an empirical question; the pilot covers three such projects, and the registered study in Section VIII confirms them on 14 fresh ones.", first=True)
+    d.p(f"The criterion recommends a single agent for {{N:NSingle}} projects: {single_list} (duty counts in parentheses). For the remaining {{N:NMulti}} it recommends teams of {{N:KMin}} to {{N:KMax}} agents (Table @@T:devbench@@, which also compares each team with one agent per class, denoted GC): {{N:NMultiPython}} Python, {{N:NMultiCpp}} C++, {{N:NMultiJava}} Java and {{N:NMultiJS}} JavaScript projects. Whether the single-agent recommendations are {{i:correct}} is an empirical question; the pilot covers three projects, and the study in Section VIII confirms them on 14 fresh ones.", first=True)
 
     # Table I spans both columns
     d.section_break(2)
@@ -379,7 +448,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.h2("Teams group whole classes")
     d.p("In none of the {N:NProjects} projects does the criterion split a class across agents ({N:NSplitClass}/{N:NProjects}). The duty-level method therefore acts as a principled way of {i:grouping classes}. Its team scores higher MQ than one agent per class (condition GC) in {N:NBeatGC} of {N:NMulti} projects and coincides with it in {N:NEqGC}. Section V-E asks whether the duty level adds anything over grouping whole classes.", first=True)
     d.h2("Simpler policies and community detection")
-    d.p("Table @@T:alt@@ compares the criterion with simpler policies on all 22 DevBench and 61 RealBench designs (RealBench is described in Section VII-A). A class-level version of the same hierarchy, which keeps classes atomic and uses the same weights including those inside classes, gives the identical team on all 22 DevBench designs and on 56 of 61 RealBench designs. On these benchmarks, therefore, the duty-level representation adds no observable value over class-level grouping; what is specific to the method is the choice of size along one deterministic hierarchy. Infomap {cite:rosvall2008infomap} gives the identical team on 13 DevBench and 23 RealBench designs, and like the criterion it can return a single module (9 and 12 designs). An earlier draft stated that community detection cannot recommend one agent; that statement was wrong. Louvain {cite:blondel2008louvain} chooses the same number of agents on 10 DevBench designs and is the only policy that splits a class. Connected components and one agent per class agree with the criterion far less often.", first=True)
+    d.p("Table @@T:alt@@ compares the criterion with simpler policies on all 22 DevBench and 61 RealBench designs (RealBench is described in Section VII-A). A class-level version of the same hierarchy, which keeps classes atomic and uses the same weights including those inside classes, gives the identical team on all 22 DevBench designs and on 56 of 61 RealBench designs. On these benchmarks, therefore, the duty-level representation adds no observable value over class-level grouping; what is specific to the method is the choice of size along one deterministic hierarchy. Infomap {cite:rosvall2008infomap} gives the identical team on 13 DevBench and 23 RealBench designs, and like the criterion it can return a single module (9 and 12 designs). An earlier draft stated that community detection cannot recommend one agent; that statement was wrong. Louvain {cite:blondel2008louvain} chooses the same number of agents on 10 DevBench designs and is the only policy that splits a class. Connected components and one agent per class rarely agree with the criterion on either size or grouping.", first=True)
     d.table("Agreement of Simpler Policies With the Criterion",
             ["Policy", "DB same k", "DB same team", "DB one agent", "RB same k", "RB same team", "RB one agent"],
             [["Criterion (G7)", "22", "22", "11", "61", "61", "20"],
@@ -396,9 +465,13 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.figure(ROOT / "paper/figures_docx/fig_mq.png",
              "MQ of the average-linkage team at each size k for four representative projects; the dashed line marks the selected size k*.")
 
+    d.h2("What the structural results do and do not show")
+    d.p("They show that design graphs from a public benchmark have strong cohesive structure, that the criterion finds this structure deterministically and stably, and that it recommends a single agent for half of the projects. They do not show that the recommended teams build better software; only the agent study can show that.", first=True)
+
     d.h1("Agent Study (Pre-Registered)")
+    d.p("This section runs real agents for the first time, on DevBench’s Python projects. {b:Key result:} every condition passed about the same number of tests, so the pilot could compare only cost, and where the rule chose one agent, the single agent used 34 to 90% fewer tokens than the split teams. Correctness did not separate the conditions because most generated programs failed the same tests, mainly through identifiers that the tests use but the design does not name. This floor effect is why the later experiments moved to RealBench.", first=True)
     d.h2("Hypotheses")
-    d.p("All thresholds were fixed and recorded in a version-controlled pre-registration file before any agent run.", first=True)
+    d.p("All thresholds were fixed and recorded in a version-controlled pre-registration file before any agent run.")
     for t in [
         "{b:H1:} On projects with {i:k}* > 1, the criterion’s team (G7) passes more reference tests than a random team of equal sizes (G4) and than one agent per class (GC) at an equal token budget (paired Wilcoxon signed-rank test over tasks, Holm-corrected {cite:holm1979simple}, α = 0.05).",
         "{b:H2:} Across agent pairs, cross-agent dependency weight predicts the number of messages exchanged (Spearman ρ ≥ 0.3; this tests Assumption 1).",
@@ -406,7 +479,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
         "{b:H4:} Designs extracted by an LLM from the requirements document give a {i:k}* within one of the gold design’s in at least 70% of projects, and H1 still holds with extracted designs.",
     ]:
         d.p(t)
-    d.p("Table @@T:status@@ gives the status of every hypothesis after the experiments reported here; the original wording is kept above.")
+    d.p("Table @@T:status@@ gives the status of every hypothesis after all experiments; the original wording is kept above.")
     d.table("Status of the Pre-Registered Hypotheses",
             ["Hypothesis", "Status", "Evidence"],
             [["H1: criterion team passes more tests than G4 and GC", "Not supported", "Pilot: ties on all projects. RealBench: 2 wins, 2 losses, 5 ties (p = 0.44) and 0 wins, 2 losses, 6 ties (Tables @@T:exp2@@, @@T:exp2b@@). Experiment 3: 2 wins, 3 losses against G4 (Table @@T:exp3@@)"],
@@ -430,44 +503,41 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.h2("Results")
     d.p(AG["verification"], first=True)
     d.p(AG["probe"].replace("(Table IV)", "(Table @@T:probe@@)"))
-    d.table("Single-Agent Model Probe Used to Choose the Pilot Model", ["Model", "Seq. diagram", "Project", "Tests", "Tokens"],
-            AG["probe_rows"], [1500, 800, 1000, 700, 800], size=14, key="probe",
+    supp_table(d, "probe", "Single-Agent Model Probe Used to Choose the Pilot Model", ["Model", "Seq. diagram", "Project", "Tests", "Tokens"],
+            AG["probe_rows"],
             notes="Condition G2 only, run 0, gold design. The probe was run before any team comparison, with a decision rule fixed in advance.")
     if has_pilot:
         d.p(AG["pilot"].replace("Table V", "Table @@T:pilot@@"))
-        d.figure(ROOT / "paper/figures_docx/fig_pilot.png", "Pilot: tests passed (left) and tokens per run (right) for each condition.")
-        d.section_break(2)
-        d.table("Pilot on DevBench’s Python Projects", ["Project", "Condition", "Agents", "Tests (mean ± SD)", "Runs", "Tokens (mean ± SD)", "Messages", "Note"],
-                AG["pilot_rows"], [1950, 1700, 600, 1100, 750, 1450, 800, 1350], size=14, key="pilot",
+        supp_figure(d, "pilotfig", ROOT / "paper/figures_docx/fig_pilot.png", "Pilot: tests passed (left) and tokens per run (right) for each condition.")
+        supp_table(d, "pilot", "Pilot on DevBench’s Python Projects", ["Project", "Condition", "Agents", "Tests (mean ± SD)", "Runs", "Tokens (mean ± SD)", "Messages", "Note"],
+                AG["pilot_rows"],
                 notes="Mean ± standard deviation over three runs (run identifiers 0, 1, 2); Runs lists tests passed per run. Identical teams receive identical prompts and cached responses.")
-        d.section_break(1)
     else:
         d.p(AG["pilot"])
     d.p("{bi:Next study:} The pilot’s floor effect on DevBench led to pre-registered experiments on a recent benchmark whose tests the reference code passes (Section VII) and to the confirmatory study in Section VIII. The C++ and Java projects are part of the structural study only.")
     if (ROOT / "paper/figures_docx/fig_teams.png").exists():
-        d.figure(ROOT / "paper/figures_docx/fig_teams.png", width_in=3.0, caption="Run 0 on stocktrends. (a, b) Cohesion (diagonal) and coupling (off-diagonal) between agents, as in MQ, for the criterion team and a random team of the same sizes; the classes each agent owns are listed below. (c) Input and output tokens per agent in that run.")
+        supp_figure(d, "teamsfig", ROOT / "paper/figures_docx/fig_teams.png", caption="Run 0 on stocktrends. (a, b) Cohesion (diagonal) and coupling (off-diagonal) between agents, as in MQ, for the criterion team and a random team of the same sizes; the classes each agent owns are listed below. (c) Input and output tokens per agent in that run.")
+
+    if AG.get("discussion_pilot"):
+        d.h2("What the pilot shows")
+        d.p(AG["discussion_pilot"].replace("{bi:What the pilot shows:} ", "").split(" Three changes are therefore proposed")[0] + " The later experiments added further models, token cost as an outcome and per-project test environments.", first=True)
 
     d.h1("Experiment 2: RealBench (Pre-Registered)")
+    d.p("This section repeats the comparison on RealBench, whose reference code passes its own tests, with two model families. {b:Key result:} the rule’s teams used fewer tokens than random teams of the same sizes, about 27% and 41% fewer with the two models, but did not pass reliably more tests than random teams or one agent, and every team cost more than one agent. Part of the saving is structural: replaying the runs without a model still gives the rule’s teams fewer tokens, because cohesive groups pass less of each other’s code between agents.", first=True)
     d.h2("Structural study on 61 projects")
     d.p(E2["structural"], first=True)
     d.h2("Tasks and protocol")
     d.p(E2["protocol"], first=True)
     d.h2("Results")
     d.p(E2["results"].replace("Table V", "Table @@T:exp2@@") + " Fig. @@F:exp2fig@@ shows the pass rate of every task and condition and the median tokens per run.", first=True)
-    d.section_break(2)
-    d.table("Experiment 2 on RealBench: Pass Rate per Condition (Agents)", ["Task", "Level", "G2", "G4", "GC", "G6", "G7", "Tokens G7 / G4"],
-            E2["table_rows"], [1700, 600, 1000, 1000, 1000, 1000, 1000, 1500], size=14, key="exp2",
-            notes="Mean pass rate over three runs: tests passed divided by tests that RealBench’s reference code passes in the same sandbox; the number of agents is in parentheses. Tokens: mean per run (Mean row: medians). Model: deepseek-v4.1-flash-1017, temperature 0.")
-    d.section_break(1)
+    supp_table(d, "exp2", "Experiment 2 on RealBench: Pass Rate per Condition (Agents)", ["Task", "Level", "G2", "G4", "GC", "G6", "G7", "Tokens G7 / G4"],
+            E2["table_rows"], notes="Mean pass rate over three runs: tests passed divided by tests that RealBench’s reference code passes in the same sandbox; the number of agents is in parentheses. Tokens: mean per run (Mean row: medians). Model: deepseek-v4.1-flash-1017, temperature 0.")
     d.figure(ROOT / "paper/figures_docx/fig_exp2.png", E2["fig_caption"], key="exp2fig")
     d.p(E2["exploratory"])
     d.h2("Second model family (Experiment 2b)")
     d.p(REV["exp2b"], first=True)
-    d.section_break(2)
-    d.table("Experiment 2b on RealBench: Pass Rate per Condition (Agents)", ["Task", "G2", "G4", "GC", "G6", "G7", "Tokens G7 / G4"],
-            REV["exp2b_rows"], [1900, 900, 900, 900, 900, 900, 1300], size=14, key="exp2b",
-            notes="One run per condition. Pass rate as in Table @@T:exp2@@; number of agents in parentheses. Model: nvidia/nemotron-3-ultra-550b-a55b, temperature 0, 8,000 output tokens per call. Seven runs were re-scored from their saved replies after a parser fix (repository log).")
-    d.section_break(1)
+    supp_table(d, "exp2b", "Experiment 2b on RealBench: Pass Rate per Condition (Agents)", ["Task", "G2", "G4", "GC", "G6", "G7", "Tokens G7 / G4"],
+            REV["exp2b_rows"], notes="One run per condition. Pass rate as in Table @@T:exp2@@; number of agents in parentheses. Model: nvidia/nemotron-3-ultra-550b-a55b, temperature 0, 8,000 output tokens per call. Seven runs were re-scored from their saved replies after a parser fix (repository log).")
     d.h2("Reanalysis of the cached runs")
     d.p(REV["rean1"], first=True)
     d.section_break(2)
@@ -480,7 +550,12 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.p(REV["rean2"])
     d.p(REV["rean3"])
 
+    d.h2("What Experiments 2 and 2b show")
+    d.p(REV["discussion"], first=True)
+    d.p(E2["h2_note"])
+
     d.h1("Registered Confirmatory Study (Experiment 3)")
+    d.p("This study separates the two decisions the rule makes, whether to split and into how many agents, on 20 fresh projects with three runs per condition. {b:Key result:} where the rule said one agent, one agent beat the rule’s own two-agent split, but where it said split, its team did not beat one agent, so as a policy the rule was no better than always using one agent. Each extra agent adds interfaces that must match code the agent never saw, and the failure analysis below shows that this is where large teams broke.", first=True)
     d.h2("Design")
     for i, t in enumerate(REV["exp3"][:4]):
         d.p(t, first=(i == 0))
@@ -495,13 +570,14 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             notes="Model gpt-6-luna, three runs per condition, averaged within project. Policy: one agent when k* = 1, the criterion’s team when k* > 1. Holm correction over the four registered superiority tests; other rows are reported without a test. Source: results/experiment_3/summary.json.")
     d.section_break(1)
     d.p(_res[_cut:], first=True)
-    d.figure(ROOT / "paper/figures_docx/fig_exp3.png", REV["exp3_fig_caption"], width_in=3.45, key="exp3fig")
     d.h2("Why large teams failed")
     d.p(REV["exp3_diag"].replace("{bi:Why large teams failed (exploratory, not registered):} every", "This analysis is exploratory and was not registered. Every"), first=True)
+    d.figure(ROOT / "paper/figures_docx/fig_exp3.png", REV["exp3_fig_caption"], width_in=3.45, key="exp3fig")
     d.p(REV["exp3_extra"])
 
     d.h1("Registered Follow-Up: Contract-First Teams (Experiment 4)")
-    d.p(REV["exp4"][0], first=True)
+    d.p("{b:Key result:} giving every agent the same interface contract before it starts did not help. Teams with the contract passed no more tests, failed at integration no less often and, on small designs, did worse. A contract fixes names and signatures but not behavior, data formats or the order of calls, which suggests that the modules of different agents disagreed on those rather than on names.", first=True)
+    d.p(REV["exp4"][0])
     d.p(REV["exp4"][1])
     d.p(REV["exp4"][2].replace("{i:Results:} none", "None"))
     d.section_break(2)
@@ -512,23 +588,21 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
     d.section_break(1)
 
     d.h1("Discussion")
-    d.h2("What the structural results do and do not show")
-    d.p("They show that design graphs from a public benchmark have strong cohesive structure, that the criterion finds this structure deterministically and stably, and that it recommends a single agent for half of the projects. They do not show that the recommended teams build better software; only the agent study can show that.", first=True)
-    if AG.get("discussion_pilot"):
-        d.h2("What the pilot shows")
-        d.p(AG["discussion_pilot"].replace("{bi:What the pilot shows:} ", "").split(" Three changes are therefore proposed")[0] + " The later experiments added further models, token cost as an outcome and, in Experiment 3, per-project test environments.", first=True)
-    d.h2("What Experiment 2 shows")
-    d.p(REV["discussion"], first=True)
-    d.p(E2["h2_note"])
+    d.p("This section draws together what all the experiments show in common: a synthesis of the team-versus-one-agent results, the answers to the research questions and the threats to validity.", first=True)
     d.h2("Synthesis across experiments (exploratory)")
     d.p(REV["synthesis"], first=True)
+    d.figure(ROOT / "paper/figures_docx/fig_synthesis.png", REV["synth_caption"], width_in=3.45, key="synth")
+    d.p(REV["rbcmp"])
+    d.table("Test Pass Rate (%) by RealBench Level: This Study and the RealBench Paper",
+            ["Level", "Projects here", "One agent here", "Rule’s policy here", "RealBench best", "RealBench mean"],
+            REV["rbcmp_rows"], [700, 750, 800, 850, 850, 850], size=14, key="rbcmp",
+            notes="Here: gpt-6-luna, Experiments 3 and 4, mean over projects of tests passed divided by tests the reference code passes in the same sandbox. RealBench: holistic generation, best and mean of six LLMs over all 61 repositories, tests passed divided by all tests [39, Table 5]. Not directly comparable.")
     d.h2("Answers to the research questions")
     d.p(REV["exp3_discussion"], first=True)
-    d.figure(ROOT / "paper/figures_docx/fig_synthesis.png", REV["synth_caption"], width_in=3.45, key="synth")
     d.p(REV["rq2_discussion"])
     d.p(REV["exp4_discussion"])
     d.h2("Threats to validity")
-    d.p("{i:Internal validity:} In Experiments 2 and 2b, at temperature 0, repeated runs of the same team were usually identical, so repeats are not independent; Experiment 2b ran each condition once. In Experiments 3 and 4 the deployment did not accept a temperature, so runs are samples at the model’s default setting; identical teams of one condition were run three times and averaged, and the project is the unit of analysis throughout. A token-ceiling counting error during Experiment 3 affected no run (prereg/deviations.md). {i:Construct validity:} correctness is measured with DevBench’s own tests and traceability with duty comments, which may undercount duties implemented without a comment. {i:External validity:} DevBench projects are small (at most {N:DutyMax} duties) and use gold designs written together with the reference code, and RealBench diagrams are extracted from existing code; the results therefore concern sizing before code generation given a supplied design, not designs produced before any implementation, and H4 was not run. Agent results are for Python only; the other languages enter the structural study only. The agent projects have at most 95 duties and one agent never exhausted its output budget, so the results do not cover systems too large for one agent’s reply. Unlike Co-Coder and CodeTeam, the orchestrator has no test-driven repair loop, so absolute pass rates are not comparable with theirs. {i:Conclusion validity:} Experiment 4 has 15 projects, and its pool B was seen before with other models (two of its tasks also with this model in the development gate of Experiment 3), so only its 7 fresh designs are fully independent of earlier experiments. Experiments 2 and 2b have 9 and 8 projects, well below the roughly 36 that the power analysis gives for H1; Experiment 3 has 14 single-agent but only 6 team projects, because the team stratum was exhausted, and 3 of its projects score zero in every condition. Its one significant result is a registered test; the failure analysis is exploratory, and team size is confounded with project size except within the two largest designs; non-significance is not evidence of equal correctness, so intervals are reported (Table @@T:paired@@). " + REV["mde_note"] + " The synthesis in Section X-D pools experiments with different models and tasks, and pool B of Experiment 4 reuses the Experiment 2 tasks, so it is descriptive. Requirement sets of the kind used by NOMAD {cite:giannouris2025nomad} remain future work. DesBench {cite:he2026desbench}, which pairs requirements with hand-made design models and tests for 30 Java projects, would avoid designs extracted from code, but its data were not available to us and the agent harness covers Python only. " + AG["threat_extra"] + " " + E2["threat"], first=True)
+    d.p("{i:Internal validity:} In Experiments 2 and 2b, at temperature 0, repeated runs of the same team were usually identical, so repeats are not independent; Experiment 2b ran each condition once. In Experiments 3 and 4 the deployment did not accept a temperature, so runs are samples at the model’s default setting; identical teams of one condition were run three times and averaged, and the project is the unit of analysis throughout. A token-ceiling counting error during Experiment 3 affected no run (prereg/deviations.md). {i:Construct validity:} correctness is measured with DevBench’s own tests and traceability with duty comments, which may undercount duties implemented without a comment. {i:External validity:} DevBench projects are small (at most {N:DutyMax} duties) and use gold designs written together with the reference code, and RealBench diagrams are extracted from existing code; the results therefore concern sizing before code generation given a supplied design, not designs produced before any implementation, and H4 was not run. Agent results are for Python only; the other languages enter the structural study only. The agent projects have at most 95 duties and one agent never exhausted its output budget, so the results do not cover systems too large for one agent’s reply. Unlike Co-Coder and CodeTeam, the orchestrator has no test-driven repair loop, so absolute pass rates are not comparable with theirs. {i:Conclusion validity:} Experiment 4 has 15 projects, and its pool B was seen before with other models (two of its tasks also with this model in the development gate of Experiment 3), so only its 7 fresh designs are fully independent of earlier experiments. Experiments 2 and 2b have 9 and 8 projects, well below the roughly 36 that the power analysis gives for H1; Experiment 3 has 14 single-agent but only 6 team projects, because the team stratum was exhausted, and 3 of its projects score zero in every condition. Its one significant result is a registered test; the failure analysis is exploratory, and team size is confounded with project size except within the two largest designs; non-significance is not evidence of equal correctness, so intervals are reported (Table @@T:paired@@). " + REV["mde_note"] + " The synthesis in Section X-A pools experiments with different models and tasks, and pool B of Experiment 4 reuses the Experiment 2 tasks, so it is descriptive. Requirement sets of the kind used by NOMAD {cite:giannouris2025nomad} remain future work. DesBench {cite:he2026desbench}, which pairs requirements with hand-made design models and tests for 30 Java projects, would avoid designs extracted from code, but its data were not available to us and the agent harness covers Python only. " + AG["threat_extra"] + " " + E2["threat"], first=True)
     d.h2("Weights and contamination")
     d.p("Edge weights are set by hand. The 81-setting grid shows that {i:k}* is stable in most settings but not all, so both the default and the full grid are reported and nothing is tuned on test projects. DevBench and RealBench are public and may appear in model training data. Comparing conditions with each other controls for memorization only if it affects them equally, which cannot be guaranteed because each agent sees a different part of the design. DevBench is a preprint and RealBench appeared at FSE 2026 {cite:li2026realbench}; both are used only as data (designs, requirements and tests), their reference code was run against their own tests before any agent run and only tasks that pass were used, and no claim from either paper is relied on.", first=True)
 
@@ -537,7 +611,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
 
     d.h1("Appendix A", numbered=False)
     d.h1("Reproducibility", numbered=False)
-    d.p("The cached reanalysis (Section VII-E) is generated by scripts/reanalyse_cached.py and the comparison with simpler policies by scripts/structural_alternatives.py. Experiments 3 and 4 are analyzed by scripts/analyse_exp3.py and scripts/analyse_exp4.py, each written before any call of its experiment. The supplementary analyses, failure analysis and figure of Experiment 3 are produced by scripts/exp3_supplementary.py, scripts/diagnose_exp3.py and scripts/make_exp3_figure.py, and the exploratory synthesis of Section X-D by scripts/synthesis_analyses.py and scripts/make_synthesis_figure.py, all from the saved results. Every number in Sections V and VI is generated by scripts/make_paper_assets.py from results/structural.json and results/reference_tests.json, and every number in Section VII by scripts/make_exp2_assets.py from results/experiment_2/ and results/realbench_table.csv. The command bash reproduce.sh fetches DevBench at commit {N:DevBenchCommit}, runs the unit tests and regenerates all results, and two runs in the authors’ environment give byte-identical output; a fresh clone in a new environment rebuilds the Experiment 3 analyses and the generated text of Sections VIII–XI byte for byte; no independent person has yet repeated this. Agent runs store every prompt and response with its hash, so the agent tables can be rebuilt from the cache without calling any model. The pre-registration file and its version-control tag are part of the released code. Every domain model is validated before sizing: it must declare at least one class with methods, and every relationship must connect declared classes; a design extracted by an LLM that fails these checks is returned to the model with the list of problems, for up to two repairs. Mermaid diagrams are parsed tolerantly; the rules are documented in the repository.", first=True)
+    d.p("The cached reanalysis (Section VII-E) is generated by scripts/reanalyse_cached.py and the comparison with simpler policies by scripts/structural_alternatives.py. Experiments 3 and 4 are analyzed by scripts/analyse_exp3.py and scripts/analyse_exp4.py, each written before any call of its experiment. The supplementary analyses, failure analysis and figure of Experiment 3 are produced by scripts/exp3_supplementary.py, scripts/diagnose_exp3.py and scripts/make_exp3_figure.py, and the exploratory synthesis of Section X-A by scripts/synthesis_analyses.py and scripts/make_synthesis_figure.py, all from the saved results. Every number in Sections V and VI is generated by scripts/make_paper_assets.py from results/structural.json and results/reference_tests.json, and every number in Section VII by scripts/make_exp2_assets.py from results/experiment_2/ and results/realbench_table.csv. The command bash reproduce.sh fetches DevBench at commit {N:DevBenchCommit}, runs the unit tests and regenerates all results, and two runs in the authors’ environment give byte-identical output; a fresh clone in a new environment rebuilds the Experiment 3 analyses and the generated text of Sections VIII–XI byte for byte; no independent person has yet repeated this. Agent runs store every prompt and response with its hash, so the agent tables can be rebuilt from the cache without calling any model. The pre-registration file and its version-control tag are part of the released code. Every domain model is validated before sizing: it must declare at least one class with methods, and every relationship must connect declared classes; a design extracted by an LLM that fails these checks is returned to the model with the list of problems, for up to two repairs. Mermaid diagrams are parsed tolerantly. The repository documents every rule used by these checks.", first=True)
     rr = []
     for r in REFT:
         name = r["project"].split("/")[1]
@@ -555,16 +629,17 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
 
     d.h1("Datasets and Code", numbered=False)
     d.p("{i:Code and results of this study:} all code, the pre-registration file with its dated amendments and release tags (prereg-v1 to prereg-v1.15), prompts, cached model responses, generated tables and figures are available at https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent. The version used for this article is archived on Zenodo with the DOI [Zenodo DOI to be added]. Running bash reproduce.sh regenerates every structural result, and the agent tables can be rebuilt offline from the cached responses.", first=True)
-    d.p("{i:DevBench} {cite:li2024devbench} provides the 22 designs of the structural study and the pilot. It is publicly available at https://github.com/open-compass/DevBench and is used at commit {N:DevBenchCommit}.")
+    d.p("{i:Supplementary material:} the model probe, the pilot results, the per-task results of Experiments 2 and 2b and two pilot figures are Tables S1 to S4 and Figs. S1 and S2 of the supplementary file that accompanies this article.")
+    d.p("{i:DevBench} {cite:li2024devbench} provides the 22 designs of the structural study and the pilot. It is used at commit {N:DevBenchCommit} of the public repository https://github.com/open-compass/DevBench.")
     d.p("{i:RealBench} {cite:li2026realbench} provides the 61 designs and the projects of Experiments 2, 2b, 3 and 4. Its license does not permit redistribution, so the repository contains only project names, counts and results, together with the script that downloads the benchmark from its authors.")
-    d.p("{i:Software:} the analysis uses Python with NumPy, SciPy, NetworkX and Infomap {cite:rosvall2008infomap}, and Louvain {cite:blondel2008louvain} for the comparison policies. Exact versions are pinned in the repository.")
+    d.p("{i:Software:} the analysis uses Python with NumPy, SciPy, NetworkX and Infomap {cite:rosvall2008infomap}, and Louvain {cite:blondel2008louvain} for the comparison policies. Versions are pinned in the repository.")
     d.h1("Ethics Statement", numbered=False)
-    d.p("This study did not involve human participants, animals or personal data. All generated code was executed only in isolated sandboxes.", first=True)
+    d.p("This study did not involve human participants, animals or personal data. All code written by the models was run in isolated sandboxes only.", first=True)
     d.h1("Conflict of Interest", numbered=False)
     d.p("The authors declare no competing interests.", first=True)
     d.h1("Use of Generative AI Tools", numbered=False)
-    d.p("Generative AI was used in two different roles, and both are reported here.", first=True)
-    d.p("{i:As the object of study:} the coding agents in Sections VI to IX are large language models. Qwen3-Coder-30B-A3B was used in the pilot, DeepSeek V4.1 Flash in Experiment 2, NVIDIA Nemotron 3 Ultra in Experiment 2b, and gpt-6-luna on Azure OpenAI in Experiments 3 and 4. Their settings are given with each experiment, and every prompt and response is released.")
+    d.p("Generative AI was used in two roles, both reported here.", first=True)
+    d.p("{i:As the object of study:} the coding agents in Sections VI to IX are large language models. Qwen3-Coder-30B-A3B was used in the pilot, DeepSeek V4.1 Flash in Experiment 2, NVIDIA Nemotron 3 Ultra in Experiment 2b, and gpt-6-luna on Azure OpenAI in Experiments 3 and 4. Their settings are given with each experiment, and all prompts and responses are released with the code.")
     d.p("{i:As a research assistant:} Claude (Anthropic, including Claude Opus 5.5) {cite:anthropic2026claude} was used from November to December 2026. It wrote first drafts of the experiment and analysis code (the objectgraph package and the scripts in the repository), the pre-registration amendments and the figure scripts. It also wrote first drafts of the text of Sections I to XI and Appendix A, which the authors revised, searched for literature and helped to check references and the manuscript format. Every number in this article is produced by the released code from the released results, not written by the assistant. The authors designed the study, made every pre-registration and analysis decision, checked all code, results and references, and are fully responsible for the article.")
     d.h1("Acknowledgment", numbered=False)
     d.p("The authors thank Prof. Roshan Ragel and Dr. Haritha Thilakarathna for their comments on the research. In line with IEEE policy, the use of AI-generated content is disclosed here: Claude (Anthropic) {cite:anthropic2026claude} drafted code and text in Sections I to XI and Appendix A, which the authors revised and checked, as described in the section Use of Generative AI Tools.", first=True)
@@ -594,6 +669,7 @@ def build(template: Path, out: Path) -> None:
         x = re.sub(r"@@T:(\w+)@@", lambda m: d.tkeys[m.group(1)], x)
         return re.sub(r"@@F:(\w+)@@", lambda m: str(d.fkeys[m.group(1)]), x)
     d.body = [_resolve(x) for x in d.body]
+    write_supplement(out.with_name(out.stem + "_Supplementary.docx"), _resolve)
 
     # ---- front matter (template paragraphs 0-11 rewritten)
     front = []

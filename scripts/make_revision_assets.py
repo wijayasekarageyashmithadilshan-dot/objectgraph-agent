@@ -111,7 +111,7 @@ def main() -> None:
         f"replayed against {big['alibaba-dms-mcp']['model_G7_over_G4']} with the model; torchcolor "
         f"{big['torchcolor']['replay_G7_over_G4']} against {big['torchcolor']['model_G7_over_G4']}); on the small designs the model "
         f"wrote less output for the criterion’s teams (median output ratio {out_med:.2f}). The confirmatory study therefore "
-        "uses a class-atomic random control (Section VIII). Fig. @@F:pareto@@ plots pass rate against tokens for every project.")
+        "uses a class-atomic random control (Section VIII). Fig. @@F:pareto@@ plots pass rate against tokens.")
     REV["pareto_caption"] = ("Pass rate against tokens per run for every RealBench project and condition (project means), "
                              "with DeepSeek V4.1 Flash (left) and Nemotron 3 Ultra (right). Points at zero are failed projects.")
     REV["rean3"] = (
@@ -159,7 +159,7 @@ def main() -> None:
         "in the repository as underpowered. Amendment v1.14 was registered before any further call (release tag prereg-v1.14): "
         "each project is tested in its own environment built from its declared requirements, every condition runs three times, and "
         "the model is gpt-6-luna on Azure OpenAI with reasoning effort low and 16,000 completion tokens per call. Questions, margins, "
-        "decision rules and the analysis script were unchanged.",
+        "rules and the analysis script were unchanged.",
         "{bi:Projects:} all RealBench projects not used before, split into a single-agent stratum (k* = 1) and a team stratum "
         "(2 ≤ k* ≤ 8, at most 120 duties), are ordered by a seeded shuffle with difficulty levels interleaved; in that order, a "
         "project is kept if its reference code passes at least one of its own tests and empty code passes none, up to "
@@ -257,10 +257,7 @@ def main() -> None:
         f"{cc['runs']} multi-agent runs, the weight of design dependencies cut between agents was only weakly related to "
         f"integration failure (Spearman ρ = {cc['spearman_rho']:.2f}, p = {cc['p']:.2f}), so coupling in the design is at best "
         "a weak proxy for coordination cost at run time. "
-        f"For orientation only, the single agent passed a mean {statistics.mean(g2):.0%} of the reference tests over the "
-        f"{len(g2)} projects, while the RealBench authors report that the best of six LLMs passed about 19% of the tests on average "
-        "{cite:li2026realbench}; models, project subsets, normalization and generation strategies differ, so the figures are "
-        "not directly comparable.")
+        "Section X-A places these pass rates next to those published by the RealBench authors.")
     E4 = json.loads((ROOT / "results/experiment_4/summary.json").read_text())
     Q4x = E4["questions"]; D4 = json.loads((ROOT / "results/experiment_4/diagnosis.json").read_text())["by_team_size"]
     T4 = json.loads((ROOT / "results/experiment_4/token_total.json").read_text())
@@ -290,7 +287,7 @@ def main() -> None:
         "(define each listed name only in its home file, import names only from their home file, put imports needed by two "
         "files that use each other inside the function that uses them, and create no other modules). The conditions are the "
         "single agent (G2), the single agent with the contract (G2c), the criterion’s team (G7) and the criterion’s team with "
-        "the contract (G7c), each run three times with the model of Experiment 3.",
+        "the contract (G7c), each run three times with the same model.",
         f"Pool A holds every RealBench design with 9 ≤ k* ≤ 20 that no earlier experiment used, and pool B the nine Experiment 2 "
         f"tasks, which had been run before with other models (two of them, crules and crx-analyzer, also with G2 and G7 in the "
         f"development gate of Experiment 3) but never with a contract. With the eligibility rule of Experiment 3, "
@@ -361,6 +358,20 @@ def main() -> None:
         f"{SO['runs_with_expected_files_missing']} runs left an expected file unwritten. Within this range, one agent had "
         "capacity to spare, and the regime in which a team becomes necessary because the code no longer fits one agent’s "
         "output was not reached.").replace(" −0.0", " −0.0").replace("(Spearman ρ = 0.10", "(Spearman ρ = 0.10")
+    RL = json.loads((ROOT / "results/synthesis/realbench_levels.json").read_text())
+    RB_BEST = {"1": 43.1, "2": 11.2, "3": 21.0, "4": 14.3}      # [39], Table 5, holistic generation, best of six LLMs
+    RB_MEAN = {"1": 25.5, "2": 7.3, "3": 16.4, "4": 5.8}       # [39], Table 5, holistic generation, mean of six LLMs
+    REV["rbcmp_rows"] = [[f"Level {L}", str(v["projects"]), f"{v['one_agent']:.1f}", f"{v['policy']:.1f}", f"{RB_BEST[L]:.1f}",
+                          f"{RB_MEAN[L]:.1f}"] for L, v in RL["per_level"].items()]
+    REV["rbcmp"] = (
+        "{i:Where the results sit on a public benchmark:} Table @@T:rbcmp@@ places the test pass rates of this study next to "
+        "those published by the RealBench authors for six LLMs {cite:li2026realbench}. Over the 35 gpt-6-luna projects, one "
+        f"agent passed {RL['all']['one_agent']:.1f}% of the tests on average and the rule’s policy {RL['all']['policy']:.1f}%, "
+        "above the mean of the published systems on every level and below their best model on levels 1 and 4. The "
+        "single agent here is therefore at least as strong as published ones, so the lack of a team benefit does not come "
+        "from an unusually weak single agent. The figures are not directly comparable: the models "
+        "differ, this study used only the projects whose reference code passed its tests here, and its pass rate divides by "
+        "the tests the reference code passes rather than by all tests.")
     REV["synth_caption"] = (
         "Criterion team (G7) minus one agent (G2) in every experiment that ran both: mean difference in the share of reference "
         "tests passed with 90% project-bootstrap interval, model and number of projects. The diamond pools the 21 distinct "
@@ -370,7 +381,7 @@ def main() -> None:
         "{i:RQ1, when one agent is enough.} In this study, always. When the rule says one agent, the registered test confirms "
         "it, and the result holds when any single project is left out. But one agent was also at least as good where the rule "
         "recommends a team, so the registered comparison of the rule’s policy with always using one agent was not supported "
-        "(Section VIII-B), and design size did not modulate the effect (Section X-D). The class diagram therefore did not "
+        "(Section VIII-B), and design size did not modulate the effect (Section X-A). The class diagram therefore did not "
         "separate projects that need a team from projects that do not, and within the designs studied none needed one. This "
         "agrees with peer-reviewed reports that generated multi-agent systems often trail a single agent at higher cost "
         "{cite:jwalapuram2026illusion} and that many efficiency gains appear where a single agent already does well "
@@ -408,7 +419,7 @@ def main() -> None:
         "Before coordinating LLM coding agents, a developer must decide whether to split the work at all. This article tested "
         "whether a UML class diagram can make that decision. A deterministic rule on the design’s duty graph, which needs no "
         "model call, is reliable when it says one agent: splitting such designs cost both correctness and tokens. But the teams "
-        "it recommends never beat one agent with any of four models, so as a policy it was no better than always using one "
+        "it recommends never reliably beat one agent with any of four models, so as a policy it was no better than always using one "
         "agent, and the coupling that a class diagram records did not capture the cost of coordinating agents. For "
         "practitioners, the evidence supports one agent as the default for designs of this size, with a team considered only "
         "when one agent demonstrably runs out of capacity. For researchers, any method that sizes agent teams should be compared "
@@ -416,23 +427,20 @@ def main() -> None:
         "failure classifier provide that baseline for future work on coordination-aware sizing, integration repair between "
         "agents and designs written from requirements.")
     REV["abstract"] = (
-        "Multi-agent systems built on large language models (LLMs) increasingly write software, but the number of agents is "
-        "usually chosen by hand or by costly search. We test a cheap alternative: ObjectGraph-Agent, a deterministic "
-        "rule that sizes a coding-agent team from a supplied Unified Modeling Language (UML) class diagram before coding, "
-        "by cutting an average-linkage hierarchy of the design’s duties at the size that maximizes modularization "
-        "quality, which may be one agent. On 22 DevBench and 61 RealBench designs the rule ran in under a second, never split a "
-        f"class and chose one agent for {ALT['DevBench']['g7_single']} and {ALT['RealBench']['g7_single']} designs. In five "
-        "pre-registered agent experiments with four LLMs, its one-agent verdicts held: in a confirmatory study on "
-        f"{nS + nT} fresh projects, one agent passed more tests than the rule’s own two-agent split on {q4['wins']} of {nS} "
-        f"projects and fewer on {q4['losses']} (Holm-adjusted p = {H['Q4_G2_vs_Hp']:.3f}) with "
-        f"{100 * (1 - q4['median_token_ratio']):.0f}% fewer tokens, robust to leaving out any project. Its team verdicts did "
-        "not: no model’s teams passed reliably more tests than one agent, and over "
-        f"{pl['projects']} projects run with one model the two were equivalent within the registered margin (mean "
-        f"{pl['mean']:+.3f}, 90% interval {pl['ci90'][0]:.3f} to {pl['ci90'][1]:.3f}) at {pl['median_token_ratio']:.1f} times "
-        "the tokens. As a policy, the rule was no better than always using one agent. Large teams failed mainly because "
-        "separately written modules did not fit together, and shared interface contracts did not repair this in a registered "
-        f"follow-up. For current coding agents and designs of up to {SZ['duties_max_all35']} duties, one agent should be the "
-        "default.")
+        "Teams of coding agents built on large language models (LLMs) are usually sized by hand or by costly search, yet "
+        "a single agent is often enough. This article asks whether the design of a program can tell, before any code is "
+        "written, whether to split the work among agents and how. ObjectGraph-Agent reads a Unified Modeling Language (UML) "
+        "class diagram, builds a graph of the design’s duties and cuts it at the size that maximizes modularization quality, "
+        "which may be a single agent. The rule needs no model call and runs in under a second. We tested it on public "
+        "benchmarks in five pre-registered experiments with four LLMs. When the rule chose one agent, it was right: on "
+        f"{q4['wins']} of {nS} fresh projects, one agent passed more tests than a two-agent split. When it chose a team, the "
+        "team never reliably beat one agent and used about "
+        f"{pl['median_token_ratio']:.1f} times as many tokens. As a policy, the rule was therefore no better than always "
+        "using one agent. Large teams failed mainly because modules written by different agents did not fit together, and "
+        "a shared interface given to all agents did not fix this. The main contribution is this pre-registered evidence "
+        "that, for current coding agents, splitting a program by its design does not pay, together with the open harness, "
+        "data and failure analysis behind it. In practice, developers should start with one agent and compare any method "
+        "that sizes agent teams against that default.")
     REV["abstract"] = REV["abstract"].replace("(mean -", "(mean −").replace("interval -", "interval −")
     REV["exp4"] = [t.replace("change -", "change −") for t in REV["exp4"]]
     (ROOT / "paper/generated/revision.json").write_text(json.dumps(REV, indent=1, ensure_ascii=False))

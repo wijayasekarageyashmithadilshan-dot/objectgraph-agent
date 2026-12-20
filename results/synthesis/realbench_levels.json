@@ -1,0 +1,30 @@
+{
+ "note": "gpt-6-luna, Experiments 3 and 4; mean over projects; percent",
+ "per_level": {
+  "1": {
+   "projects": 9,
+   "one_agent": 35.0,
+   "policy": 33.6
+  },
+  "2": {
+   "projects": 11,
+   "one_agent": 15.6,
+   "policy": 15.4
+  },
+  "3": {
+   "projects": 13,
+   "one_agent": 42.6,
+   "policy": 34.4
+  },
+  "4": {
+   "projects": 2,
+   "one_agent": 12.7,
+   "policy": 31.5
+  }
+ },
+ "all": {
+  "projects": 35,
+  "one_agent": 30.5,
+  "policy": 28.0
+ }
+}
