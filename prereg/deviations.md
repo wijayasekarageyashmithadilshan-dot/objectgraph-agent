@@ -251,3 +251,7 @@ MetaGPT 0.8.1 pins lancedb 0.4.0, which is no longer on PyPI (the software-compa
 its pinned typer and openai versions need click 8.1.7 and httpx 0.27.2. MetaGPT always requests streaming; the
 relay calls the provider without streaming and returns the reply as a single stream chunk, which changes
 nothing in the content MetaGPT receives.
+- Same day, before any call: the workflow gained stage = full (the development gate followed automatically by
+  the evaluation with the registered runs and cap) and a whole-experiment token limit (default 14 million,
+  about $2.80). The evaluation starts only if the cap-guaranteed maximum is under that limit. The registered
+  rule and caps are unchanged.

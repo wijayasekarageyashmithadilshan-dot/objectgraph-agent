@@ -1,9 +1,10 @@
 # Experiment 5 (plan v1.16): MetaGPT as an open-source baseline, on GitHub's servers - no laptop needed.
 # Start it from the Actions tab: "Experiment 5 (MetaGPT baseline, v1.16)" -> Run workflow.
-# Two stages, so that you decide on the spending after seeing the first numbers:
-#   stage = dev         one tiny test call + ONE MetaGPT run on the development task (crules).
-#                       Its log prints the registered number of runs per project and the cap per run.
-#   stage = evaluation  the 20 projects, with the runs and cap that the dev stage printed.
+# Stages:
+#   stage = full        (default) the development gate, then - only if it passes and the guaranteed maximum
+#                       stays under max_total_tokens - the 20 projects with the registered runs and cap.
+#   stage = dev         only the development gate: one tiny test call + ONE MetaGPT run on crules.
+#   stage = evaluation  only the 20 projects, with the runs and cap that a dev stage printed.
 # Needs the repository secrets AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT (same as Experiments 3 and 4).
 # MetaGPT never sees the key: it talks to a local relay (scripts/llm_relay.py) that holds it and enforces the cap.
 name: Experiment 5 (MetaGPT baseline, v1.16)
@@ -14,9 +15,9 @@ on:
       stage:
         description: "dev (one MetaGPT run on crules) or evaluation (the 20 projects)"
         required: true
-        default: dev
+        default: full
         type: choice
-        options: [dev, evaluation]
+        options: [full, dev, evaluation]
       runs:
         description: "evaluation only: runs per project, as printed by the dev stage (1, 2 or 3)"
         required: false
@@ -25,6 +26,10 @@ on:
         description: "evaluation only: token cap per run, as printed by the dev stage"
         required: false
         default: ""
+      max_total_tokens:
+        description: "spending limit in tokens for the whole experiment (gate + 20 projects); about $0.20 per million"
+        required: false
+        default: "14000000"
       only_task:
         description: "evaluation only: run just this project (e.g. level1/avict18_speedtester); empty = all 20"
         required: false
@@ -84,10 +89,13 @@ jobs:
           retention-days: 2
 
   dev:
-    if: inputs.stage == 'dev'
+    if: inputs.stage == 'dev' || inputs.stage == 'full'
     needs: select
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    outputs:
+      runs: ${{ steps.rule.outputs.runs }}
+      run_cap: ${{ steps.rule.outputs.run_cap }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -142,9 +150,10 @@ jobs:
               --runs 1 --run-cap 600000 --task-ceiling 600000 --python "$PY" \
               --out runs/experiment_5_dev --results results/experiment_5/dev
       - name: Registered rule - runs per project and cap per run
+        id: rule
         run: |
-          /tmp/main/bin/python - <<'EOF'
-          import json, math
+          /tmp/main/bin/python - "${{ inputs.max_total_tokens }}" <<'EOF'
+          import json, math, os, sys
           d = json.load(open("results/experiment_5/dev/level1__draeician_crules.json"))
           r = d["rows"][0]
           D = max(r["tokens"], 1)
@@ -156,10 +165,20 @@ jobs:
           if R == 0:
               raise SystemExit("GATE STOP: one MetaGPT run needs more than 400,000 tokens; the evaluation does not run.")
           cap = 600000 // R
+          limit = int(sys.argv[1] or 14000000)
+          g2_allowance = 20 * 3 * 20000               # one agent used under 20,000 tokens per run in Experiment 3
+          worst = D + 20 * R * cap + g2_allowance       # guaranteed by the relay caps
+          expected = D + 20 * R * D + 20 * 3 * 10000
           print("=" * 70)
           print(f"REGISTERED SETTINGS FOR THE EVALUATION STAGE:  runs = {R}   run_cap = {cap}")
-          print(f"Maximum MetaGPT tokens for the 20 projects: {20 * R * cap:,} (expected about {20 * R * D:,})")
+          print(f"Tokens for the whole experiment: expected about {expected:,}, at most {worst:,}; limit {limit:,}")
+          print(f"At about $0.20 per million tokens: expected about ${expected * 2e-7:.2f}, at most ${worst * 2e-7:.2f}")
           print("=" * 70)
+          if worst > limit:
+              raise SystemExit("LIMIT STOP: the guaranteed maximum is above max_total_tokens. The evaluation does not "
+                               "run; decide tomorrow and start stage = evaluation with these numbers if you agree.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"runs={R}\nrun_cap={cap}\n")
           EOF
       - uses: actions/upload-artifact@v4
         if: always()
@@ -170,8 +189,8 @@ jobs:
             runs/experiment_5_dev
 
   task:
-    if: inputs.stage == 'evaluation'
-    needs: select
+    if: ${{ !cancelled() && needs.select.result == 'success' && (inputs.stage == 'evaluation' || (inputs.stage == 'full' && needs.dev.result == 'success')) }}
+    needs: [select, dev]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -225,7 +244,8 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           /tmp/main/bin/python scripts/run_metagpt.py --data "$DATA" --task "${{ matrix.task }}" \
-              --runs ${{ inputs.runs }} --run-cap ${{ inputs.run_cap }} --python "$PY" \
+              --runs ${{ inputs.stage == 'full' && needs.dev.outputs.runs || inputs.runs }} \
+              --run-cap ${{ inputs.stage == 'full' && needs.dev.outputs.run_cap || inputs.run_cap }} --python "$PY" \
               --reference results/experiment_5/reference.json
       - name: Name for the artifact
         if: always()
@@ -243,7 +263,7 @@ jobs:
           if-no-files-found: warn
 
   analyse:
-    if: always() && inputs.stage == 'evaluation'
+    if: ${{ always() && needs.task.result != 'skipped' && (inputs.stage == 'evaluation' || inputs.stage == 'full') }}
     needs: task
     runs-on: ubuntu-24.04
     steps:
