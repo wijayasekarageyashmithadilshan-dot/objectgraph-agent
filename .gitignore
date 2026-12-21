@@ -11,3 +11,7 @@ paper/photos/
 
 # RealBench-derived per-project teams (no redistribution licence)
 results/realbench_structural.json
+
+# MetaGPT writes logs/ when started inside the repo
+logs/
+workspace/
