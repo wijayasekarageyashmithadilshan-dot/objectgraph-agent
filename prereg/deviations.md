@@ -255,3 +255,8 @@ nothing in the content MetaGPT receives.
   the evaluation with the registered runs and cap) and a whole-experiment token limit (default 14 million,
   about $2.80). The evaluation starts only if the cap-guaranteed maximum is under that limit. The registered
   rule and caps are unchanged.
+- 2026-12-21, harness fix before any MetaGPT model call: the first dev-stage run (GitHub run 50661796144) stopped
+  at the gate with 0 MetaGPT calls (only the ~30-token test call was made). Cause: the workflow passes a relative
+  --out folder, and run_metagpt.py started MetaGPT inside that folder with relative paths, so MetaGPT could not
+  find its requirement file and exited at once. Fixed by making the run folder absolute; reproduced and checked
+  with a dry run. No registered setting changed.

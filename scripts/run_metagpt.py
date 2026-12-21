@@ -135,7 +135,7 @@ def kill_group(proc: subprocess.Popen) -> None:
 
 def one_run(a, m: dict, d: Path, t: str, rid: int, cap: int, req: str) -> dict:
     name = re.sub(r"[^A-Za-z0-9_]", "_", t.split("/", 1)[1]).lower()
-    rd = Path(a.out) / t.replace("/", "__") / "MG" / f"run{rid}"
+    rd = Path(a.out).resolve() / t.replace("/", "__") / "MG" / f"run{rid}"   # absolute: MetaGPT runs with cwd=rd
     if rd.exists():
         subprocess.run(["rm", "-rf", str(rd)], check=True)
     (rd / "home" / ".metagpt").mkdir(parents=True)
