@@ -1,5 +1,7 @@
 # ObjectGraph-Agent
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25761006.svg)](https://doi.org/10.5281/zenodo.25761006)
+
 Code, pre-registrations and results for the paper **"ObjectGraph-Agent: Is One Coding Agent Enough? Pre-Registered Tests of Team Sizing From UML Class Diagrams"** by Yashmitha Dilshan, Achala Aponso and Maninda Edirisooriya (Informatics Institute of Technology, Colombo, and Curtin University). The paper is under preparation for IEEE Access.
 
 ObjectGraph-Agent reads a UML class diagram, builds a graph of the design's duties (one per method) and picks a team size for LLM coding agents. It cuts an average-linkage hierarchy at the size that maximizes modularization quality (MQ), and that size may be one agent. No model is called to make this choice.
@@ -58,4 +60,4 @@ All random draws use fixed seeds (`20261121` for the structural study, `20261215
 
 ## License and citation
 
-MIT License (`LICENSE`). See `CITATION.cff` for how to cite. A Zenodo archive with a DOI will be added at submission.
+MIT License (`LICENSE`). See `CITATION.cff` for how to cite. The version used for the paper is archived on Zenodo: [doi:10.5281/zenodo.25761006](https://doi.org/10.5281/zenodo.25761006).
