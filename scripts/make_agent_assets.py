@@ -27,6 +27,16 @@ NAME = {"G2": "Single agent", "G4": "Random team", "GC": "One agent per class",
         "G6": "Infomap team", "G7": "Criterion team"}
 
 
+
+def _and(xs):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def _cap(t):
+    return t[:1].upper() + t[1:]
+
+
 def ref_totals() -> dict:
     out = {}
     for r in json.loads((ROOT / "results" / "reference_tests.json").read_text()):
@@ -130,7 +140,7 @@ def main() -> None:
     A["probe"] = (
         "{bi:Model selection:} The model was chosen before the pilot by a probe that runs only the single-agent "
         "condition (G2), so the choice cannot favor any way of splitting. The decision rule was written down "
-        "before the probe: switch to a larger reasoning model only if it passes at least three more tests in "
+        "before the probe. It was to switch to a larger reasoning model only if it passes at least three more tests in "
         "total, and add DevBench’s sequence diagram to every agent’s input only if it does not lower the score. "
         "Neither condition was met (Table IV): the larger model passed the same number of tests at about five "
         "times the tokens, and the sequence diagram did not help, so the pilot keeps the cheaper model and "
@@ -197,7 +207,7 @@ def main() -> None:
                         f"{toks['G2']:,.0f} tokens per run against "
                         + " and ".join(f"{v:,.0f} for " + ("random teams" if k == "G4" else NAME[k].lower())
                                        for k, v in split.items())
-                        + f" ({lo:.0f}–{hi:.0f}% fewer; exact one-sided permutation test over runs, p = {pmax:.2f} "
+                        + f" ({lo:.0f}–{hi:.0f}% fewer, exact one-sided permutation test over runs, p = {pmax:.2f} "
                         "for each comparison, the smallest value attainable with three runs per condition) and "
                         "exchanged no messages against "
                         + " and ".join(f"{msgs[k]:.0f}" for k in split) + ", at equal correctness.")
@@ -222,16 +232,16 @@ def main() -> None:
             cost_bits = [b for b in cost_bits if b not in single_bits]
             cost_bits.insert(0, f"On every project for which the criterion recommends a single agent ({', '.join(names)}), "
                              f"the single agent used fewer tokens than random and one-agent-per-class teams "
-                             f"({lo_s:.0f}–{hi_s:.0f}% fewer; exact one-sided permutation tests over runs, p = 0.05 "
+                             f"({lo_s:.0f}–{hi_s:.0f}% fewer, exact one-sided permutation tests over runs, p = 0.05 "
                              "for each comparison, the smallest value attainable with three runs per condition) and "
                              "exchanged no messages; per-project values are in Table V.")
         A["pilot_rows"] = rows
         A["verdict"] = verdict
         if all_same:
-            corr = ("Correctness did not differ between conditions on any project: " + "; ".join(floor_bits) +
+            corr = ("Correctness did not differ between conditions on any project. " + _cap(_and(floor_bits)) +
                     ". Scores sit at or near zero on three projects (a floor effect), so the pilot cannot separate "
                     "the conditions on correctness. " if sum(1 for b in floor_bits if " the same 0 of" in b or " the same 1 of" in b) >= 2
-                    else "Correctness did not differ between conditions on any project: " + "; ".join(floor_bits) + ". ")
+                    else "Correctness did not differ between conditions on any project. " + _cap(_and(floor_bits)) + ". ")
         else:
             parts = []
             for p in T:

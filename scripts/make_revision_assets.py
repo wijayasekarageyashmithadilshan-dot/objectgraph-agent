@@ -84,7 +84,7 @@ def main() -> None:
         "from the saved replies without new calls; seven runs changed and are listed in the repository. Table @@T:exp2b@@ gives "
         f"every task. Four tasks have a condition above zero and four score zero in every condition. The criterion’s teams used a "
         f"median {100 * (1 - nm['G4']['median_of_ratios']):.0f}% fewer tokens than random teams of the same sizes but passed no more "
-        f"tests ({nm['G4']['wins']} wins, {nm['G4']['losses']} losses; mean pass rate {f2(dn['mean_pass']['G7'])} against "
+        f"tests ({nm['G4']['wins']} wins, {nm['G4']['losses']} losses, mean pass rate {f2(dn['mean_pass']['G7'])} against "
         f"{f2(dn['mean_pass']['G4'])}). With this model, one agent per class did not collapse (mean {f2(dn['mean_pass']['GC'])}, "
         f"the same as a single agent). Replies reached the 8,000-token output cap in {sum(capn.values())} of {dn['runs']} runs.")
     REV["exp2b_rows"] = rows2b
@@ -104,11 +104,11 @@ def main() -> None:
         f"({g4f_ds['projects_with_split_class']} of {g4f_ds['projects']} and {g4f_nm['projects_with_split_class']} of "
         f"{g4f_nm['projects']}; {g4f_ds['classes_split_total']} of {g4f_ds['classes_total']} classes with the first model), "
         "whereas the criterion, one agent per class and Infomap never did. A split class makes two agents receive and rewrite "
-        "the same class, which costs tokens whatever the model does. A zero-call replay separates the two effects: when every "
+        "the same class, which costs tokens whatever the model does. A zero-call replay separates the two effects. When every "
         "agent returns its share of the reference code (so output is fixed), the criterion’s teams still cost a median "
         f"{rep_med:.2f} of the random teams’ tokens on the six replayable tasks, against {mod_med:.2f} with the model. On the two "
         f"largest designs nearly all the saving is structural (alibaba-dms-mcp {big['alibaba-dms-mcp']['replay_G7_over_G4']} "
-        f"replayed against {big['alibaba-dms-mcp']['model_G7_over_G4']} with the model; torchcolor "
+        f"replayed against {big['alibaba-dms-mcp']['model_G7_over_G4']} with the model, and torchcolor "
         f"{big['torchcolor']['replay_G7_over_G4']} against {big['torchcolor']['model_G7_over_G4']}); on the small designs the model "
         f"wrote less output for the criterion’s teams (median output ratio {out_med:.2f}). The confirmatory study therefore "
         "uses a class-atomic random control (Section VIII). Fig. @@F:pareto@@ plots pass rate against tokens.")
@@ -186,9 +186,9 @@ def main() -> None:
         "to class-atomic random splits and to one agent per class. "
         f"{['No', 'One', 'Two', 'Three', 'Four', 'Five'][nF]} of these projects scored zero in every condition and are kept, as "
         f"registered; without them, as the floor rule also requires, the result is unchanged ({q4f['wins']} wins, "
-        f"{q4f['losses']} loss, mean difference {iv(q4f)}; supplementary script, see prereg/deviations.md), and it holds when any "
+        f"{q4f['losses']} loss, mean difference {iv(q4f)}, supplementary script, see prereg/deviations.md), and it holds when any "
         f"single project is left out (smallest lower bound {LOO['min_lower_bound']:.3f}, largest one-sided p "
-        f"{LOO['max_p_one_sided']:.3f}; exploratory). "
+        f"{LOO['max_p_one_sided']:.3f}, exploratory). "
         f"{{i:Splitting when k* > 1 did not pay.}} On the {nT} team projects, the criterion’s team passed fewer tests than one agent "
         f"(mean difference {iv(q2t)}) at a median {q2t['median_token_ratio']:.1f} times its tokens, so the registered condition for "
         "useful splitting was not met. "
@@ -232,15 +232,15 @@ def main() -> None:
         f" {bt['k=1']['integration_share']:.0%}, {bt['k=2-3']['integration_share']:.0%}, "
         f"{bt['k=4-6']['integration_share']:.0%} and {bt['k=7-9']['integration_share']:.0%} of runs in the same bands. Team size "
         "is confounded with project size across projects, so the two largest designs were examined separately. There, large teams "
-        f"were all-or-nothing: of {BIG['runs']} runs with seven to nine agents, whether formed by the criterion, at random or class "
+        f"were all-or-nothing. Of {BIG['runs']} runs with seven to nine agents, whether formed by the criterion, at random or class "
         f"by class, {BIG['zero']} passed no test, while the {BIG['runs'] - BIG['zero']} whose modules fitted together passed "
         f"{BIG['lo']:.0%}–{BIG['hi']:.0%} of the reference tests; the architect’s teams of three to six agents passed 74–86% and "
         "one agent 29% and 64%. The failure is therefore one of coordination rather than capability: the design graph measures "
         "coupling in the design, not the cost of agreeing on interfaces, which grows with every additional owner. The same "
-        f"all-or-nothing pattern explains the run-to-run variation: in {RV['conditions_with_zero_and_nonzero_runs']} of "
+        f"all-or-nothing pattern explains the run-to-run variation. In {RV['conditions_with_zero_and_nonzero_runs']} of "
         f"{RV['conditions_with_repeats']} conditions with distinct repeated runs, one run passed no test and another passed some. "
         f"The optional per-agent penalty would "
-        "not have avoided these teams: in the λ curves computed before Experiment 3 (Section V), k* stays at 8 for both large "
+        "not have avoided these teams. In the λ curves computed before Experiment 3 (Section V), k* stays at 8 for both large "
         f"designs up to λ = 0.3, and for ducopy up to λ = 1. A penalty on head count is therefore not a substitute for a model of "
         "interface coordination.")
     OC = json.loads((ROOT / "results/experiment_3/oracle_coupling.json").read_text())
@@ -279,7 +279,7 @@ def main() -> None:
     MP = {c: statistics.mean(_pr[t][c]["pass"] for t in _pr) for c in ("G2", "G2c", "G7", "G7c")}
     REV["exp4_numbers"] = {"q1": q41["mean_pass_diff"], "t2_diff": t2all["mean_pass_diff"], "t2_ratio": t2all["median_token_ratio"], "n": n4}
     REV["exp4"] = [
-        "The failure analysis of Experiment 3 suggests a remedy: if teams fail because separately written modules do not fit "
+        "The failure analysis of Experiment 3 suggests a remedy. If teams fail because separately written modules do not fit "
         "together, a shared interface fixed before the agents start should help. Experiment 4 tests this. It was registered after "
         "the Experiment 3 results and before any of its own calls (release tag prereg-v1.15), and it does not use the projects "
         "of Experiment 3, from which the idea came. The {i:contract} is built from the design without a model call: for every "
@@ -308,7 +308,7 @@ def main() -> None:
         f"Without the contract, the criterion’s team again tied one agent over the {n4} projects (mean difference {iv(t2all)}, "
         f"inside the margin of ±0.10) at a "
         f"median {t2all['median_token_ratio']:.1f} times the tokens, and on the large fresh designs of pool A at "
-        f"{t2A['median_token_ratio']:.1f} times the tokens ({iv(t2A)}; descriptive, not a registered test). Large teams failed less "
+        f"{t2A['median_token_ratio']:.1f} times the tokens ({iv(t2A)}, descriptive, not a registered test). Large teams failed less "
         f"often than in Experiment 3: {big4['zero_pass_share']:.0%} of runs with seven or more agents passed no test, "
         f"{big4['integration_share']:.0%} by integration. In total {T4['provider_calls']} calls sent "
         f"{T4['input_tokens'] / 1e6:.1f} million input and {T4['output_tokens'] / 1e6:.1f} million output tokens.",
@@ -348,7 +348,7 @@ def main() -> None:
         f"{mn(pl['ci90'][0], 3)} to {mn(pl['ci90'][1], 3)}) at a median {pl['median_token_ratio']:.1f} times the tokens, so the team and "
         "one agent are equivalent within the pre-registered margin of 0.10 and the team is never cheaper. Over all "
         f"{SZ['projects_all']} gpt-6-luna projects, following the rule instead of always using one agent changed the pass rate by "
-        f"{ivs(PO)} at a median {PO['median_token_ratio']:.1f} times the tokens. Design size did not modulate the effect: across "
+        f"{ivs(PO)} at a median {PO['median_token_ratio']:.1f} times the tokens. Design size did not modulate the effect. Across "
         f"the {SZ['projects']} team projects ({SZ['duties_range'][0]} to {SZ['duties_range'][1]} duties) the team’s difference "
         f"from one agent was unrelated to the number of duties (Spearman ρ = {SZ['spearman_duties_vs_G7_minus_G2'][0]:.2f}, "
         f"p = {SZ['spearman_duties_vs_G7_minus_G2'][1]:.2f}), and so was the single agent’s pass rate over all "
@@ -394,7 +394,7 @@ def main() -> None:
     REV["detector"] = (
         "{i:Does the rule add anything over simple size rules?} An external pre-submission review asked whether the rule "
         "separates projects that need a team from projects that do not, beyond what design size or the default of one agent "
-        "already gives. This check was not registered and uses only saved results (scripts/detector_baselines.py; one row per "
+        "already gives. This check was not registered and uses only saved results (scripts/detector_baselines.py, with one row per "
         "project in results/synthesis/project_table.csv). It compares one agent with the same comparator, the two-agent cut "
         "of the criterion’s hierarchy, in both strata of Experiment 3: Hp in the single-agent stratum and the criterion’s own "
         f"team for the {tm['projects']} team projects with k* = 2. The other {len(BM['missing_k2'])} team projects (k* = 6, 8 "
@@ -452,13 +452,13 @@ def main() -> None:
         "projects splitting did not pay. "
         "Third, very large teams can fail badly. With the first model, one agent per class passed nothing on 7 of 9 projects, but "
         "this did not recur with the second model, and team size is confounded with project size. Correctness differences could not be "
-        "established in either direction: with 4 non-tied projects even 4 wins of 4 would give p = 0.0625, the intervals are wide, "
+        "established in either direction. With 4 non-tied projects even 4 wins of 4 would give p = 0.0625, the intervals are wide, "
         f"and {len(dd['projects_zero_in_all_conditions'])} of 9 and {len(dn['projects_zero_in_all_conditions'])} of 8 projects "
         "scored zero in every condition.")
     REV["conclusion"] = (
         "Before coordinating LLM coding agents, a developer must decide whether to split the work at all. This article tested "
         "whether a UML class diagram can make that decision. A deterministic rule on the design’s duty graph, which needs no "
-        "model call, was right when it said one agent: splitting such designs cost both correctness and tokens. But one agent was "
+        "model call, was right when it said one agent. Splitting such designs cost both correctness and tokens. But one agent was "
         "also as good where it recommended a team, and the teams it recommended never reliably beat one agent with any of four "
         "models, so as a policy it was no better than always using one agent. A post hoc check found no better prediction of "
         "where splitting pays than simple size rules give, so the rule’s added predictive value remains unestablished, and the coupling that a class diagram records did not capture the cost of coordinating agents. For "
