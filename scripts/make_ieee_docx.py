@@ -34,7 +34,7 @@ from plain_style import plain  # noqa: E402
 REFS = {
  "hong2024metagpt": 'S. Hong {i:et al.}, “MetaGPT: Meta programming for a multi-agent collaborative framework,” in {i:Proc. Int. Conf. Learn. Represent. (ICLR)}, 2024.',
  "qian2024chatdev": 'C. Qian {i:et al.}, “ChatDev: Communicative agents for software development,” in {i:Proc. 62nd Annu. Meeting Assoc. Comput. Linguistics (ACL)}, 2024, pp. 15174–15186, doi: 10.18653/v1/2024.acl-long.810.',
- "wu2023autogen": 'Q. Wu {i:et al.}, “AutoGen: Enabling next-gen LLM applications via multi-agent conversation,” in {i:Proc. 1st Conf. Lang. Model. (COLM)}, 2024, doi: 10.52202/087200-0266.',
+ "wu2023autogen": 'Q. Wu {i:et al.}, “AutoGen: Enabling next-gen LLM applications via multi-agent conversations,” in {i:Proc. 1st Conf. Lang. Model. (COLM)}, 2024, pp. 6490–6535, doi: 10.52202/087200-0266.',
  "ke2025maszero": 'Z. Ke {i:et al.}, “MAS-Zero: Designing multi-agent systems with zero supervision,” presented at the {i:NeurIPS Workshop Scaling Environments for Agents}, 2025, {i:arXiv:2505.14996}.',
  "hu2025adas": 'S. Hu, C. Lu, and J. Clune, “Automated design of agentic systems,” in {i:Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025.',
  "zhang2025aflow": 'J. Zhang {i:et al.}, “AFlow: Automating agentic workflow generation,” in {i:Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025.',
@@ -44,7 +44,7 @@ REFS = {
  "bertalanic2026ringelmann": 'B. Bertalanič and C. Fortuna, “The Ringelmann effect in multi-agent LLM systems: A scaling law for effective team size,” in {i:Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2026, {i:arXiv:2606.02646}.',
  "zhang2026rethinking": 'J. Zhang {i:et al.}, “Rethinking the evaluation of efficiency methods for multi-agent systems,” in {i:Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)}, 2026, doi: 10.18653/v1/2026.emnlp-main.798.',
  "jwalapuram2026illusion": 'P. Jwalapuram {i:et al.}, “The illusion of multi-agent advantage,” in {i:Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2026, {i:arXiv:2606.13003}.',
- "cemri2025why": 'M. Cemri {i:et al.}, “Why do multi-agent LLM systems fail?” in {i:Proc. Adv. Neural Inf. Process. Syst. (NeurIPS) Datasets Benchmarks Track}, 2025, doi: 10.52202/085713-4082.',
+ "cemri2025why": 'M. Cemri {i:et al.}, “Why do multi-agent LLM systems fail?” in {i:Proc. Adv. Neural Inf. Process. Syst. (NeurIPS) Datasets Benchmarks Track}, vol. 38, 2025, pp. 135676–135729, doi: 10.52202/085713-4082.',
  "parnas1972criteria": 'D. L. Parnas, “On the criteria to be used in decomposing systems into modules,” {i:Commun. ACM}, vol. 15, no. 12, pp. 1053–1058, Dec. 1972, doi: 10.1145/361598.361623.',
  "chidamber1994metrics": 'S. R. Chidamber and C. F. Kemerer, “A metrics suite for object oriented design,” {i:IEEE Trans. Softw. Eng.}, vol. 20, no. 6, pp. 476–493, Jun. 1994, doi: 10.1109/32.295895.',
  "conway1968committees": 'M. E. Conway, “How do committees invent?” {i:Datamation}, vol. 14, no. 4, pp. 28–31, Apr. 1968.',
