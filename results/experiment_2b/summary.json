@@ -36,16 +36,6 @@
     "verdict": "not supported"
   },
   "H1_secondary": {
-    "G7_vs_G2": {
-      "n_tasks": 8,
-      "n_nonzero": 1,
-      "wins": 0,
-      "losses": 1,
-      "ties": 7,
-      "mean_diff": -0.025,
-      "p": 1.0,
-      "p_holm": 1.0
-    },
     "G7_vs_GC": {
       "n_tasks": 8,
       "n_nonzero": 1,
@@ -66,6 +56,15 @@
       "p": 0.5,
       "p_holm": 1.0
     }
+  },
+  "exploratory_G7_vs_G2": {
+    "n_tasks": 8,
+    "n_nonzero": 1,
+    "wins": 0,
+    "losses": 1,
+    "ties": 7,
+    "mean_diff": -0.025,
+    "p": 1.0
   },
   "H2_cost": {
     "median_ratio_G7_over_G4": 0.5915,

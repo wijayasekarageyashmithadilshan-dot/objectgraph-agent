@@ -1,0 +1,86 @@
+experiment,project,status,reason,plan_tag,model,provider,runs,conditions,failed_runs,budget_stops
+1 and 1b (pilot),python/stocktrends,analysed,,prereg-v1.2,alibaba/qwen3-coder-30b-a3b,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+1 and 1b (pilot),python/TextCNN,excluded,reference code passes only 5 of 13 tests in the scorer check,,,,,,,
+1 and 1b (pilot),python/lice,analysed,,prereg-v1.2,alibaba/qwen3-coder-30b-a3b,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+1 and 1b (pilot),cpp/xlsx2csv,excluded,C++ project registered but never run,,,,,,,
+1 and 1b (pilot),java/idcenter,excluded,Java project registered but never run,,,,,,,
+1 and 1b (pilot),python/geotext,analysed,,prereg-v1.3,alibaba/qwen3-coder-30b-a3b,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+1 and 1b (pilot),python/particle-swarm-optimization,analysed,,prereg-v1.3,alibaba/qwen3-coder-30b-a3b,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level1/AasaiAlangaram__PySecOC,excluded,benchmark ships no tests,,,,,,,
+2,level1/tcsenpai__sigmon,excluded,benchmark ships no tests,,,,,,,
+2,level1/salvozappa_gattino,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level1/tsensei_Semantic-Markdown-Parser,excluded,reference code passes no test in its environment,,,,,,,
+2,level1/draeician_crules,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level2/aliyun_alibabacloud-dms-mcp-server,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level2/pab1it0_adx-mcp-server,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level2/rileydakota_crx-analyzer,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level2/antoine311200_torchcolor,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level2/FreddyRodgers_emojichef,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level2/phihung_fh_utils,excluded,reference code passes no test in its environment,,,,,,,
+2,level3/Camera,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level3/Reconnaissance,analysed,,prereg-v1.9,deepseek/deepseek-v4.1-flash-1017,vercel,15,G2x3 G4x3 G6x3 G7x3 GCx3,0,0
+2,level3/symeval,excluded,reference code passes no test in its environment,,,,,,,
+2,level4/integral-business-intelligence_chroma-auditor,excluded,reference code passes no test in its environment,,,,,,,
+2,level4/Crypt-Guard_CryptGuard,excluded,reference code passes no test in its environment,,,,,,,
+2,level4/simons-freedom_X-monitor,excluded,reference code passes no test in its environment,,,,,,,
+2b,level1/salvozappa_gattino,analysed,,prereg-v1.11,nvidia/nemotron-3-ultra-550b-a55b,nvidia,5,G2x1 G4x1 G6x1 G7x1 GCx1,0,0
+2b,level1/draeician_crules,analysed,,prereg-v1.11,nvidia/nemotron-3-ultra-550b-a55b,nvidia,5,G2x1 G4x1 G6x1 G7x1 GCx1,0,0
+2b,level2/aliyun_alibabacloud-dms-mcp-server,analysed,,prereg-v1.11,nvidia/nemotron-3-ultra-550b-a55b,nvidia,5,G2x1 G4x1 G6x1 G7x1 GCx1,0,0
+2b,level2/pab1it0_adx-mcp-server,analysed,,prereg-v1.11,nvidia/nemotron-3-ultra-550b-a55b,nvidia,5,G2x1 G4x1 G6x1 G7x1 GCx1,0,0
+2b,level2/rileydakota_crx-analyzer,analysed,,prereg-v1.11,nvidia/nemotron-3-ultra-550b-a55b,nvidia,5,G2x1 G4x1 G6x1 G7x1 GCx1,0,0
+2b,level2/antoine311200_torchcolor,analysed,,prereg-v1.11,nvidia/nemotron-3-ultra-550b-a55b,nvidia,5,G2x1 G4x1 G6x1 G7x1 GCx1,0,0
+2b,level2/FreddyRodgers_emojichef,analysed,,prereg-v1.11,nvidia/nemotron-3-ultra-550b-a55b,nvidia,5,G2x1 G4x1 G6x1 G7x1 GCx1,0,0
+2b,level3/Camera,excluded,reference code passes no test in its environment,,,,,,,
+2b,level3/Reconnaissance,analysed,,prereg-v1.11,nvidia/nemotron-3-ultra-550b-a55b,nvidia,5,G2x1 G4x1 G6x1 G7x1 GCx1,0,0
+3,level1/maximalmaxx_clipboardy,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level3/dbfriend,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level2/cbornet_blockbuster,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level3/langchain_mcp_tools,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level1/joseph-crowley_directory-to-markdown,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level2/AlienMajik_SnoopR,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level3/gpubench,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level2/The-Swarm-Corporation_swarm-shield,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level3/muhammadibrahim,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level1/avict18_speedtester,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level2/semgrep_mcp,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level3/geeknik_jwt-scanner,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level1/leronru_InfiNet,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level3/nsm_port_scanner,analysed,,prereg-v1.14,gpt-6-luna,azure,15,G2x3 G4ax3 G8x3 GCx3 Hpx3,0,0
+3,level3/xqtr_feedln,analysed,,prereg-v1.14,gpt-6-luna,azure,21,G2x3 G4x3 G4ax3 G7x3 G8x3 Hmx3 Hpx3,0,0
+3,level1/KOSASIH_celestrion-nexus-core,analysed,,prereg-v1.14,gpt-6-luna,azure,21,G2x3 G4x3 G4ax3 G7x3 G8x3 Hmx3 Hpx3,0,0
+3,level3/ArborParser,analysed,,prereg-v1.14,gpt-6-luna,azure,21,G2x3 G4x3 G4ax3 G7x3 G8x3 Hmx3 Hpx3,0,0
+3,level3/Sikerdebaard_ducopy,analysed,,prereg-v1.14,gpt-6-luna,azure,21,G2x3 G4x3 G4ax3 G7x3 G8x3 Hmx3 Hpx3,0,0
+3,level1/tsensei_Semantic-Markdown-Parser,analysed,,prereg-v1.14,gpt-6-luna,azure,21,G2x3 G4x3 G4ax3 G7x3 G8x3 Hmx3 Hpx3,0,0
+3,level3/symeval,analysed,,prereg-v1.14,gpt-6-luna,azure,21,G2x3 G4x3 G4ax3 G7x3 G8x3 Hmx3 Hpx3,0,0
+3,level2/maximecharriere_GarminExercisesCollector,excluded,reference code passes no test in its environment,,,,,,,
+3,level1/rpfilomeno_crystalwire,excluded,reference code passes no test in its environment,,,,,,,
+3,level1/mahmudnibir__HiddenMessage,excluded,benchmark ships no tests,,,,,,,
+3,level1/KellerJordan_Muon,excluded,benchmark ships no tests,,,,,,,
+3,level2/phihung_fh_utils,excluded,reference code passes no test in its environment,,,,,,,
+3,level4/integral-business-intelligence_chroma-auditor,excluded,reference code passes no test in its environment,,,,,,,
+3,level1/AasaiAlangaram__PySecOC,excluded,benchmark ships no tests,,,,,,,
+3,level3/Ai-Terminal-X,excluded,reference code passes no test in its environment,,,,,,,
+3,level4/Crypt-Guard_CryptGuard,excluded,reference code passes no test in its environment,,,,,,,
+3,level4/simons-freedom_X-monitor,excluded,reference code passes no test in its environment,,,,,,,
+3,level1/tcsenpai__sigmon,excluded,benchmark ships no tests,,,,,,,
+3,level1/draeician_crules,development gate only,never pooled,,,,,,,
+3,level2/rileydakota_crx-analyzer,development gate only,never pooled,,,,,,,
+4,level1/KOSASIH_SpaceXplore-Core,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level2/RafaelWO_pirel,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level2/djetelina_tofuref,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level3/AI-Games-Hex,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level3/ManagementSystem,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level4/eqld_nlsh,analysed,,prereg-v1.15,gpt-6-luna,azure,11,G2x2 G2cx3 G7x3 G7cx3,1,0
+4,level4/yuvrajsinh5252_leetcode-cli,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level1/draeician_crules,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level1/salvozappa_gattino,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level2/pab1it0_adx-mcp-server,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level2/aliyun_alibabacloud-dms-mcp-server,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level2/rileydakota_crx-analyzer,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level2/FreddyRodgers_emojichef,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level2/antoine311200_torchcolor,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level3/Reconnaissance,analysed,,prereg-v1.15,gpt-6-luna,azure,12,G2x3 G2cx3 G7x3 G7cx3,0,0
+4,level3/auto-trading-system,excluded,reference code passes no test in its environment,,,,,,,
+4,level4/PandaDoc_migration-lint,excluded,reference code passes no test in its environment,,,,,,,
+4,level4/wtbates99_opencv2-posture-corrector,excluded,reference code passes no test in its environment,,,,,,,
+4,level3/Camera,excluded,reference code passes no test in its environment,,,,,,,

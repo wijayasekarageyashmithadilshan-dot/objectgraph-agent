@@ -60,6 +60,15 @@
       "p_holm": 0.75
     }
   },
+  "exploratory_G7_vs_G2": {
+    "n_tasks": 9,
+    "n_nonzero": 5,
+    "wins": 3,
+    "losses": 2,
+    "ties": 4,
+    "mean_diff": 0.0345,
+    "p": 0.625
+  },
   "H2_cost": {
     "median_ratio_G7_over_G4": 0.7274,
     "verdict": "supported"

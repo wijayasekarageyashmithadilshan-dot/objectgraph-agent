@@ -15,9 +15,9 @@ Usable tasks: 8; tasks with any condition above 0: 4.
 
 H1 primary (G7 > G4): {'n_tasks': 8, 'n_nonzero': 2, 'wins': 0, 'losses': 2, 'ties': 6, 'mean_diff': -0.0533, 'p': 1.0, 'verdict': 'not supported'}
 
-G7_vs_G2: {'n_tasks': 8, 'n_nonzero': 1, 'wins': 0, 'losses': 1, 'ties': 7, 'mean_diff': -0.025, 'p': 1.0, 'p_holm': 1.0}
 G7_vs_GC: {'n_tasks': 8, 'n_nonzero': 1, 'wins': 0, 'losses': 1, 'ties': 7, 'mean_diff': -0.025, 'p': 1.0, 'p_holm': 1.0}
 G7_vs_G6: {'n_tasks': 8, 'n_nonzero': 2, 'wins': 0, 'losses': 2, 'ties': 6, 'mean_diff': -0.0433, 'p': 0.5, 'p_holm': 1.0}
+Exploratory, not registered, unadjusted: G7_vs_G2: {'n_tasks': 8, 'n_nonzero': 1, 'wins': 0, 'losses': 1, 'ties': 7, 'mean_diff': -0.025, 'p': 1.0}
 
 H2 cost: {'median_ratio_G7_over_G4': 0.5915, 'verdict': 'supported'}
 

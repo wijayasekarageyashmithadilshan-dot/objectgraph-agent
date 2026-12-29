@@ -1,0 +1,107 @@
+[
+  {
+    "experiment": "1 and 1b (pilot)",
+    "registered": 7,
+    "analysed": 4,
+    "excluded": 3,
+    "development_only": 0,
+    "exclusion_reasons": {
+      "reference code passes only 5 of 13 tests in the scorer check": 1,
+      "C++ project registered but never run": 1,
+      "Java project registered but never run": 1
+    },
+    "plan_tags": [
+      "prereg-v1.2",
+      "prereg-v1.3"
+    ],
+    "model": "alibaba/qwen3-coder-30b-a3b",
+    "provider": "vercel",
+    "settings": "temperature 0.0, 8,000 output tokens per call",
+    "runs": 60,
+    "failed_runs": 0,
+    "budget_stops": 0,
+    "note": "C++ and Java pilot projects were registered but never run; decision stayed provisional"
+  },
+  {
+    "experiment": "2",
+    "registered": 17,
+    "analysed": 9,
+    "excluded": 8,
+    "development_only": 0,
+    "exclusion_reasons": {
+      "benchmark ships no tests": 2,
+      "reference code passes no test in its environment": 6
+    },
+    "plan_tags": [
+      "prereg-v1.9"
+    ],
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "vercel",
+    "settings": "temperature 0.0, 8,000 output tokens per call",
+    "runs": 135,
+    "failed_runs": 0,
+    "budget_stops": 0,
+    "note": ""
+  },
+  {
+    "experiment": "2b",
+    "registered": 9,
+    "analysed": 8,
+    "excluded": 1,
+    "development_only": 0,
+    "exclusion_reasons": {
+      "reference code passes no test in its environment": 1
+    },
+    "plan_tags": [
+      "prereg-v1.11"
+    ],
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "provider": "nvidia",
+    "settings": "temperature 0.0, 8,000 output tokens per call",
+    "runs": 40,
+    "failed_runs": 0,
+    "budget_stops": 0,
+    "note": "7 runs re-scored from saved replies after a parser fix (rescore_log.json)"
+  },
+  {
+    "experiment": "3",
+    "registered": 31,
+    "analysed": 20,
+    "excluded": 11,
+    "development_only": 2,
+    "exclusion_reasons": {
+      "reference code passes no test in its environment": 7,
+      "benchmark ships no tests": 4
+    },
+    "plan_tags": [
+      "prereg-v1.14"
+    ],
+    "model": "gpt-6-luna",
+    "provider": "azure",
+    "settings": "reasoning low, temperature 0.0, 16,000 output tokens per call",
+    "runs": 336,
+    "failed_runs": 0,
+    "budget_stops": 0,
+    "note": "candidates screened in order until 14 single and all 6 eligible team projects were found; 3 later candidates never checked"
+  },
+  {
+    "experiment": "4",
+    "registered": 19,
+    "analysed": 15,
+    "excluded": 4,
+    "development_only": 0,
+    "exclusion_reasons": {
+      "reference code passes no test in its environment": 4
+    },
+    "plan_tags": [
+      "prereg-v1.15"
+    ],
+    "model": "gpt-6-luna",
+    "provider": "azure",
+    "settings": "reasoning low, temperature 0.0, 16,000 output tokens per call",
+    "runs": 179,
+    "failed_runs": 1,
+    "budget_stops": 0,
+    "note": "19 eligible; 4 excluded before any call; 15 analysed (pool A 7, pool B 8); one G2 run of level4/eqld_nlsh failed on a provider rate limit after 5 retries and is missing"
+  }
+]

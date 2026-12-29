@@ -1,0 +1,246 @@
+{
+  "note": "exploratory, post hoc (v1.27); not registered",
+  "duty_count_mismatches": [],
+  "A_projects": 35,
+  "B_matched_one_vs_two": {
+    "single (k* = 1)": {
+      "projects": 14,
+      "mean_G2_minus_k2": 0.1364,
+      "ci90": [
+        0.0415,
+        0.2532
+      ],
+      "G2_better": 9,
+      "ties": 4,
+      "k2_better": 1,
+      "G2_fewer_tokens": 14
+    },
+    "team, k* = 2": {
+      "projects": 3,
+      "mean_G2_minus_k2": 0.0512,
+      "ci90": [
+        -0.0808,
+        0.1832
+      ],
+      "G2_better": 1,
+      "ties": 1,
+      "k2_better": 1,
+      "G2_fewer_tokens": 3
+    },
+    "all matched": {
+      "projects": 17,
+      "mean_G2_minus_k2": 0.1214,
+      "ci90": [
+        0.0369,
+        0.2234
+      ],
+      "G2_better": 10,
+      "ties": 5,
+      "k2_better": 2,
+      "G2_fewer_tokens": 17
+    },
+    "contrast_single_minus_team": {
+      "value": 0.0852,
+      "ci90": [
+        -0.1079,
+        0.2734
+      ]
+    },
+    "missing_k2": [
+      "level1/KOSASIH_celestrion-nexus-core",
+      "level3/ArborParser",
+      "level3/Sikerdebaard_ducopy"
+    ]
+  },
+  "C_no_split_label": {
+    "projects": 17,
+    "label_one_enough": 16,
+    "rules": {
+      "always one agent": {
+        "accuracy": 0.9412,
+        "accuracy_ci90": [
+          0.8235,
+          1.0
+        ],
+        "says_one_agent": 17,
+        "precision_one_agent": 0.9412,
+        "says_split": 0,
+        "split_was_needed": 0
+      },
+      "graph rule (k* = 1)": {
+        "accuracy": 0.8824,
+        "accuracy_ci90": [
+          0.7647,
+          1.0
+        ],
+        "says_one_agent": 14,
+        "precision_one_agent": 1,
+        "says_split": 3,
+        "split_was_needed": 1
+      },
+      "files <= t (LOO)": {
+        "accuracy": 1.0,
+        "accuracy_ci90": [
+          1.0,
+          1.0
+        ],
+        "says_one_agent": 16,
+        "precision_one_agent": 1,
+        "says_split": 1,
+        "split_was_needed": 1
+      },
+      "classes <= t (LOO)": {
+        "accuracy": 0.9412,
+        "accuracy_ci90": [
+          0.8235,
+          1.0
+        ],
+        "says_one_agent": 17,
+        "precision_one_agent": 0.9412,
+        "says_split": 0,
+        "split_was_needed": 0
+      },
+      "module_functions <= t (LOO)": {
+        "accuracy": 0.8824,
+        "accuracy_ci90": [
+          0.7647,
+          1.0
+        ],
+        "says_one_agent": 16,
+        "precision_one_agent": 0.9375,
+        "says_split": 1,
+        "split_was_needed": 0
+      },
+      "duties <= t (LOO)": {
+        "accuracy": 0.8824,
+        "accuracy_ci90": [
+          0.7647,
+          1.0
+        ],
+        "says_one_agent": 16,
+        "precision_one_agent": 0.9375,
+        "says_split": 1,
+        "split_was_needed": 0
+      },
+      "edges <= t (LOO)": {
+        "accuracy": 0.8824,
+        "accuracy_ci90": [
+          0.7647,
+          1.0
+        ],
+        "says_one_agent": 16,
+        "precision_one_agent": 0.9375,
+        "says_split": 1,
+        "split_was_needed": 0
+      },
+      "components <= t (LOO)": {
+        "accuracy": 0.8235,
+        "accuracy_ci90": [
+          0.6471,
+          0.9412
+        ],
+        "says_one_agent": 15,
+        "precision_one_agent": 0.9333,
+        "says_split": 2,
+        "split_was_needed": 0
+      }
+    }
+  },
+  "D_policy_value": {
+    "projects": 35,
+    "policies": {
+      "always one agent": {
+        "mean_pass": 0.3048,
+        "minus_always_one": 0.0,
+        "minus_always_one_ci90": [
+          0.0,
+          0.0
+        ],
+        "chose_one_agent": 35,
+        "mean_tokens": 7750
+      },
+      "graph rule (k* = 1 -> one agent)": {
+        "mean_pass": 0.2802,
+        "minus_always_one": -0.0246,
+        "minus_always_one_ci90": [
+          -0.0599,
+          0.0086
+        ],
+        "chose_one_agent": 14,
+        "mean_tokens": 25609
+      },
+      "files <= t (LOO)": {
+        "mean_pass": 0.3166,
+        "minus_always_one": 0.0118,
+        "minus_always_one_ci90": [
+          -0.0025,
+          0.0282
+        ],
+        "chose_one_agent": 31,
+        "mean_tokens": 15294
+      },
+      "classes <= t (LOO)": {
+        "mean_pass": 0.2932,
+        "minus_always_one": -0.0116,
+        "minus_always_one_ci90": [
+          -0.0349,
+          0.0
+        ],
+        "chose_one_agent": 34,
+        "mean_tokens": 9295
+      },
+      "module_functions <= t (LOO)": {
+        "mean_pass": 0.3094,
+        "minus_always_one": 0.0046,
+        "minus_always_one_ci90": [
+          -0.0123,
+          0.0214
+        ],
+        "chose_one_agent": 31,
+        "mean_tokens": 13678
+      },
+      "duties <= t (LOO)": {
+        "mean_pass": 0.3039,
+        "minus_always_one": -0.0009,
+        "minus_always_one_ci90": [
+          -0.0242,
+          0.0205
+        ],
+        "chose_one_agent": 31,
+        "mean_tokens": 15098
+      },
+      "edges <= t (LOO)": {
+        "mean_pass": 0.2932,
+        "minus_always_one": -0.0116,
+        "minus_always_one_ci90": [
+          -0.0349,
+          0.0
+        ],
+        "chose_one_agent": 34,
+        "mean_tokens": 9295
+      },
+      "components <= t (LOO)": {
+        "mean_pass": 0.3177,
+        "minus_always_one": 0.0129,
+        "minus_always_one_ci90": [
+          -0.0005,
+          0.0292
+        ],
+        "chose_one_agent": 30,
+        "mean_tokens": 16517
+      }
+    },
+    "oracle_best_of_two (descriptive)": {
+      "mean_pass": 0.3283,
+      "projects_where_G7_beat_G2": 8
+    },
+    "spearman_feature_vs_team_minus_one": {
+      "files": 0.208,
+      "classes": 0.05,
+      "module_functions": -0.027,
+      "duties": 0.03,
+      "edges": -0.109,
+      "components": 0.149
+    }
+  }
+}

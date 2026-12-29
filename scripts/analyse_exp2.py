@@ -79,11 +79,14 @@ def main() -> None:
         h1 = test(col("G7"), col("G4"), "greater")
         h1["verdict"] = "supported" if h1["p"] < 0.05 else "not supported"
         out["H1_primary"] = h1
-    sec = {f"G7_vs_{c}": test(col("G7"), col(c), "two-sided") for c in conds if c not in ("G7", "G4")}
+    # Registered secondary family (plan v1.9): G7 vs GC and G7 vs G6, Holm over these two only.
+    sec = {f"G7_vs_{c}": test(col("G7"), col(c), "two-sided") for c in ("GC", "G6") if c in conds}
     adj = holm({k: v["p"] for k, v in sec.items()})
     for k in sec:
         sec[k]["p_holm"] = round(adj[k], 6)
     out["H1_secondary"] = sec
+    if "G2" in conds:   # not registered for Experiment 2: reported unadjusted and outside the Holm family
+        out["exploratory_G7_vs_G2"] = test(col("G7"), col("G2"), "two-sided")
     ratios = [tasks[t]["G7"]["tokens"] / tasks[t]["G4"]["tokens"] for t in usable if tasks[t]["G4"]["tokens"] > 0]
     med = float(np.median(ratios)) if ratios else None
     out["H2_cost"] = {"median_ratio_G7_over_G4": round(med, 4) if med else None,
@@ -98,7 +101,9 @@ def main() -> None:
         md.append(f"| {t.split('/', 1)[1]} | " + " | ".join(
             f"{tasks[t][c]['pass']:.2f} ({tasks[t][c]['k']})" for c in conds) + " |")
     md += ["", f"H1 primary (G7 > G4): {out['H1_primary']}", "",
-           *[f"{k}: {v}" for k, v in sec.items()], "", f"H2 cost: {out['H2_cost']}"]
+           *[f"{k}: {v}" for k, v in sec.items()],
+           *([f"Exploratory, not registered, unadjusted: G7_vs_G2: {out['exploratory_G7_vs_G2']}"]
+             if "exploratory_G7_vs_G2" in out else []), "", f"H2 cost: {out['H2_cost']}"]
     if out["unusable"]:
         md += ["", "Unusable tasks: " + "; ".join(f"{t} ({r[:80]})" for t, r in out["unusable"].items())]
     (res / "summary.md").write_text("\n".join(md) + "\n")

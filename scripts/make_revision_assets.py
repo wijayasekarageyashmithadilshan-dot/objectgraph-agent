@@ -373,6 +373,44 @@ def main() -> None:
         "from an unusually weak single agent. The figures are not directly comparable: the models "
         "differ, this study used only the projects whose reference code passed its tests here, and its pass rate divides by "
         "the tests the reference code passes rather than by all tests.")
+    DB = json.loads((ROOT / "results/synthesis/detector_baselines.json").read_text())
+    BM, CL, DP = DB["B_matched_one_vs_two"], DB["C_no_split_label"], DB["D_policy_value"]
+    def ci90s(v, d=2):
+        z = [0.0 if abs(x) < 0.5 * 10 ** -d else x for x in v]
+        return f"[{mn(z[0], d)}, {mn(z[1], d)}]"
+    nice = {"always one agent": "Always one agent", "graph rule (k* = 1)": "Graph rule (k* = 1)",
+            "graph rule (k* = 1 -> one agent)": "Graph rule (k* = 1)", "files <= t (LOO)": "Files ≤ t",
+            "classes <= t (LOO)": "Classes ≤ t", "module_functions <= t (LOO)": "Module functions ≤ t",
+            "duties <= t (LOO)": "Duties ≤ t", "edges <= t (LOO)": "Dependency edges ≤ t",
+            "components <= t (LOO)": "Components ≤ t"}
+    rows = []
+    for (cn, cv), (pn, pv) in zip(CL["rules"].items(), DP["policies"].items()):
+        rows.append([nice[cn], f"{cv['says_one_agent']}/{CL['projects']}", f"{cv['accuracy']:.2f} {ci90s(cv['accuracy_ci90'])}",
+                     f"{pv['chose_one_agent']}/{DP['projects']}",
+                     "0 (reference)" if cn == "always one agent" else f"{mn(pv['minus_always_one'], 3)} {ci90s(pv['minus_always_one_ci90'], 3)}"])
+    REV["detector_rows"] = rows
+    sg, tm, ct = BM["single (k* = 1)"], BM["team, k* = 2"], BM["contrast_single_minus_team"]
+    acc = CL["rules"]
+    REV["detector"] = (
+        "{i:Does the rule add anything over simple size rules?} An external pre-submission review asked whether the rule "
+        "separates projects that need a team from projects that do not, beyond what design size or the default of one agent "
+        "already gives. This check was not registered and uses only saved results (scripts/detector_baselines.py; one row per "
+        "project in results/synthesis/project_table.csv). It compares one agent with the same comparator, the two-agent cut "
+        "of the criterion’s hierarchy, in both strata of Experiment 3: Hp in the single-agent stratum and the criterion’s own "
+        f"team for the {tm['projects']} team projects with k* = 2. The other {len(BM['missing_k2'])} team projects (k* = 6, 8 "
+        "and 8) have no two-agent run and are not substituted. One agent passed more tests than the two-agent cut by "
+        f"{mn(sg['mean_G2_minus_k2'], 2)} {ci90s(sg['ci90'])} where k* = 1 and by {mn(tm['mean_G2_minus_k2'], 2)} {ci90s(tm['ci90'])} "
+        f"where k* = 2, a contrast of {mn(ct['value'], 2)} {ci90s(ct['ci90'])}, and it used fewer tokens in all "
+        f"{BM['all matched']['projects']} projects. With the registered margin of 0.10 as the label (one agent is enough "
+        f"when it is at most 0.10 below the split), one agent was enough in {CL['label_one_enough']} of {CL['projects']} "
+        "projects. Table @@T:detector@@ compares rules that predict this label, each size threshold chosen by "
+        "leave-one-project-out so that no project is scored by a threshold fitted to it. Always using one agent was right in "
+        f"{acc['always one agent']['accuracy']:.2f} of the projects and the graph rule in "
+        f"{acc['graph rule (k* = 1)']['accuracy']:.2f}; with a single project that needed a split, no rule can be shown to "
+        "beat the default, and a file-count threshold that happened to isolate it is not evidence of a usable predictor. As "
+        "a policy over all 35 gpt-6-luna projects, no rule differed from always using one agent by more than about 0.03 in "
+        "either direction, and the graph rule was the furthest below it. Within these designs, the graph criterion therefore has no "
+        "demonstrated predictive value beyond always using one agent or a simple size rule.")
     REV["synth_caption"] = (
         "Criterion team (G7) minus one agent (G2) in every experiment that ran both: mean difference in the share of reference "
         "tests passed with 90% project-bootstrap interval, model and number of projects. The diamond pools the 21 distinct "
@@ -382,7 +420,8 @@ def main() -> None:
         "{i:RQ1, when one agent is enough.} In this study, always. When the rule says one agent, the registered test confirms "
         "it, and the result holds when any single project is left out. But one agent was also at least as good where the rule "
         "recommends a team, so the registered comparison of the rule’s policy with always using one agent was not supported "
-        "(Section VIII-B), and design size did not modulate the effect (Section X-A). The class diagram therefore did not "
+        "(Section VIII-B), design size did not modulate the effect, and neither the rule nor simple size rules predicted where "
+        "a split pays better than the default of one agent (Section X-A, Table @@T:detector@@). The class diagram therefore did not "
         "separate projects that need a team from projects that do not, and within the designs studied none needed one. This "
         "agrees with peer-reviewed reports that generated multi-agent systems often trail a single agent at higher cost "
         "{cite:jwalapuram2026illusion} and that many efficiency gains appear where a single agent already does well "
@@ -419,9 +458,10 @@ def main() -> None:
     REV["conclusion"] = (
         "Before coordinating LLM coding agents, a developer must decide whether to split the work at all. This article tested "
         "whether a UML class diagram can make that decision. A deterministic rule on the design’s duty graph, which needs no "
-        "model call, is reliable when it says one agent: splitting such designs cost both correctness and tokens. But the teams "
-        "it recommends never reliably beat one agent with any of four models, so as a policy it was no better than always using one "
-        "agent, and the coupling that a class diagram records did not capture the cost of coordinating agents. For "
+        "model call, was right when it said one agent: splitting such designs cost both correctness and tokens. But one agent was "
+        "also as good where it recommended a team, and the teams it recommended never reliably beat one agent with any of four "
+        "models, so as a policy it was no better than always using one agent. A post hoc check found no better prediction of "
+        "where splitting pays than simple size rules give, so the rule’s added predictive value remains unestablished, and the coupling that a class diagram records did not capture the cost of coordinating agents. For "
         "practitioners, the evidence supports one agent as the default for designs of this size, with a team considered only "
         "when one agent demonstrably runs out of capacity. For researchers, any method that sizes agent teams should be compared "
         "with a single agent and with the policy of always using one, and the released pre-registrations, cached responses and "
@@ -432,16 +472,16 @@ def main() -> None:
         "a single agent is often enough. This article asks whether the design of a program can tell, before any code is "
         "written, whether to split the work among agents and how. ObjectGraph-Agent reads a Unified Modeling Language (UML) "
         "class diagram, builds a graph of the design’s duties and cuts it at the size that maximizes modularization quality, "
-        "which may be a single agent. The rule needs no model call and runs in under a second. We tested it on public "
-        "benchmarks in five pre-registered experiments with four LLMs. When the rule chose one agent, it was right: on "
-        f"{q4['wins']} of {nS} fresh projects, one agent passed more tests than a two-agent split. When it chose a team, the "
+        "which may be a single agent. The rule needs no model call. We tested it on public "
+        "benchmarks in five pre-registered experiments with four LLMs. When the rule chose one agent, one agent passed more "
+        f"tests than a two-agent split on {q4['wins']} of {nS} fresh projects. When it chose a team, the "
         "team never reliably beat one agent and used about "
-        f"{pl['median_token_ratio']:.1f} times as many tokens. As a policy, the rule was therefore no better than always "
-        "using one agent. Large teams failed mainly because modules written by different agents did not fit together, and "
+        f"{pl['median_token_ratio']:.1f} times as many tokens. As a policy, the rule was no better than always using one "
+        "agent, and it did not predict where splitting pays better than simple size rules. Large teams failed mainly because modules written by different agents did not fit together, and "
         "a shared interface given to all agents did not fix this. The main contribution is this pre-registered evidence "
         "that, for current coding agents, splitting a program by its design does not pay, together with the open harness, "
-        "data and failure analysis behind it. In practice, developers should start with one agent and compare any method "
-        "that sizes agent teams against that default.")
+        "data and failure analysis behind it. In practice, developers should start with one agent and test any "
+        "team-sizing method against that default.")
     REV["abstract"] = REV["abstract"].replace("(mean -", "(mean −").replace("interval -", "interval −")
     REV["exp4"] = [t.replace("change -", "change −") for t in REV["exp4"]]
     (ROOT / "paper/generated/revision.json").write_text(json.dumps(REV, indent=1, ensure_ascii=False))
