@@ -9,10 +9,14 @@ authors:
   - family-names: Aponso
     given-names: Achala
     affiliation: "Curtin University, Bentley, WA, Australia"
+  - family-names: Chandradeva
+    given-names: Lakshika
+    affiliation: "School of Computing, Dublin City University, Dublin, Ireland"
+    orcid: "https://orcid.org/0009-0003-7558-5744"
   - family-names: Edirisooriya
     given-names: Maninda
     affiliation: "School of Computing, Informatics Institute of Technology, Colombo, Sri Lanka"
 license: MIT
 repository-code: "https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent"
-version: "1.25.0"
-date-released: "2026-12-20"
+version: "1.28.0"
+date-released: "2026-12-29"
