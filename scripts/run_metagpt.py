@@ -59,7 +59,7 @@ def generated_files(ws: Path) -> dict[str, str]:
         rel = p.relative_to(ws)
         if any(part in SKIP_DIRS for part in rel.parts[:-1]):
             continue
-        out[rel.as_posix()] = p.read_text(encoding="utf-8", errors="ignore")
+        out[rel.as_posix()] = p.read_bytes().decode("utf-8", errors="ignore")   # keeps every line ending as written
     return out
 
 
@@ -223,7 +223,7 @@ def main() -> None:
             d = task_dir(Path(a.data), t)
             name = re.sub(r"[^A-Za-z0-9_]", "_", t.split("/", 1)[1]).lower()
             req = source_files(d)
-            gen = {f"{name}/{r}": (d / "proj_clean" / r).read_text(encoding="utf-8", errors="ignore") for r in req}
+            gen = {f"{name}/{r}": (d / "proj_clean" / r).read_bytes().decode("utf-8", errors="ignore") for r in req}
             cand, rep = map_files(gen, req, name)
             refp = run_tests(d, None, python=a.python)["passed"]
             got = run_tests(d, cand, python=a.python)["passed"]

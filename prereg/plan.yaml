@@ -171,6 +171,29 @@ amendments:
       unchanged. The Q2 provider caveat of v1.17 no longer applies; if the Azure resource differs from the one
       used for Experiments 3 and 4, that is recorded, and the G2_now against Experiment 3 one-agent check is
       still reported descriptively. The Bedrock code path stays in the repository, unused.
+  - version: v1.19
+    date: 2026-12-31
+    tag: prereg-v1.19
+    before_any_model_run: false   # fixed after evaluation run 52914081050, for the reason below, before any re-run
+    change: >
+      Experiment 5 only, harness fix and re-run. In evaluation run 52914081050 the provider's per-minute token quota
+      returned HTTP 429 on many MetaGPT calls, and 13 of the 18 stored MetaGPT runs ended with an unhandled
+      openai.RateLimitError: the relay passed every 429 straight to MetaGPT, whose client retries only twice,
+      whereas the one-agent client (objectgraph/llm.py) waits and retries. The two conditions were therefore not
+      served alike, and the registered requirement that the relay "sends every call to the registered deployment"
+      was not met for MetaGPT. Fix: the relay now waits out 429 and 503 replies (Retry-After honoured, otherwise
+      exponential back-off up to 60 s, at most 12 waits per call; waits are logged and cost no tokens), and at most
+      2 projects run in parallel instead of 5. Decision fixed now, whatever the new results show: the whole
+      evaluation (all 20 projects; G2_now 3 runs and MetaGPT with the gate's runs = 1 and run_cap = 600,000) is
+      run again with the fixed harness, and that re-run is the registered Experiment 5 result. Run 52914081050 is
+      reported in full in the supplementary file as an infrastructure-affected run, with its numbers, its
+      rate-limit counts and the failure categories of scripts/inspect_metagpt_runs.py. MetaGPT, its settings, the
+      model, the inputs, the mapping rule (only files whose names end in .py are mapped), the scorer, the
+      questions and the analysis are unchanged. Second harness fix, found by the free mapping check on
+      level3/nsm_port_scanner before any model call: source files are now read as bytes and decoded, so a
+      carriage return inside a line is kept (text-mode reading had turned it into a line break and broken the
+      reference code's indentation); this applies to the reference copy in the mapping check and to the files
+      MetaGPT writes.
 date_frozen: 2026-11-22            # fill in when you tag
 question: >
   On the same model, prompts and token cap, does the criterion team (G7) pass

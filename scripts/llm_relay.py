@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 import threading
+import random
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -42,7 +43,7 @@ class State:
     def __init__(self, cap: int, path: Path):
         self.cap, self.path = cap, path
         self.lock = threading.Lock()
-        self.calls = self.refused = self.errors = 0
+        self.calls = self.refused = self.errors = self.rate_limited = 0
         self.input = self.output = self.reasoning = 0
         self.cap_reached = False
         self.save()
@@ -53,7 +54,7 @@ class State:
 
     def save(self) -> None:
         self.path.write_text(json.dumps({
-            "calls": self.calls, "refused": self.refused, "errors": self.errors,
+            "calls": self.calls, "refused": self.refused, "errors": self.errors, "rate_limited_waits": self.rate_limited,
             "input_tokens": self.input, "output_tokens": self.output, "reasoning_tokens": self.reasoning,
             "total_tokens": self.total, "cap": self.cap, "cap_reached": self.cap_reached}, indent=1))
 
@@ -112,8 +113,26 @@ def make_handler(a, state: State, client: httpx.Client, upstream: str, key: str)
                                                             # without streaming and the reply is sent back as SSE
             t0 = time.time()
             try:
-                r = client.post(upstream, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=a.timeout)
-                code, out = r.status_code, r.json()
+                # Rate limits (429) and brief provider overload (503) are waited out here, as the one-agent client
+                # does (objectgraph/llm.py), so MetaGPT is not stopped by the provider's per-minute token quota.
+                # Waiting calls are logged and cost no tokens; Retry-After is honoured.
+                for attempt in range(a.max_retries + 1):
+                    r = client.post(upstream, json=body, headers={"Authorization": f"Bearer {key}"}, timeout=a.timeout)
+                    code, out = r.status_code, r.json()
+                    if code not in (429, 503) or attempt == a.max_retries:
+                        break
+                    ra = r.headers.get("retry-after-ms") or r.headers.get("retry-after")
+                    try:
+                        wait = float(ra) / (1000 if r.headers.get("retry-after-ms") else 1)
+                    except (TypeError, ValueError):
+                        wait = min(60.0, 5.0 * 2 ** attempt)
+                    wait = min(max(wait, 1.0), 120.0) + random.uniform(0, 2)
+                    write_log({"t": time.time(), "call": n, "status": code, "rate_limited": True,
+                               "attempt": attempt + 1, "wait_seconds": round(wait, 1)})
+                    with state.lock:
+                        state.rate_limited += 1
+                        state.save()
+                    time.sleep(wait)
             except Exception as e:           # network failure: tell the client, do not count tokens
                 with state.lock:
                     state.errors += 1
@@ -166,6 +185,7 @@ def main() -> None:
     ap.add_argument("--log", required=True)
     ap.add_argument("--state", required=True)
     ap.add_argument("--timeout", type=float, default=600)
+    ap.add_argument("--max-retries", type=int, default=12, help="waits on 429/503 before the error is passed on")
     ap.add_argument("--provider", choices=["azure", "bedrock"], default="azure",
                     help="azure: $AZURE_OPENAI_ENDPOINT / $AZURE_OPENAI_API_KEY; "
                          "bedrock: $BEDROCK_BASE_URL (default bedrock-mantle us-east-1) / $AWS_BEARER_TOKEN_BEDROCK")

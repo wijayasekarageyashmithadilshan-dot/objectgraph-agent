@@ -306,3 +306,21 @@ run into one failure category (no files; files but no name ending in .py; Python
 partly mapped; fully mapped but tests fail; at least one test passes). The harness counts only files whose names end
 in .py, as registered ("Its Python files ... are mapped"). Any rescoring with repaired file names would be an
 exploratory sensitivity analysis, reported as such and never replacing the registered result.
+
+## Plan v1.19 (2026-12-31): rate limits stopped most MetaGPT runs; relay fixed, whole evaluation re-run
+
+scripts/inspect_metagpt_runs.py (merge run 52926769579) showed that 13 of the 18 stored MetaGPT runs of evaluation
+run 52914081050 ended with `openai.RateLimitError: Error code: 429 ... exceeded token rate limit`, and that the relay
+logged between 3 and 94 refused (429) calls per run. The relay passed every 429 to MetaGPT, whose OpenAI client
+retries only twice; the one-agent runs use objectgraph/llm.py, which waits and retries. The conditions were therefore
+served unequally. The relay now waits out 429/503 (tested against a fake provider that refuses twice), and the
+workflow runs at most 2 projects at a time. As fixed in amendment v1.19 before any re-run, the whole evaluation is
+run again and that run is the registered result, whatever it shows; run 52914081050 is reported in the supplement.
+The inspection also found that in 6 runs MetaGPT saved its code under file names with a description after ".py"
+(for example "feedln.py — Implement configuration loading ..."); under the registered mapping these files are not
+Python files and count as missing. This rule is kept.
+
+**level3/nsm_port_scanner (mapping check, run 52927306323, no model call):** the diagnostics showed an
+IndentationError at line 1726 of the copied reference file. Text-mode reading turned a carriage return inside a line
+into a line break. scripts/run_metagpt.py now reads source files as bytes (unit test tests/test_metagpt_bytes.py), for
+the mapping check and for MetaGPT's files. The one-agent path (scripts/run_realbench.py) is unchanged, as in Experiment 3.
