@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import tarfile
 from collections import Counter
 from pathlib import Path
@@ -76,15 +77,17 @@ def main() -> None:
                 except json.JSONDecodeError:
                     pass
         log_tail = ""
-        if (rd / "metagpt.log").exists():
-            log_tail = "\n".join((rd / "metagpt.log").read_text(encoding="utf-8", errors="replace").splitlines()[-25:])
+        if (rd / "metagpt.log").exists():     # error lines only: the rest of the log repeats project text
+            lines = (rd / "metagpt.log").read_text(encoding="utf-8", errors="replace").splitlines()
+            log_tail = "\n".join(ln[:300] for ln in lines if re.search(r"Error|WARNING|Traceback|Exception|exceeded", ln))
         names = [f for f, _ in files]
         row = {"task": task, "run": rd.name, "category": classify(files, mapping, score),
                "files": len(names), "python_by_extension": sum(f.endswith(".py") for f in names),
                "py_name_with_text_appended": [f for f in names if ".py" in f and not f.endswith(".py")][:20],
                "file_list": files[:60], "mapping": {k: mapping.get(k) for k in ("required", "by_path", "by_name")},
                "missing": mapping.get("missing", [])[:20], "passed": score.get("passed"),
-               "relay_status_counts": dict(statuses), "metagpt_log_tail": log_tail}
+               "relay_status_counts": dict(statuses), "metagpt_log_tail": log_tail,
+               "ended_with_rate_limit_error": "RateLimitError" in log_tail}
         report.append(row)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(report, indent=2))
