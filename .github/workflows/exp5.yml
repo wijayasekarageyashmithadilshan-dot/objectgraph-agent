@@ -33,7 +33,7 @@ on:
         required: false
         default: "14000000"
       only_task:
-        description: "evaluation only: run just this project (e.g. level1/avict18_speedtester); empty = all 20"
+        description: "evaluation only: run just these projects, separated by spaces (e.g. level1/avict18_speedtester); empty = all 20"
         required: false
         default: ""
 
@@ -73,9 +73,11 @@ jobs:
           sel = json.load(open("results/experiment_3/exp3_selected.json"))
           tasks = [k["task"] for s in ("single", "team") for k in sel["kept"][s]]
           assert len(tasks) == 20, len(tasks)
-          if only:
-              assert only in tasks, f"{only} is not an Experiment 5 project"
-              tasks = [only]
+          if only.strip():
+              picked = only.replace(",", " ").split()
+              bad = [t for t in picked if t not in tasks]
+              assert not bad, f"{bad} not Experiment 5 projects"
+              tasks = picked
           for t in tasks + ["level1/draeician_crules"]:
               level, name = t.split("/", 1)
               src = next(p for p in (data / level).glob(f"*/{name}") if p.is_dir())

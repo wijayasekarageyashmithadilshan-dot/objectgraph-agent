@@ -337,3 +337,20 @@ scripts/rescore_metagpt_repaired.py and workflow exp5_rescore.yml rescore MetaGP
 file name right after ".py" (a "/" inside the appended text creates folders, so the first path part with text after
 ".py" ends the path). The registered mapping and scorer are unchanged. On the first run's stored workspaces this
 recovers a file in 5 runs (InfiNet, dbfriend, jwt-scanner, gpubench, feedln). Reported as a sensitivity analysis only.
+
+## Experiment 5 re-run 52941067850 (plan v1.19, 2026-12-31): two projects stopped by harness faults
+
+1. **level1/leronru_InfiNet:** after its three G2_now runs (pass 0/13, 0/13, 1/13), the harness crashed while
+   MetaGPT was running: it read the relay's state file at the moment the relay was rewriting it (JSONDecodeError).
+   The waits added in v1.19 rewrite that file more often, which made this race more likely. MetaGPT's run was cut
+   off and never scored. Fix: the relay writes its state to a temporary file and renames it (atomic), and the
+   harness retries a read that fails. 
+2. **level3/nsm_port_scanner:** the mapping check failed again with the same IndentationError at line 1726. The
+   cause is in the data, not in the reading: RealBench's proj_clean copy of nsm_port_scanner.py is itself broken at
+   that line, while the copy in proj_with_test is the code that passes the 23 reference tests. The mapping check
+   now takes the reference code from proj_with_test (falling back to proj_clean only if a file is not there), which
+   is the code the reference score comes from. No model call was made.
+
+Rule fixed now, before re-running: both projects are run again in full (G2_now 3 runs and MetaGPT 1 run) with the
+fixed harness, and those runs are their registered results; InfiNet's crashed G2_now numbers above are reported
+here and not used. The other 18 projects of run 52941067850 are not re-run.

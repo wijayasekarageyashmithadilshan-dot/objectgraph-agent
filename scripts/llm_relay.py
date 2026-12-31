@@ -52,11 +52,13 @@ class State:
     def total(self) -> int:
         return self.input + self.output
 
-    def save(self) -> None:
-        self.path.write_text(json.dumps({
+    def save(self) -> None:          # written to a temporary file and renamed, so a reader never sees half a file
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(json.dumps({
             "calls": self.calls, "refused": self.refused, "errors": self.errors, "rate_limited_waits": self.rate_limited,
             "input_tokens": self.input, "output_tokens": self.output, "reasoning_tokens": self.reasoning,
             "total_tokens": self.total, "cap": self.cap, "cap_reached": self.cap_reached}, indent=1))
+        os.replace(tmp, self.path)
 
 
 def make_handler(a, state: State, client: httpx.Client, upstream: str, key: str):

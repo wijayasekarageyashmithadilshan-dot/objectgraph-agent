@@ -109,6 +109,16 @@ def map_files(gen: dict[str, str], required: list[str], project_name: str) -> tu
     return cand, report
 
 
+def read_state(path: Path, tries: int = 20) -> dict:
+    """The relay's state file; retried briefly in case it is being replaced at that moment."""
+    for _ in range(tries):
+        try:
+            return json.loads(path.read_text())
+        except (json.JSONDecodeError, FileNotFoundError):
+            time.sleep(0.25)
+    return json.loads(path.read_text())
+
+
 def free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -161,7 +171,7 @@ def one_run(a, m: dict, d: Path, t: str, rid: int, cap: int, req: str) -> dict:
             timed_out, cap_stop = False, False
             while mg.poll() is None:
                 time.sleep(2)
-                st = json.loads((rd / "relay_state.json").read_text())
+                st = read_state(rd / "relay_state.json")
                 if st["cap_reached"]:
                     time.sleep(20)                    # let MetaGPT write what it has
                     cap_stop = True
@@ -175,7 +185,7 @@ def one_run(a, m: dict, d: Path, t: str, rid: int, cap: int, req: str) -> dict:
         seconds = round(time.time() - t0, 1)
     finally:
         kill_group(relay)
-    st = json.loads((rd / "relay_state.json").read_text())
+    st = read_state(rd / "relay_state.json")
     statuses = [json.loads(l).get("status") for l in open(rd / "calls.jsonl", encoding="utf-8")] \
         if (rd / "calls.jsonl").exists() else []
     gen = generated_files(rd / "workspace" / name)
@@ -223,7 +233,7 @@ def main() -> None:
             d = task_dir(Path(a.data), t)
             name = re.sub(r"[^A-Za-z0-9_]", "_", t.split("/", 1)[1]).lower()
             req = source_files(d)
-            gen = {f"{name}/{r}": (d / "proj_clean" / r).read_bytes().decode("utf-8", errors="ignore") for r in req}
+            gen = {f"{name}/{r}": ((d / "proj_with_test" / r) if (d / "proj_with_test" / r).exists() else (d / "proj_clean" / r)).read_bytes().decode("utf-8", errors="ignore") for r in req}
             cand, rep = map_files(gen, req, name)
             refp = run_tests(d, None, python=a.python)["passed"]
             got = run_tests(d, cand, python=a.python)["passed"]
