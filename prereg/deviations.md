@@ -283,3 +283,26 @@ verified"; no call reached the model and nothing was charged. Azure access to gp
 again, so Experiment 5 returns to the provider registered in v1.16 (exp3_model, Azure OpenAI). The workflow now
 reads the provider from the plan and passes both sets of secrets; the test call prints the provider, host and
 model ID. Nothing else changed.
+
+## Experiment 5 evaluation run 52914081050 (2026-12-31): two projects incomplete for infrastructure reasons
+
+The registered evaluation (plan v1.18; development gate: runs = 1, run_cap = 600,000) finished 18 of 20 projects.
+
+1. **level1/joseph-crowley_directory-to-markdown: all registered runs finished, but the artifact upload failed.**
+   MetaGPT wrote a file whose name contains a colon ("directory_to_markdown.py: Define module defaults ..."), and
+   GitHub refuses such names in artifacts, so the job's result files were not stored. The harness had already printed
+   every number those files hold (pass, tests, tokens; for MetaGPT also calls, files and mapping counts). These lines
+   were copied from the job log (job 163823200791) into results/experiment_5/recovered/*.joblog.txt and parsed back
+   by scripts/recover_exp5_from_log.py; rows are marked recovered_from_log. Nothing was re-run, so no outcome-based
+   choice is involved. The workspace files of this one MetaGPT run are lost. From now on every MetaGPT workspace is
+   stored as a tar file, which keeps any file name.
+2. **level3/nsm_port_scanner: the free mapping check failed before any model call** (reference 23 tests, mapped
+   reference 0, missing 0), so the job stopped as registered and no token was spent. run_metagpt.py now prints the
+   mapping report and the test log when the check fails. The cause is diagnosed and fixed in the harness before this
+   project is run (stage evaluation, only_task, runs 1, run_cap 600,000, as the gate set); the fix is recorded here.
+
+**Descriptive, not registered:** scripts/inspect_metagpt_runs.py lists what MetaGPT wrote in each run and sorts each
+run into one failure category (no files; files but no name ending in .py; Python files that map onto no required file;
+partly mapped; fully mapped but tests fail; at least one test passes). The harness counts only files whose names end
+in .py, as registered ("Its Python files ... are mapped"). Any rescoring with repaired file names would be an
+exploratory sensitivity analysis, reported as such and never replacing the registered result.

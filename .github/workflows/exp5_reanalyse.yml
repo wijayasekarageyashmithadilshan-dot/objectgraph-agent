@@ -1,0 +1,53 @@
+# Experiment 5: merge the per-project results of one or more earlier runs and repeat the registered analysis,
+# plus a description of what MetaGPT wrote in each run. No model call, no key, no cost.
+name: Experiment 5 - merge and re-analyse (no model calls)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids:
+        description: "GitHub run IDs of Experiment 5 runs to merge, separated by spaces (later runs win for the same project)"
+        required: true
+        default: "52914081050"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the per-project artifacts of each run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in ${{ inputs.run_ids }}; do
+            mkdir -p "/tmp/parts/$id"
+            gh run download "$id" -R "${{ github.repository }}" -p 'exp5-level*' -D "/tmp/parts/$id" || echo "run $id: no project artifacts"
+          done
+          ls /tmp/parts/*
+      - name: Merge, add log-recovered results, analyse, describe the MetaGPT runs
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install numpy pyyaml
+          mkdir -p results/experiment_5/metagpt runs/experiment_5 cache
+          for id in ${{ inputs.run_ids }}; do
+            for d in /tmp/parts/$id/exp5-*; do
+              [ -d "$d" ] || continue
+              cp -r "$d"/results/experiment_5/. results/experiment_5/ 2>/dev/null || true
+              cp -r "$d"/runs/experiment_5/. runs/experiment_5/ 2>/dev/null || true
+              cp "$d"/cache/azure__* "$d"/cache/bedrock__* cache/ 2>/dev/null || true
+            done
+          done
+          for f in results/experiment_5/recovered/level*.json; do [ -e "results/experiment_5/$(basename "$f")" ] || cp "$f" results/experiment_5/; done
+          for f in results/experiment_5/recovered/metagpt/level*.json; do [ -e "results/experiment_5/metagpt/$(basename "$f")" ] || cp "$f" results/experiment_5/metagpt/; done
+          /tmp/main/bin/python scripts/analyse_exp5.py --results results/experiment_5 | tee results/experiment_5/summary_print.txt
+          /tmp/main/bin/python scripts/inspect_metagpt_runs.py --runs runs/experiment_5 --out results/experiment_5/metagpt_inspection.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp5_results_merged
+          path: |
+            results/experiment_5
+            cache/azure__*
+            cache/bedrock__*

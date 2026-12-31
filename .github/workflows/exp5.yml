@@ -279,7 +279,10 @@ jobs:
         if: always()
         run: |
           echo "ART=$(echo '${{ matrix.task }}' | tr '/' '_')" >> "$GITHUB_ENV"
-          for f in cache/azure__*.jsonl cache/bedrock__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done; true
+          for f in cache/azure__*.jsonl cache/bedrock__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done
+          # MetaGPT can write file names that artifacts refuse (e.g. "app.py: description"); keep them exactly, in a tar
+          find runs/experiment_5 -type d -name workspace -prune 2>/dev/null | while read -r w; do
+            tar czf "$w.tgz" -C "$(dirname "$w")" workspace && rm -rf "$w"; done; true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -310,7 +313,11 @@ jobs:
             cp -r "$d"/runs/experiment_5/. runs/experiment_5/ 2>/dev/null || true
             cp "$d"/cache/azure__* "$d"/cache/bedrock__* cache/ 2>/dev/null || true
           done
+          # results rebuilt from a job log when that job's artifact upload failed (prereg/deviations.md); never replace real files
+          for f in results/experiment_5/recovered/level*.json; do [ -e "results/experiment_5/$(basename "$f")" ] || cp "$f" results/experiment_5/; done
+          for f in results/experiment_5/recovered/metagpt/level*.json; do [ -e "results/experiment_5/metagpt/$(basename "$f")" ] || cp "$f" results/experiment_5/metagpt/; done
           /tmp/main/bin/python scripts/analyse_exp5.py --results results/experiment_5 | tee results/experiment_5/summary_print.txt
+          /tmp/main/bin/python scripts/inspect_metagpt_runs.py --runs runs/experiment_5 --out results/experiment_5/metagpt_inspection.json
       - uses: actions/upload-artifact@v4
         with:
           name: exp5_results

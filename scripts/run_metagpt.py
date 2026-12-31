@@ -230,6 +230,12 @@ def main() -> None:
             ok &= got == refp and not rep["missing"]
             print(f"{t}: mapping check {'OK' if got == refp and not rep['missing'] else 'FAILED'} "
                   f"(reference {refp}, mapped reference {got}, missing {len(rep['missing'])})", flush=True)
+            if got != refp or rep["missing"]:      # diagnostics only; no model call has been made
+                print("  required files:", req)
+                print("  mapping report:", json.dumps({k: v for k, v in rep.items() if k != "pairs"})[:1500])
+                print("  mapped paths:", sorted(cand)[:40])
+                print("  test log tail (mapped reference):")
+                print("\n".join("    " + ln for ln in run_tests(d, cand, python=a.python)["log_tail"].splitlines()[-40:]))
         if not ok:
             raise SystemExit("mapping check failed: fix the harness before any model call")
         return
