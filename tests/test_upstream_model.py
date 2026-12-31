@@ -29,7 +29,7 @@ def test_bedrock_default_url(monkeypatch):
     assert bedrock_base_url().startswith("https://bedrock-mantle")
 
 
-def test_bedrock_llm_sends_prefixed_id(monkeypatch):
+def test_bedrock_llm_sends_prefixed_id(monkeypatch, tmp_path):
     from objectgraph.llm import LLM
     sent = {}
 
@@ -52,7 +52,7 @@ def test_bedrock_llm_sends_prefixed_id(monkeypatch):
             sent["base_url"] = kw.get("base_url")
             self.chat = type("Ch", (), {"completions": FakeCompletions()})()
     monkeypatch.setattr(openai, "OpenAI", FakeClient)
-    llm = LLM("bedrock", "gpt-6-luna", cache_dir="/tmp/og_test_cache_bedrock", max_tokens=100, reasoning_effort="low")
+    llm = LLM("bedrock", "gpt-6-luna", cache_dir=tmp_path, max_tokens=100, reasoning_effort="low")
     llm.call("sys", "hi")
     assert sent["model"] == "openai.gpt-6-luna"
     assert sent["base_url"] == "https://bedrock-mantle.us-east-1.api.aws/openai/v1"
