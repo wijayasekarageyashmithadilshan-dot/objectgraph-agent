@@ -1,0 +1,63 @@
+{
+  "comparison": "G2 - Hp, Experiment 3 single stratum (one agent minus the best two-agent split)",
+  "projects": 14,
+  "rows": [
+    {
+      "check": "Registered: project-level bootstrap",
+      "estimate": 0.136,
+      "interval90": [
+        0.041,
+        0.255
+      ],
+      "note": "9 of 14 projects favour one agent, 4 ties; exact sign-flip p (one-sided) = 0.0059, Holm-adjusted 0.024"
+    },
+    {
+      "check": "Two-level bootstrap (projects, then runs within projects)",
+      "estimate": 0.136,
+      "interval90": [
+        0.037,
+        0.257
+      ],
+      "note": ""
+    },
+    {
+      "check": "Leave one project out (14 analyses)",
+      "estimate": [
+        0.08,
+        0.15
+      ],
+      "interval90": null,
+      "note": "lowest lower bound of the 14 intervals = 0.023"
+    },
+    {
+      "check": "Projects whose reference passes at least 5 tests",
+      "estimate": 0.147,
+      "interval90": [
+        0.044,
+        0.274
+      ],
+      "note": "13 projects"
+    },
+    {
+      "check": "Median project difference",
+      "estimate": 0.031,
+      "interval90": null,
+      "note": "several ties at 0 pull the median down"
+    },
+    {
+      "check": "Runs passing no test",
+      "estimate": [
+        0.36,
+        0.6
+      ],
+      "interval90": null,
+      "note": "share of runs, one agent vs two-agent split"
+    },
+    {
+      "check": "Tokens, two-agent split / one agent",
+      "estimate": 1.45,
+      "interval90": null,
+      "note": "median ratio over projects"
+    }
+  ]
+}
