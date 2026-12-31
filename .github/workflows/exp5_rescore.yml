@@ -1,0 +1,155 @@
+# Experiment 5, exploratory: rescore MetaGPT's saved code with file names repaired (text after ".py" removed),
+# using the registered mapping and scorer in each project's Experiment 3 environment. No model call, no key, no cost.
+# The registered Experiment 5 result is not changed by this; it is reported as a sensitivity analysis.
+name: Experiment 5 - exploratory rescoring with repaired file names (no model calls)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "GitHub run ID of the Experiment 5 evaluation run whose MetaGPT code is rescored"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PIP_MAIN: numpy scipy networkx pandas matplotlib scikit-learn infomap pyyaml openai httpx
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projects with a stored MetaGPT run, and their RealBench folders
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install pyyaml gdown
+          gh api "repos/${{ github.repository }}/actions/runs/${{ inputs.run_id }}/artifacts" --paginate \
+            --jq '.artifacts[].name' | grep '^exp5-level' > /tmp/arts.txt || true
+          cat /tmp/arts.txt
+          /tmp/main/bin/gdown 1RB3jUmD-6JvqvE5M1E5w_xYaxz3PC_T3 -O /tmp/rb.zip
+          cd /tmp && unzip -q rb.zip -x "__MACOSX/*" && cd -
+          /tmp/main/bin/python - <<'EOF'
+          import json, os, shutil
+          from pathlib import Path
+          sel = json.load(open("results/experiment_3/exp3_selected.json"))
+          tasks = [k["task"] for s in sel["kept"].values() for k in s]
+          arts = set(open("/tmp/arts.txt").read().split())
+          tasks = [t for t in tasks if "exp5-" + t.replace("/", "_") in arts]
+          data = next(Path("/tmp").rglob("projs_filtered_uml"))
+          for t in tasks:
+              level, name = t.split("/", 1)
+              src = next(p for p in (data / level).glob(f"*/{name}") if p.is_dir())
+              shutil.copytree(src, Path("/tmp/subset/projs_filtered_uml") / level / src.parent.name / name)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("matrix=" + json.dumps(tasks) + "\n")
+          print(len(tasks), "projects:", tasks)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realbench-subset-rescore
+          path: /tmp/subset
+          retention-days: 1
+
+  rescore:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        task: ${{ fromJson(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Environments
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
+          /usr/bin/python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
+      - uses: actions/download-artifact@v4
+        with:
+          name: realbench-subset-rescore
+          path: /tmp/rb
+      - name: This project's stored MetaGPT run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          A="exp5-$(echo '${{ matrix.task }}' | tr '/' '_')"
+          gh run download "${{ inputs.run_id }}" -R "${{ github.repository }}" -n "$A" -D /tmp/art
+          ls /tmp/art
+      - name: Rebuild the environment (Experiment 3 freeze) and rescore with repaired names
+        run: |
+          DATA=$(find /tmp/rb -type d -name projs_filtered_uml | head -1)
+          T="${{ matrix.task }}"
+          D=$(find "$DATA" -type d -path "*/${T%%/*}/*/${T#*/}" | head -1)
+          PY=$(/tmp/main/bin/python scripts/project_env.py "$D" /tmp/venvs/task \
+                 --freeze-in "results/experiment_3/envs/${T//\//__}.txt" | tail -1)
+          /tmp/main/bin/python scripts/rescore_metagpt_repaired.py --data "$DATA" --task "$T" \
+              --runs /tmp/art/runs/experiment_5 --python "$PY" --out results/experiment_5/exploratory_repaired
+          cp /tmp/art/results/experiment_5/level*.json results/experiment_5/ 2>/dev/null || true
+          echo "ART=$(echo "$T" | tr '/' '_')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rescore-${{ env.ART }}
+          path: |
+            results/experiment_5/exploratory_repaired
+            results/experiment_5/level*.json
+
+  summary:
+    needs: rescore
+    if: ${{ always() && needs.rescore.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+          pattern: rescore-*
+      - name: Registered vs repaired MetaGPT scores, next to one agent (descriptive)
+        run: |
+          mkdir -p results/experiment_5/exploratory_repaired
+          for d in /tmp/parts/rescore-*; do
+            cp "$d"/exploratory_repaired/*.json results/experiment_5/exploratory_repaired/ 2>/dev/null || true
+            cp "$d"/results/experiment_5/exploratory_repaired/*.json results/experiment_5/exploratory_repaired/ 2>/dev/null || true
+            cp "$d"/level*.json "$d"/results/experiment_5/level*.json results/experiment_5/ 2>/dev/null || true
+          done
+          python3 - <<'EOF'
+          import json, statistics as st
+          from pathlib import Path
+          res = Path("results/experiment_5")
+          rows = []
+          for f in sorted((res / "exploratory_repaired").glob("level*.json")):
+              d = json.loads(f.read_text())
+              g2f = res / f.name
+              g2 = [r["pass_rate"] for r in json.loads(g2f.read_text())["rows"] if r["condition"] == "G2"] if g2f.exists() else []
+              for r in d["rows"]:
+                  ref = r["reference_passed"] or 1
+                  rows.append({"task": d["task"], "registered": round((r["passed_registered"] or 0) / ref, 4),
+                               "repaired": r["pass_rate_repaired"], "renamed": len(r["renamed_files"]),
+                               "G2_now": round(st.mean(g2), 4) if g2 else None})
+          for r in rows:
+              print(f"{r['task']:44s} renamed {r['renamed']}  MetaGPT registered {r['registered']:.3f}  "
+                    f"repaired {r['repaired']:.3f}  one agent {r['G2_now']}")
+          if rows:
+              both = [r for r in rows if r["G2_now"] is not None]
+              s = {"projects": len(rows), "mean_registered": round(st.mean(r["registered"] for r in rows), 4),
+                   "mean_repaired": round(st.mean(r["repaired"] for r in rows), 4),
+                   "mean_G2_now": round(st.mean(r["G2_now"] for r in both), 4) if both else None,
+                   "projects_repaired_above_one_agent": sum(r["repaired"] > r["G2_now"] for r in both),
+                   "exploratory": True, "rows": rows}
+              (res / "exploratory_repaired" / "summary.json").write_text(json.dumps(s, indent=2))
+              print("\nSUMMARY:", {k: v for k, v in s.items() if k != "rows"})
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp5_exploratory_repaired
+          path: results/experiment_5/exploratory_repaired

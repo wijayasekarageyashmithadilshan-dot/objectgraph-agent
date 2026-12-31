@@ -331,3 +331,9 @@ New block experiment_6 and condition H2 (objectgraph/conditions.py, the criterio
 after every existing condition, so their labels and duplicate notes are unchanged). Tested offline on the three
 designs: H2 has two agents and differs from every other condition on all three. Analysis script
 scripts/analyse_exp6.py fixed now and tested on made-up rows.
+
+**Exploratory, not registered (added 2026-12-31, before the v1.19 re-run finished):**
+scripts/rescore_metagpt_repaired.py and workflow exp5_rescore.yml rescore MetaGPT's stored code after cutting each
+file name right after ".py" (a "/" inside the appended text creates folders, so the first path part with text after
+".py" ends the path). The registered mapping and scorer are unchanged. On the first run's stored workspaces this
+recovers a file in 5 runs (InfiNet, dbfriend, jwt-scanner, gpubench, feedln). Reported as a sensitivity analysis only.
