@@ -159,6 +159,18 @@ amendments:
       Experiment 3 results served by Azure, so the difference between G2_now and the Experiment 3 one-agent
       results on the same projects is reported as a descriptive provider-and-time check, and Q2 is interpreted
       with that caveat. No setting is tuned on any Experiment 5 result.
+  - version: v1.18
+    date: 2026-12-31
+    tag: prereg-v1.18
+    before_any_model_run: true    # still no MetaGPT call and no Experiment 5 agent call; Bedrock refused every test call (403)
+    change: >
+      Experiment 5 only: the provider returns to Azure OpenAI (exp3_model, as registered in v1.16 and used for
+      Experiments 3 and 4), because Azure access to gpt-6-luna became available again and the Bedrock account
+      could not yet make calls (403, account verification pending; GitHub run 52905195593, two attempts). No
+      Bedrock call reached the model. Model, settings, caps, tasks, conditions, runs, questions and analysis are
+      unchanged. The Q2 provider caveat of v1.17 no longer applies; if the Azure resource differs from the one
+      used for Experiments 3 and 4, that is recorded, and the G2_now against Experiment 3 one-agent check is
+      still reported descriptively. The Bedrock code path stays in the repository, unused.
 date_frozen: 2026-11-22            # fill in when you tag
 question: >
   On the same model, prompts and token cap, does the criterion team (G7) pass
@@ -305,7 +317,7 @@ exp3_model:
     the confirmatory run. The v1.13 Nemotron results stay reported as an underpowered run.
   previous: {provider: nvidia, name: nvidia/nemotron-3-ultra-550b-a55b, max_tokens_per_call: 16000}
 
-exp5_model:                     # amendment v1.17: the same model as exp3_model, served by Amazon Bedrock
+exp5_model:                     # amendment v1.17 (not used since v1.18): the same model as exp3_model, served by Amazon Bedrock
   provider: bedrock             # OpenAI-compatible endpoint; key in GitHub secret AWS_BEARER_TOKEN_BEDROCK,
                                 # base URL in variable BEDROCK_BASE_URL (default https://bedrock-mantle.us-east-1.api.aws/openai/v1)
   name: gpt-6-luna              # Bedrock model ID openai.gpt-6-luna (mantle, us-east-1) or global inference profile
@@ -457,7 +469,7 @@ experiment_5:
   projects: the 20 evaluation projects of Experiment 3 (results/experiment_3/exp3_selected.json, 14 single-agent
     and 6 team stratum); the two Experiment 3 development tasks are not used for evaluation.
   development_task: level1/draeician_crules     # seen before; plumbing and token use only, never pooled
-  model: exp5_model                                 # gpt-6-luna on Amazon Bedrock (v1.17; was exp3_model on Azure)
+  model: exp3_model                                 # gpt-6-luna on Azure OpenAI, as in v1.16 and Experiments 3-4 (v1.18)
   system:
     name: MetaGPT
     version: 0.8.1 (PyPI), installed with its pinned requirements except lancedb 0.4.0 (no longer on PyPI; not

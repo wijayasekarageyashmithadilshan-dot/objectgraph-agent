@@ -275,3 +275,11 @@ amended (prereg/plan.yaml: exp5_model and amendment v1.17) before any Experiment
 within-provider; Q2 carries a provider caveat and a descriptive check (G2_now against the Experiment 3 one-agent
 results on the same projects). If Bedrock rejects a registered parameter (temperature or reasoning effort) at the
 test call, that is recorded here and in the per-call log, as was done for Azure.
+
+## Plan v1.18 (2026-12-31): Experiment 5 back on Azure OpenAI (before any MetaGPT call)
+
+The Bedrock account refused both test calls of GitHub run 52905195593 with 403 "Your account is currently being
+verified"; no call reached the model and nothing was charged. Azure access to gpt-6-luna then became available
+again, so Experiment 5 returns to the provider registered in v1.16 (exp3_model, Azure OpenAI). The workflow now
+reads the provider from the plan and passes both sets of secrets; the test call prints the provider, host and
+model ID. Nothing else changed.

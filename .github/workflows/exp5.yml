@@ -5,10 +5,11 @@
 #                       stays under max_total_tokens - the 20 projects with the registered runs and cap.
 #   stage = dev         only the development gate: one tiny test call + ONE MetaGPT run on crules.
 #   stage = evaluation  only the 20 projects, with the runs and cap that a dev stage printed.
-# Needs the repository secret AWS_BEARER_TOKEN_BEDROCK (Amazon Bedrock API key). Optional repository variable
-# BEDROCK_BASE_URL (default https://bedrock-mantle.us-east-1.api.aws/openai/v1). Plan v1.17: gpt-6-luna on Bedrock.
+# The provider comes from prereg/plan.yaml (experiment_5.model). Plan v1.18: Azure OpenAI, secrets AZURE_OPENAI_API_KEY and
+# AZURE_OPENAI_ENDPOINT. If a later amendment names exp5_model (Amazon Bedrock): secret AWS_BEARER_TOKEN_BEDROCK and
+# variable BEDROCK_BASE_URL.
 # MetaGPT never sees the key: it talks to a local relay (scripts/llm_relay.py) that holds it and enforces the cap.
-name: Experiment 5 (MetaGPT baseline, v1.17 Bedrock)
+name: Experiment 5 (MetaGPT baseline, v1.18)
 
 on:
   workflow_dispatch:
@@ -129,6 +130,8 @@ jobs:
               --runs 1 --run-cap 1 --python "$PY" --check-mapping
       - name: One tiny test call (checks key, endpoint and model; about 30 tokens)
         env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
           BEDROCK_BASE_URL: ${{ vars.BEDROCK_BASE_URL }}
           LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
@@ -136,20 +139,30 @@ jobs:
           /tmp/main/bin/python - <<'EOF'
           import os, yaml
           from openai import OpenAI
-          from objectgraph.llm import bedrock_base_url, upstream_model_id
-          m = yaml.safe_load(open("prereg/plan.yaml"))["exp5_model"]
-          if not os.environ.get("AWS_BEARER_TOKEN_BEDROCK"):
-              raise SystemExit("Set the repository secret AWS_BEARER_TOKEN_BEDROCK (your Bedrock API key).")
-          base = bedrock_base_url()
+          from objectgraph.llm import bedrock_base_url, upstream_model_id, OPENAI_COMPATIBLE
+          plan = yaml.safe_load(open("prereg/plan.yaml"))
+          m = plan[plan["experiment_5"]["model"]]
+          prov = m["provider"]
+          key_var = OPENAI_COMPATIBLE[prov][1]
+          if not os.environ.get(key_var):
+              raise SystemExit(f"Set the repository secret {key_var} (provider {prov}).")
+          if prov == "bedrock":
+              base = bedrock_base_url()
+          else:
+              base = os.environ.get("AZURE_OPENAI_ENDPOINT") or ""
+              if not base:
+                  raise SystemExit("Set the repository secret AZURE_OPENAI_ENDPOINT (https://<resource>.openai.azure.com/openai/v1/).")
           mid = upstream_model_id(m["name"], base)
-          print("provider: Amazon Bedrock |", base.split("//")[-1].split("/")[0], "| model ID:", mid)
-          c = OpenAI(base_url=base, api_key=os.environ["AWS_BEARER_TOKEN_BEDROCK"])
+          print("provider:", prov, "|", base.split("//")[-1].split("/")[0], "| model ID:", mid)
+          c = OpenAI(base_url=base, api_key=os.environ[key_var])
           r = c.chat.completions.create(model=mid, messages=[{"role": "user", "content": "Reply with OK."}],
                                         max_completion_tokens=200, reasoning_effort=m.get("reasoning_effort"))
           print("model replied:", (r.choices[0].message.content or "").strip()[:40], "| tokens:", r.usage.total_tokens)
           EOF
       - name: Development gate - one MetaGPT run on crules (cap 600,000 tokens)
         env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
           BEDROCK_BASE_URL: ${{ vars.BEDROCK_BASE_URL }}
           LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
@@ -240,6 +253,8 @@ jobs:
               --python "$PY" --check-mapping
       - name: One agent re-run now (G2_now, 3 runs)
         env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
           BEDROCK_BASE_URL: ${{ vars.BEDROCK_BASE_URL }}
           LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
@@ -249,6 +264,8 @@ jobs:
               --fresh-reference --python "$PY" --cache cache
       - name: MetaGPT runs
         env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
           AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
           BEDROCK_BASE_URL: ${{ vars.BEDROCK_BASE_URL }}
           LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
@@ -262,7 +279,7 @@ jobs:
         if: always()
         run: |
           echo "ART=$(echo '${{ matrix.task }}' | tr '/' '_')" >> "$GITHUB_ENV"
-          for f in cache/bedrock__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done; true
+          for f in cache/azure__*.jsonl cache/bedrock__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done; true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -270,6 +287,7 @@ jobs:
           path: |
             results/experiment_5
             runs/experiment_5
+            cache/azure__*
             cache/bedrock__*
           if-no-files-found: warn
 
@@ -290,7 +308,7 @@ jobs:
           for d in /tmp/parts/exp5-*; do
             cp -r "$d"/results/experiment_5/. results/experiment_5/ 2>/dev/null || true
             cp -r "$d"/runs/experiment_5/. runs/experiment_5/ 2>/dev/null || true
-            cp "$d"/cache/bedrock__* cache/ 2>/dev/null || true
+            cp "$d"/cache/azure__* "$d"/cache/bedrock__* cache/ 2>/dev/null || true
           done
           /tmp/main/bin/python scripts/analyse_exp5.py --results results/experiment_5 | tee results/experiment_5/summary_print.txt
       - uses: actions/upload-artifact@v4
@@ -299,4 +317,5 @@ jobs:
           path: |
             results/experiment_5
             runs/experiment_5
+            cache/azure__*
             cache/bedrock__*
