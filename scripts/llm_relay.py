@@ -26,6 +26,14 @@ from pathlib import Path
 
 import httpx
 
+try:
+    from objectgraph.llm import upstream_model_id
+except ImportError:  # relay run from a checkout without the package on the path
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from objectgraph.llm import upstream_model_id
+upstream_model = None
+
 DROP = ("temperature", "top_p", "presence_penalty", "frequency_penalty", "max_tokens", "n", "stop",
         "logit_bias", "stream_options")
 
@@ -96,7 +104,7 @@ def make_handler(a, state: State, client: httpx.Client, upstream: str, key: str)
                                            "type": "invalid_request_error", "code": "token_cap"}})
                 return
             body = {k: v for k, v in req.items() if k not in DROP}
-            body["model"] = a.model
+            body["model"] = upstream_model  # provider ID; logs and replies keep the registered name
             body["max_completion_tokens"] = a.max_completion_tokens
             if a.reasoning_effort:
                 body["reasoning_effort"] = a.reasoning_effort
@@ -165,11 +173,13 @@ def main() -> None:
         raise SystemExit("no upstream: set AZURE_OPENAI_ENDPOINT or --upstream")
     upstream = endpoint if endpoint.rstrip("/").endswith("chat/completions") else endpoint.rstrip("/") + "/chat/completions"
     key = os.environ.get("AZURE_OPENAI_API_KEY", "dry-run")
+    global upstream_model
+    upstream_model = upstream_model_id(a.model, endpoint)
     Path(a.log).parent.mkdir(parents=True, exist_ok=True)
     state = State(a.cap, Path(a.state))
     with httpx.Client() as client:
         srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(a, state, client, upstream, key))
-        print(f"relay on 127.0.0.1:{a.port} -> {upstream.split('//')[-1].split('/')[0]} (model {a.model}, cap {a.cap})",
+        print(f"relay on 127.0.0.1:{a.port} -> {upstream.split('//')[-1].split('/')[0]} (model {a.model} as {upstream_model}, cap {a.cap})",
               flush=True)
         srv.serve_forever()
 

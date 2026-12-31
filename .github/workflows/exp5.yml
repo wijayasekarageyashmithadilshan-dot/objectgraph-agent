@@ -130,6 +130,7 @@ jobs:
         env:
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
         run: |
           /tmp/main/bin/python - <<'EOF'
           import os, yaml
@@ -144,6 +145,7 @@ jobs:
         env:
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
           PYTHONUNBUFFERED: "1"
         run: |
           /tmp/main/bin/python scripts/run_metagpt.py --data "$DATA" --task level1/draeician_crules \
@@ -233,6 +235,7 @@ jobs:
         env:
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
           PYTHONUNBUFFERED: "1"
         run: |
           /tmp/main/bin/python scripts/run_realbench.py --block experiment_5 --data "$DATA" --task "${{ matrix.task }}" \
@@ -241,6 +244,7 @@ jobs:
         env:
           AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
           AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
           PYTHONUNBUFFERED: "1"
         run: |
           /tmp/main/bin/python scripts/run_metagpt.py --data "$DATA" --task "${{ matrix.task }}" \

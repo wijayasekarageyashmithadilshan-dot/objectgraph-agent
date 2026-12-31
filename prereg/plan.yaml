@@ -144,6 +144,21 @@ amendments:
       Adds Experiment 5: MetaGPT as an open-source multi-agent baseline on the 20 Experiment 3 evaluation
       projects, registered after an external reviewer asked for comparisons with published systems, and before
       any of its own calls. Experiments 1-4 are unchanged.
+  - version: v1.17
+    date: 2026-12-31
+    tag: prereg-v1.17
+    before_any_model_run: true    # still no MetaGPT call and no Experiment 5 agent call (only test calls, see deviations.md)
+    change: >
+      Experiment 5 only: the provider serving the registered model changes from Azure OpenAI to Amazon Bedrock,
+      because the Azure resource used for Experiments 3 and 4 is no longer reachable (DNS failure at the test
+      call of GitHub run 50836292538). The model (gpt-6-luna; Bedrock ID openai.gpt-6-luna), reasoning effort
+      (low), max_completion_tokens (16,000), caps, tasks, conditions, runs, questions and analysis are unchanged.
+      Bedrock is reached through its OpenAI-compatible endpoint with the same client code; only the model ID
+      sent to the provider differs, and every record keeps the registered name. Consequences fixed now: Q1
+      (MetaGPT against G2_now) compares runs made on the same provider at the same time, so it is unaffected;
+      Q2 compares with Experiment 3 results served by Azure, so the difference between G2_now and the
+      Experiment 3 one-agent results on the same projects is reported as a descriptive provider-and-time check,
+      and Q2 is interpreted with that caveat. No setting is tuned on any Experiment 5 result.
 date_frozen: 2026-11-22            # fill in when you tag
 question: >
   On the same model, prompts and token cap, does the criterion team (G7) pass
@@ -279,7 +294,8 @@ experiment_2b:
   provider_limits: "If the provider refuses calls (credit or limit), the run stops and continues later from the cache."
 
 exp3_model:
-  provider: azure               # Azure OpenAI v1 endpoint; key and endpoint in GitHub secrets AZURE_OPENAI_API_KEY / AZURE_OPENAI_ENDPOINT
+  provider: azure               # OpenAI v1-compatible endpoint; key and endpoint in GitHub secrets AZURE_OPENAI_API_KEY / AZURE_OPENAI_ENDPOINT.
+                                # Experiments 3-4: Azure OpenAI. Experiment 5 (v1.17): Amazon Bedrock bedrock-mantle endpoint, same model (openai.gpt-6-luna)
   name: gpt-6-luna
   temperature: 0.0              # sent; if the deployment rejects a temperature, the model default is used and recorded per call
   reasoning_effort: low

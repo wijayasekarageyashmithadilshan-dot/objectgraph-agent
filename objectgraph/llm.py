@@ -40,6 +40,23 @@ OPENAI_COMPATIBLE = {
 }
 
 
+def upstream_model_id(model: str, endpoint: str | None = None) -> str:
+    """Model ID sent to the provider. Records keep the registered name (e.g. gpt-6-luna).
+    Amazon Bedrock names OpenAI models with a prefix: openai.<name> on the bedrock-mantle endpoint and the
+    inference profile us.openai.<name> on bedrock-runtime. LLM_UPSTREAM_MODEL_ID overrides both."""
+    override = (os.environ.get("LLM_UPSTREAM_MODEL_ID") or "").strip()
+    if override:
+        return override
+    ep = (endpoint if endpoint is not None else os.environ.get("AZURE_OPENAI_ENDPOINT", "")).lower()
+    if "openai." in model:
+        return model
+    if "bedrock-mantle" in ep:
+        return "openai." + model
+    if "bedrock-runtime" in ep:
+        return "us.openai." + model
+    return model
+
+
 class CacheMiss(RuntimeError):
     pass
 
@@ -219,7 +236,7 @@ class LLM:
         reasoning_effort. Temperature 0 is sent; if the deployment rejects a temperature, the call is
         repeated once without it and every later call omits it (recorded as the model default)."""
         import openai as _oa
-        kw = dict(model=self.model, messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        kw = dict(model=upstream_model_id(self.model), messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                   max_completion_tokens=self.params["max_tokens"])
         if "reasoning_effort" in self.params:
             kw["reasoning_effort"] = self.params["reasoning_effort"]
