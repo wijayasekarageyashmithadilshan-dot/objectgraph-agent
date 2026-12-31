@@ -194,6 +194,13 @@ amendments:
       carriage return inside a line is kept (text-mode reading had turned it into a line break and broken the
       reference code's indentation); this applies to the reference copy in the mapping check and to the files
       MetaGPT writes.
+  - version: v1.20
+    date: 2026-12-31
+    tag: prereg-v1.20
+    before_any_model_run: true    # Experiment 6: before any of its model calls
+    change: >
+      Adds Experiment 6 (block experiment_6) and the condition H2 (objectgraph/conditions.py: the criterion's own
+      hierarchy cut at two agents, added after every existing condition so none changes). Experiments 1-5 are unchanged.
 date_frozen: 2026-11-22            # fill in when you tag
 question: >
   On the same model, prompts and token cap, does the criterion team (G7) pass
@@ -555,3 +562,35 @@ experiment_5:
     correction across the two. p > 0.05 is never read as parity.
   floor_rule: Projects where no condition passes any test are kept; a sensitivity analysis without them is reported.
   analysis: python scripts/analyse_exp5.py --results results/experiment_5
+
+experiment_6:
+  status: plan v1.20 (2026-12-31), registered before any Experiment 6 model call.
+  why: >
+    The IEEE Access evaluation (Task 3) asked whether the design graph predicts where splitting pays. The post hoc
+    comparison of one agent with the best two-agent split (scripts/detector_baselines.py, Table X) has that split for
+    the 14 single-stratum projects (Hp) and the 3 team projects with k* = 2 (G7), but not for the 3 Experiment 3 team
+    projects with k* > 2. Experiment 6 runs exactly that missing comparison, matched in time: one agent (G2) and the
+    criterion's own hierarchy cut at two agents (H2), on those 3 projects.
+  benchmark: RealBench
+  tasks_file: exp6_selected.json       # the 3 Experiment 3 team projects with k* > 2: KOSASIH_celestrion-nexus-core (6),
+                                       # ArborParser (8), Sikerdebaard_ducopy (8)
+  environments: the per-project freezes of Experiment 3 (results/experiment_3/envs); reference re-checked in that environment
+  agent_input: same as experiment_2
+  duty_graph: same as experiment_2
+  model: exp3_model                    # gpt-6-luna on Azure OpenAI, as Experiments 3-5
+  conditions_team: [G2, H2]
+  conditions_single: [G2, H2]          # not used: all 3 projects are in the team stratum
+  random_conditions: []
+  random_runs: 0
+  deterministic_runs: 3
+  task_token_ceiling: 400000
+  analysis: >
+    scripts/analyse_exp6.py, fixed now. Per project: mean pass rate and tokens of G2 and H2 over 3 runs, and
+    G2 - H2. With 3 projects there is no test; the results are descriptive. They complete the team stratum of
+    Table X: G2 - (best two-agent split) is then reported for all 6 team projects (3 from Experiment 3, where the
+    split is G7, and these 3), with a project-level bootstrap 90% interval (10,000 resamples, seed 20261215) and
+    the share of projects where one agent passed more tests. Table X stays labelled post hoc. The label "split
+    needed" (two-agent split above one agent by more than 0.10) is recomputed with the same rule.
+  failure_rule: >
+    A run that fails at the provider is not scored and is reported; it is not repeated. A provider refusal
+    (key, credit, access) stops the job and is reported.

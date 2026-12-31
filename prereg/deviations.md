@@ -324,3 +324,10 @@ Python files and count as missing. This rule is kept.
 IndentationError at line 1726 of the copied reference file. Text-mode reading turned a carriage return inside a line
 into a line break. scripts/run_metagpt.py now reads source files as bytes (unit test tests/test_metagpt_bytes.py), for
 the mapping check and for MetaGPT's files. The one-agent path (scripts/run_realbench.py) is unchanged, as in Experiment 3.
+
+## Plan v1.20 (2026-12-31): Experiment 6 registered before any of its model calls
+
+New block experiment_6 and condition H2 (objectgraph/conditions.py, the criterion's hierarchy cut at two agents; added
+after every existing condition, so their labels and duplicate notes are unchanged). Tested offline on the three
+designs: H2 has two agents and differs from every other condition on all three. Analysis script
+scripts/analyse_exp6.py fixed now and tested on made-up rows.

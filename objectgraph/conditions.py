@@ -18,6 +18,10 @@ Added for Experiment 3 (plan v1.13, Dec 2026 revision):
   Hm  the criterion's own hierarchy cut at k* - 1 agents   (size sensitivity)
   Hp  the criterion's own hierarchy cut at k* + 1 agents   (size sensitivity;
       for k* = 1 this is the best two-agent split, the split alternative)
+
+Added for Experiment 6 (plan v1.20):
+  H2  the criterion's own hierarchy cut at exactly 2 agents (the best two-agent split), so that one agent
+      can be compared with a two-agent split on team projects whose k* is larger than 2
 """
 from __future__ import annotations
 
@@ -38,6 +42,7 @@ DESCRIPTION = {
     "G4a": "class-atomic random team, same number of agents",
     "Hm": "criterion hierarchy at k* - 1",
     "Hp": "criterion hierarchy at k* + 1",
+    "H2": "criterion hierarchy cut at 2 agents",
     "G2c": "single agent with interface contract",
     "G7c": "criterion team with interface contract",
 }
@@ -136,6 +141,9 @@ def build_conditions(graph, lam: float = 0.0, seed: int = 20261121) -> dict[str,
         lab = out[name]
         dup = next((o for o in CONDITIONS + EXTRA if o != name and o in res and same_partition(lab, out[o])), None)
         res[name] = {"labels": lab, "k": int(len(set(lab.tolist()))), "same_as": dup}
+    h2 = cuts[2] if n >= 2 else np.zeros(n, dtype=int)     # Experiment 6; added after the others, so nothing above changes
+    res["H2"] = {"labels": h2, "k": int(len(set(h2.tolist()))),
+                 "same_as": next((o for o in CONDITIONS + EXTRA if same_partition(h2, out[o])), None)}
     res["_meta"] = {"k_star": int(k_star), "random_reference": "G7" if k_star > 1 else "GC",
                     "atomic_reference": "G7" if k_star > 1 else "Hp", "seed": seed}
     return res

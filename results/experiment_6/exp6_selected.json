@@ -1,0 +1,25 @@
+{
+  "kept": {
+    "team": [
+      {
+        "task": "level1/KOSASIH_celestrion-nexus-core",
+        "k_star": 6,
+        "duties": 23,
+        "reference_passed": 42
+      },
+      {
+        "task": "level3/ArborParser",
+        "k_star": 8,
+        "duties": 33,
+        "reference_passed": 117
+      },
+      {
+        "task": "level3/Sikerdebaard_ducopy",
+        "k_star": 8,
+        "duties": 76,
+        "reference_passed": 81
+      }
+    ]
+  },
+  "source": "results/experiment_3/exp3_selected.json (team stratum, k* > 2)"
+}

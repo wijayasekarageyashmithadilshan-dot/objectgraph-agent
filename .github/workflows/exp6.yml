@@ -1,0 +1,171 @@
+# Experiment 6 (plan v1.20): one agent (G2) against the criterion's two-agent cut (H2) on the 3 Experiment 3 team
+# projects with k* > 2, 3 runs each, gpt-6-luna on Azure OpenAI (secrets AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT).
+# Create the release tag prereg-v1.20 first. About 18 runs, well under 1 million tokens.
+name: Experiment 6 (two-agent cut, v1.20)
+
+on:
+  workflow_dispatch:
+    inputs:
+      only_task:
+        description: "Run only this project (e.g. level3/ArborParser); leave empty for all 3"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  PIP_MAIN: numpy scipy networkx pandas matplotlib scikit-learn infomap pyyaml openai httpx
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download RealBench and keep the 3 projects (no model calls)
+        id: pick
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install pyyaml gdown
+          /tmp/main/bin/gdown 1RB3jUmD-6JvqvE5M1E5w_xYaxz3PC_T3 -O /tmp/rb.zip
+          cd /tmp && unzip -q rb.zip -x "__MACOSX/*" && cd -
+          /tmp/main/bin/python - <<'EOF'
+          import json, os, shutil
+          from pathlib import Path
+          data = next(Path("/tmp").rglob("projs_filtered_uml"))
+          tasks = [k["task"] for k in json.load(open("results/experiment_6/exp6_selected.json"))["kept"]["team"]]
+          only = "${{ inputs.only_task }}".strip()
+          if only:
+              if only not in tasks:
+                  raise SystemExit(f"only_task must be one of {tasks}")
+              tasks = [only]
+          for t in tasks:
+              level, name = t.split("/", 1)
+              src = next(p for p in (data / level).glob(f"*/{name}") if p.is_dir())
+              shutil.copytree(src, Path("/tmp/subset/projs_filtered_uml") / level / src.parent.name / name)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("matrix=" + json.dumps(tasks) + "\n")
+          print("projects:", tasks)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realbench-subset-e6
+          path: /tmp/subset
+          retention-days: 2
+
+  dev:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: One tiny test call (checks key, endpoint and model; about 30 tokens)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install pyyaml openai
+          /tmp/main/bin/python - <<'EOF'
+          import os, yaml
+          from openai import OpenAI
+          from objectgraph.llm import upstream_model_id
+          plan = yaml.safe_load(open("prereg/plan.yaml"))
+          m = plan[plan["experiment_6"]["model"]]
+          base = os.environ.get("AZURE_OPENAI_ENDPOINT") or ""
+          if not base or not os.environ.get("AZURE_OPENAI_API_KEY"):
+              raise SystemExit("Set the repository secrets AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY.")
+          mid = upstream_model_id(m["name"], base)
+          print("provider:", m["provider"], "|", base.split("//")[-1].split("/")[0], "| model ID:", mid)
+          c = OpenAI(base_url=base, api_key=os.environ["AZURE_OPENAI_API_KEY"])
+          r = c.chat.completions.create(model=mid, messages=[{"role": "user", "content": "Reply with OK."}],
+                                        max_completion_tokens=200, reasoning_effort=m.get("reasoning_effort"))
+          print("model replied:", (r.choices[0].message.content or "").strip()[:40], "| tokens:", r.usage.total_tokens)
+          EOF
+
+  task:
+    needs: [select, dev]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        task: ${{ fromJson(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the run checks plan.yaml against the prereg-* tags
+      - name: Environments
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
+          /usr/bin/python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
+      - uses: actions/download-artifact@v4
+        with:
+          name: realbench-subset-e6
+          path: /tmp/rb
+      - name: Rebuild this project's environment from the Experiment 3 freeze
+        run: |
+          DATA=$(find /tmp/rb -type d -name projs_filtered_uml | head -1)
+          T="${{ matrix.task }}"
+          D=$(find "$DATA" -type d -path "*/${T%%/*}/*/${T#*/}" | head -1)
+          PY=$(/tmp/main/bin/python scripts/project_env.py "$D" /tmp/venvs/task \
+                 --freeze-in "results/experiment_3/envs/${T//\//__}.txt" | tail -1)
+          echo "DATA=$DATA" >> "$GITHUB_ENV"; echo "PY=$PY" >> "$GITHUB_ENV"
+      - name: Run G2 and H2, 3 runs each (model calls)
+        env:
+          AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+          AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+          LLM_UPSTREAM_MODEL_ID: ${{ vars.LLM_UPSTREAM_MODEL_ID }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          /tmp/main/bin/python scripts/run_realbench.py --block experiment_6 --data "$DATA" --task "${{ matrix.task }}" \
+              --fresh-reference --python "$PY" --cache cache
+      - name: Name for the artifact
+        if: always()
+        run: |
+          echo "ART=$(echo '${{ matrix.task }}' | tr '/' '_')" >> "$GITHUB_ENV"
+          for f in cache/azure__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$(echo '${{ matrix.task }}' | tr '/' '_').jsonl"; done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp6-${{ env.ART }}
+          path: |
+            results/experiment_6/level*.json
+            results/experiment_6/reference.json
+            runs/experiment_6
+            cache/azure__*
+          if-no-files-found: warn
+
+  analyse:
+    needs: task
+    if: ${{ always() && needs.task.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+          pattern: exp6-*
+      - name: Merge and run the registered analysis (descriptive)
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install numpy pyyaml
+          mkdir -p results/experiment_6 runs/experiment_6 cache
+          for d in /tmp/parts/exp6-*; do
+            cp -r "$d"/results/experiment_6/. results/experiment_6/ 2>/dev/null || true
+            cp "$d"/level*.json results/experiment_6/ 2>/dev/null || true
+            cp -r "$d"/runs/experiment_6/. runs/experiment_6/ 2>/dev/null || true
+            cp "$d"/cache/azure__* cache/ 2>/dev/null || true
+          done
+          /tmp/main/bin/python scripts/analyse_exp6.py --results results/experiment_6 | tee results/experiment_6/summary_print.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp6_results
+          path: |
+            results/experiment_6
+            runs/experiment_6
+            cache/azure__*
