@@ -354,3 +354,11 @@ recovers a file in 5 runs (InfiNet, dbfriend, jwt-scanner, gpubench, feedln). Re
 Rule fixed now, before re-running: both projects are run again in full (G2_now 3 runs and MetaGPT 1 run) with the
 fixed harness, and those runs are their registered results; InfiNet's crashed G2_now numbers above are reported
 here and not used. The other 18 projects of run 52941067850 are not re-run.
+
+## Run 53002391007 (2027-01-01): development gate run again by mistake; its result is not used
+
+The two-project re-run was started with the default stage `full` instead of `evaluation`, so the development gate
+ran a second time on level1/draeician_crules (one MetaGPT run, 621,152 tokens, stopped at the 600,000 run cap) and
+printed GATE STOP; no evaluation job ran. The gate is a one-time step: amendment v1.19 fixed the evaluation settings
+from the original gate (runs = 1, run_cap = 600,000), and the 18 projects of run 52941067850 were run with them.
+This second gate result is reported here and not used. The two projects are re-run with stage `evaluation`.
