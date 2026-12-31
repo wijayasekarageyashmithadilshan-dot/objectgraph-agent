@@ -27,11 +27,11 @@ from pathlib import Path
 import httpx
 
 try:
-    from objectgraph.llm import upstream_model_id
+    from objectgraph.llm import upstream_model_id, bedrock_base_url
 except ImportError:  # relay run from a checkout without the package on the path
     import sys as _sys
     _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from objectgraph.llm import upstream_model_id
+    from objectgraph.llm import upstream_model_id, bedrock_base_url, bedrock_base_url
 upstream_model = None
 
 DROP = ("temperature", "top_p", "presence_penalty", "frequency_penalty", "max_tokens", "n", "stop",
@@ -166,13 +166,21 @@ def main() -> None:
     ap.add_argument("--log", required=True)
     ap.add_argument("--state", required=True)
     ap.add_argument("--timeout", type=float, default=600)
-    ap.add_argument("--upstream", default=None, help="default: $AZURE_OPENAI_ENDPOINT + chat/completions")
+    ap.add_argument("--provider", choices=["azure", "bedrock"], default="azure",
+                    help="azure: $AZURE_OPENAI_ENDPOINT / $AZURE_OPENAI_API_KEY; "
+                         "bedrock: $BEDROCK_BASE_URL (default bedrock-mantle us-east-1) / $AWS_BEARER_TOKEN_BEDROCK")
+    ap.add_argument("--upstream", default=None, help="dry run: fake chat-completions server")
     a = ap.parse_args()
-    endpoint = a.upstream or os.environ.get("AZURE_OPENAI_ENDPOINT", "")
+    if a.upstream:
+        endpoint = a.upstream
+    elif a.provider == "bedrock":
+        endpoint = bedrock_base_url()
+    else:
+        endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT", "")
     if not endpoint:
-        raise SystemExit("no upstream: set AZURE_OPENAI_ENDPOINT or --upstream")
+        raise SystemExit("no upstream: set AZURE_OPENAI_ENDPOINT, use --provider bedrock, or --upstream")
     upstream = endpoint if endpoint.rstrip("/").endswith("chat/completions") else endpoint.rstrip("/") + "/chat/completions"
-    key = os.environ.get("AZURE_OPENAI_API_KEY", "dry-run")
+    key = os.environ.get("AWS_BEARER_TOKEN_BEDROCK" if a.provider == "bedrock" else "AZURE_OPENAI_API_KEY", "dry-run")
     global upstream_model
     upstream_model = upstream_model_id(a.model, endpoint)
     Path(a.log).parent.mkdir(parents=True, exist_ok=True)

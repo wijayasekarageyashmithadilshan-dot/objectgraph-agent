@@ -37,17 +37,26 @@ OPENAI_COMPATIBLE = {
     "ollama": ("http://localhost:11434/v1", None),
     # Azure OpenAI v1 endpoint, e.g. https://<resource>.openai.azure.com/openai/v1/ (secret AZURE_OPENAI_ENDPOINT)
     "azure": (None, "AZURE_OPENAI_API_KEY"),
+    # Amazon Bedrock, OpenAI-compatible endpoint; key = Bedrock API key in AWS_BEARER_TOKEN_BEDROCK,
+    # base URL in BEDROCK_BASE_URL (default: bedrock-mantle, us-east-1)
+    "bedrock": ("https://bedrock-mantle.us-east-1.api.aws/openai/v1", "AWS_BEARER_TOKEN_BEDROCK"),
 }
 
+BEDROCK_DEFAULT_URL = "https://bedrock-mantle.us-east-1.api.aws/openai/v1"
 
-def upstream_model_id(model: str, endpoint: str | None = None) -> str:
-    """Model ID sent to the provider. Records keep the registered name (e.g. gpt-6-luna).
+
+def bedrock_base_url() -> str:
+    return (os.environ.get("BEDROCK_BASE_URL") or "").strip() or BEDROCK_DEFAULT_URL
+
+
+def upstream_model_id(model: str, endpoint: str = "") -> str:
+    """Model ID sent to the provider; records keep the registered name (e.g. gpt-6-luna).
     Amazon Bedrock names OpenAI models with a prefix: openai.<name> on the bedrock-mantle endpoint and the
     inference profile us.openai.<name> on bedrock-runtime. LLM_UPSTREAM_MODEL_ID overrides both."""
     override = (os.environ.get("LLM_UPSTREAM_MODEL_ID") or "").strip()
     if override:
         return override
-    ep = (endpoint if endpoint is not None else os.environ.get("AZURE_OPENAI_ENDPOINT", "")).lower()
+    ep = (endpoint or "").lower()
     if "openai." in model:
         return model
     if "bedrock-mantle" in ep:
@@ -182,7 +191,9 @@ class LLM:
                 if not key:
                     raise RuntimeError(f"Set {key_var} in your environment (never in code).")
                 base = (os.environ.get("OPENAI_BASE_URL") if self.provider == "openai"
-                        else os.environ.get("AZURE_OPENAI_ENDPOINT") if self.provider == "azure" else None)
+                        else os.environ.get("AZURE_OPENAI_ENDPOINT") if self.provider == "azure"
+                        else bedrock_base_url() if self.provider == "bedrock" else None)
+                self._base = base or base_default or ""
                 if self.provider == "azure" and not base:
                     raise RuntimeError("Set AZURE_OPENAI_ENDPOINT (https://<resource>.openai.azure.com/openai/v1/).")
                 # free models count every attempt against a daily quota, so no silent SDK retries
@@ -218,7 +229,7 @@ class LLM:
         raise ValueError(f"unknown provider {self.provider}")
 
     def _create(self, system: str, user: str):
-        if self.provider == "azure":
+        if self.provider in ("azure", "bedrock"):   # GPT-6 family: same parameters on both providers
             return self._create_azure(system, user)
         return self._client.chat.completions.create(
                 model=self.model,
@@ -232,11 +243,11 @@ class LLM:
     _azure_no_temperature = False
 
     def _create_azure(self, system: str, user: str):
-        """GPT-6/GPT-5 family on Azure: max_completion_tokens (includes any reasoning tokens) and
+        """GPT-6/GPT-5 family on Azure OpenAI or Amazon Bedrock: max_completion_tokens (includes any reasoning tokens) and
         reasoning_effort. Temperature 0 is sent; if the deployment rejects a temperature, the call is
         repeated once without it and every later call omits it (recorded as the model default)."""
         import openai as _oa
-        kw = dict(model=upstream_model_id(self.model), messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        kw = dict(model=upstream_model_id(self.model, getattr(self, "_base", "")), messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                   max_completion_tokens=self.params["max_tokens"])
         if "reasoning_effort" in self.params:
             kw["reasoning_effort"] = self.params["reasoning_effort"]

@@ -145,6 +145,7 @@ def one_run(a, m: dict, d: Path, t: str, rid: int, cap: int, req: str) -> dict:
         "api_key": "held-by-the-relay", "timeout": 600}}))
     (rd / "idea.txt").write_text(req, encoding="utf-8")
     relay_cmd = [sys.executable, str(ROOT / "scripts" / "llm_relay.py"), "--port", str(port), "--model", m["name"],
+                 "--provider", m.get("provider", "azure"),
                  "--reasoning-effort", str(m.get("reasoning_effort") or ""), "--max-completion-tokens",
                  str(m["max_tokens_per_call"]), "--cap", str(cap), "--log", str(rd / "calls.jsonl"),
                  "--state", str(rd / "relay_state.json")] + (["--upstream", a.upstream] if a.upstream else [])

@@ -265,11 +265,13 @@ nothing in the content MetaGPT receives.
 
 The Azure resource that served gpt-6-luna for Experiments 3 and 4 stopped resolving (the test call of GitHub run
 50836292538 failed with a DNS error; no Experiment 5 agent call was made). The first author obtained access to the
-same model, gpt-6-luna, on Amazon Bedrock. Bedrock offers an OpenAI-compatible endpoint, so the client code and the
-relay are unchanged except for one function (objectgraph/llm.py, upstream_model_id) that sends the Bedrock model ID
-(openai.gpt-6-luna on the bedrock-mantle endpoint, us.openai.gpt-6-luna on bedrock-runtime) while every record keeps
-the registered name. Tested with unit tests and a relay dry run against the fake model. The registration was amended
-(prereg/plan.yaml, v1.17) before any Experiment 5 call on Bedrock. What it means for the analysis is fixed in the
-amendment: Q1 is within-provider; Q2 carries a provider caveat and a descriptive check (G2_now against the
-Experiment 3 one-agent results on the same projects). If Bedrock rejects a registered parameter (temperature or
-reasoning effort) at the test call, that is recorded here and in the per-call log, as was done for Azure.
+same model, gpt-6-luna, on Amazon Bedrock. A provider "bedrock" was added (objectgraph/llm.py): it uses Bedrock's
+OpenAI-compatible endpoint (default https://bedrock-mantle.us-east-1.api.aws/openai/v1, overridable with
+BEDROCK_BASE_URL), a Bedrock API key in AWS_BEARER_TOKEN_BEDROCK, and the same request parameters as the Azure path;
+it sends the Bedrock model ID (openai.gpt-6-luna, or us.openai.gpt-6-luna on bedrock-runtime) while every record keeps
+the registered name. The MetaGPT relay takes the provider from the plan. The GitHub workflow uses the secret
+AWS_BEARER_TOKEN_BEDROCK. Tested with unit tests and a relay dry run against the fake model. The registration was
+amended (prereg/plan.yaml: exp5_model and amendment v1.17) before any Experiment 5 call on Bedrock. Q1 is
+within-provider; Q2 carries a provider caveat and a descriptive check (G2_now against the Experiment 3 one-agent
+results on the same projects). If Bedrock rejects a registered parameter (temperature or reasoning effort) at the
+test call, that is recorded here and in the per-call log, as was done for Azure.
