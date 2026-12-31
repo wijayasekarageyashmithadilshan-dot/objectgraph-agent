@@ -1,0 +1,43 @@
+{
+  "task": "level1/avict18_speedtester",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.18",
+  "git": {
+    "commit": "aeb6c4343e69665af39e691e2d519b1e78d44d44",
+    "tag": "prereg-v1.18",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 4,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 70019,
+      "input_tokens": 57645,
+      "output_tokens": 12374,
+      "reasoning_tokens": 904,
+      "calls": 17,
+      "refused_calls": 0,
+      "provider_errors": 0,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 118.0,
+      "files_generated": 2,
+      "required_files": 1,
+      "mapped_by_path": 1,
+      "mapped_by_name": 0,
+      "missing_files": 0,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 70019
+}

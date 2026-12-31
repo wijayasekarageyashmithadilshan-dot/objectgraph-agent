@@ -1,0 +1,43 @@
+{
+  "task": "level1/maximalmaxx_clipboardy",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.18",
+  "git": {
+    "commit": "aeb6c4343e69665af39e691e2d519b1e78d44d44",
+    "tag": "prereg-v1.18",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 7,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 53424,
+      "input_tokens": 36251,
+      "output_tokens": 17173,
+      "reasoning_tokens": 1045,
+      "calls": 25,
+      "refused_calls": 0,
+      "provider_errors": 18,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 176.0,
+      "files_generated": 0,
+      "required_files": 1,
+      "mapped_by_path": 0,
+      "mapped_by_name": 0,
+      "missing_files": 1,
+      "passed": 0,
+      "reference_passed": 7,
+      "pass_rate": 0.0
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 53424
+}

@@ -1,0 +1,102 @@
+{
+  "task": "level3/gpubench",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.18",
+  "git": {
+    "commit": "aeb6c4343e69665af39e691e2d519b1e78d44d44",
+    "tag": "prereg-v1.18",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 17,
+  "rows": [
+    {
+      "project": "level3/gpubench",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 12583,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 7697,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 17,
+      "pass_rate": 0.2941,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5171,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 285,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 17,
+      "pass_rate": 0.0,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    },
+    {
+      "project": "level3/gpubench",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 30,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 13214,
+      "architect_tokens": 0,
+      "input_tokens": 4886,
+      "output_tokens": 8328,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 17,
+      "pass_rate": 0.3529,
+      "files_written": [
+        "gpubench.py"
+      ],
+      "source_files_expected": [
+        "gpubench.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

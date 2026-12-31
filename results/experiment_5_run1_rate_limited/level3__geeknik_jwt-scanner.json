@@ -1,0 +1,102 @@
+{
+  "task": "level3/geeknik_jwt-scanner",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.18",
+  "git": {
+    "commit": "aeb6c4343e69665af39e691e2d519b1e78d44d44",
+    "tag": "prereg-v1.18",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 24,
+  "rows": [
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 12066,
+      "architect_tokens": 0,
+      "input_tokens": 5835,
+      "output_tokens": 6231,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 16,
+      "reference_passed": 24,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 11556,
+      "architect_tokens": 0,
+      "input_tokens": 5835,
+      "output_tokens": 5721,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 16,
+      "reference_passed": 24,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 12211,
+      "architect_tokens": 0,
+      "input_tokens": 5835,
+      "output_tokens": 6376,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 16,
+      "reference_passed": 24,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

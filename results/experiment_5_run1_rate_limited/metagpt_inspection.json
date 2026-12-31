@@ -1,0 +1,418 @@
+[
+  {
+    "task": "level1/KOSASIH_celestrion-nexus-core",
+    "run": "run0",
+    "category": "mapped_tests_fail",
+    "files": 20,
+    "python_by_extension": 9,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 3,
+      "by_path": 3,
+      "by_name": 0
+    },
+    "missing": [],
+    "passed": 0,
+    "relay_status_counts": {
+      "429": 50,
+      "200": 30
+    },
+    "metagpt_log_tail": "2026-12-31 07:03:37.673 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n## Code Review: pyproject.toml\n1. Mostly. The project metadata and build configuration are valid, but `[tool.unittest]` is not a configuration section recognized by Python\u2019s `unittest` runner, so `start-directory` has no effect.\n2. No other logic issues found in this file. The package discovery includes `src*`, which matches the provided package structure.\n3. Yes. This file defines project metadata and build settings; it does not need to declare the classes or methods in the API.\n4. Yes. There are no functions or methods to implement in this file.\n5. Yes. No imports are needed. `setuptools` is a build-time dependency; `dependencies = []` correctly declares no runtime dependencies.\n6. Not applicable. This configuration file does not call or reuse methods from other files.\n\n## Actions\n1. Remove `[tool.unittest]`; run tests with `python -m unittest discover -s tests`. If a test-runner configuration is desired, use a supported runner and declare it as a development dependency.\n\n## Code Review Result\nLBTM\n2026-12-31 07:04:01.738 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 07:04:05.427 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 07:04:05.428 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level1/avict18_speedtester",
+    "run": "run0",
+    "category": "mapped_tests_fail",
+    "files": 14,
+    "python_by_extension": 2,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 1,
+      "by_path": 1,
+      "by_name": 0
+    },
+    "missing": [],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 17
+    },
+    "metagpt_log_tail": "\nThresholds are in Mbps. Both bounds are inclusive and apply only to download speed. A download below the low threshold is reported as `below low`; one above the high threshold is reported as `above high`; otherwise it is `within range`. Upload speed (Mbps) and ping (milliseconds) are measured and recorded, but do not affect status.\n\nPress Ctrl+C to stop monitoring.\n\n## CSV Output\n\nEach successful test is appended to the configured CSV file. The columns are:\n\n```text\ntimestamp,serial_number,download_mbps,upload_mbps,ping_ms,status\n```\n\nTimestamps are recorded in UTC using ISO 8601 format. The serial number starts at 1 and increments for each test attempt.\n\n## Errors and Platform Notes\n\nMeasurement failures are reported to standard error and do not produce a measurement row. CSV persistence failures are also reported to standard error. The tracker continues to the next scheduled test after a failed attempt.\n\nThe program uses Python's standard library for command-line handling, timing, and CSV persistence. CSV writes use advisory file locking where supported; on platforms without `fcntl` (including Windows), writes proceed without that locking. Run a single tracker process per output file if multiple processes might write concurrently.\n```\n2026-12-31 06:47:28.839 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:47:28.840 | INFO     | metagpt.utils.file_repository:save:57 - save to: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level1__avict18_speedtester/MG/run0/workspace/avict18_speedtester/avict18_speedtester/README.md\n2026-12-31 06:47:28.841 | INFO     | metagpt.utils.file_repository:save:62 - update dependency: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level1__avict18_speedtester/MG/run0/workspace/avict18_speedtester/avict18_speedtester/README.md:['docs/task/20261231064553.json', 'docs/system_design/20261231064553.json']\n2026-12-31 06:47:28.845 | INFO     | metagpt.utils.git_repository:archive:168 - Archive: ['.dependencies.json', 'avict18_speedtester/README.md', 'avict18_speedtester/main.py', 'avict18_speedtester/requirements.txt', 'avict18_speedtester/speed_tracker.py', 'docs/prd/20261231064553.json', 'docs/requirement.txt', 'docs/system_design/20261231064553.json', 'docs/task/20261231064553.json', 'requirements.txt', 'resources/competitive_analysis/20261231064553.mmd', 'resources/data_api_design/20261231064553.mmd', 'resources/prd/20261231064553.md', 'resources/seq_flow/20261231064553.mmd', 'resources/system_design/20261231064553.md']",
+    "ended_with_rate_limit_error": false
+  },
+  {
+    "task": "level1/leronru_InfiNet",
+    "run": "run0",
+    "category": "name_not_python",
+    "files": 13,
+    "python_by_extension": 0,
+    "py_name_with_text_appended": [
+      "leronru_infinet/leronru_infinet/InfiNet.py \u2014 Define DiagnosticResult and implement SafetyPolicy sanitization, consent, and simulation-labeling utilities; these are prerequisites for safe features.",
+      "leronru_infinet/leronru_infinet/InfiNet.py \u2014 Implement LocalStore for minimized local logs and readable report persistence, with graceful handling of file errors."
+    ],
+    "mapping": {
+      "required": 1,
+      "by_path": 0,
+      "by_name": 0
+    },
+    "missing": [
+      "InfiNet.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 15,
+      "429": 37
+    },
+    "metagpt_log_tail": "4. Yes. The functions required for this file are implemented, including local diagnostics, simulations, logging, report generation, and the application loop.\n5. Yes. The required standard-library modules are imported.\n6. Yes. The code uses its local classes and utilities consistently; no external file methods are referenced.\n\n## Actions\n1. Update the `network_scan()` exception handling to gracefully handle unsupported interface listing:\n   ```python\n   except (AttributeError, NotImplementedError, OSError) as error:\n       interfaces = []\n       note = f\"Interface listing is unavailable: {error}\"\n   ```\n\n## Code Review Result\nLBTM\n2026-12-31 06:58:25.486 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:58:58.020 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 06:58:58.021 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level1/maximalmaxx_clipboardy",
+    "run": "run0",
+    "category": "name_not_python",
+    "files": 11,
+    "python_by_extension": 0,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 1,
+      "by_path": 0,
+      "by_name": 0
+    },
+    "missing": [
+      "src/clipboardy.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 7,
+      "429": 18
+    },
+    "metagpt_log_tail": "1. **No.** The code mostly implements the requested functionality, but `poll_clipboard()` truncates history to `DEFAULT_CLIP_LIMIT = 500`. No retention limit was specified, so remove the limit and keep all saved clips.\n2. **No.** `ClipRepository.reset_key_and_data()` always deletes the module-level `KEY_FILE`, even if the repository was initialized with a different key path. Pass the key path into the repository and use that path for reset. Also, avoid deleting the clip file before confirming the key can be removed; otherwise a failed reset can leave data and key state inconsistent.\n3. **Mostly.** The core classes and module-level state match the specified interfaces. However, the repository needs to own its key-file path for reset to work correctly with non-default paths.\n4. **Yes.** The requested models, persistence, clipboard, UI, settings, and reset functions are implemented.\n5. **Yes.** Required dependencies and standard-library modules are imported.\n6. **Yes.** The module uses its repository, settings store, and clipboard service consistently. `main.py` is outside this review.\n\n## Actions\n1. Remove the undocumented 500-clip truncation in `poll_clipboard()` and remove `DEFAULT_CLIP_LIMIT` if it is no longer used.\n2. Add a key-file path parameter to `ClipRepository`; use it in `reset_key_and_data()` rather than the global `KEY_FILE`.\n3. Make reset failure-safe: verify both paths can be removed before completing the destructive reset, and report failures without leaving a misleading partial state.\n\n## Code Review Result\nLBTM\n2026-12-31 06:33:51.446 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:33:54.552 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 06:33:54.553 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level1/tsensei_Semantic-Markdown-Parser",
+    "run": "run0",
+    "category": "partly_mapped",
+    "files": 13,
+    "python_by_extension": 1,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 4,
+      "by_path": 1,
+      "by_name": 0
+    },
+    "missing": [
+      "markdown_parser.py",
+      "text_splitter.py",
+      "token_encoder/__init__.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "429": 56,
+      "200": 8
+    },
+    "metagpt_log_tail": "LGTM\n2026-12-31 07:08:02.026 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 07:08:02.028 | INFO     | metagpt.utils.file_repository:save:57 - save to: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level1__tsensei_Semantic-Markdown-Parser/MG/run0/workspace/tsensei_semantic_markdown_parser/tsensei_semantic_markdown_parser/token_encoder/encode.py\n2026-12-31 07:08:02.029 | INFO     | metagpt.utils.file_repository:save:62 - update dependency: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level1__tsensei_Semantic-Markdown-Parser/MG/run0/workspace/tsensei_semantic_markdown_parser/tsensei_semantic_markdown_parser/token_encoder/encode.py:['docs/system_design/20261231070632.json', 'docs/task/20261231070632.json']\n2026-12-31 07:08:02.031 | INFO     | metagpt.actions.write_code:run:141 - Writing token_encoder/__init__.py..\n## Code: token_encoder/__init__.py\n```python\n\"\"\"Token encoding utilities.\"\"\"\n\nfrom token_encoder.encode import TokenEncoder\n\n__all__ = [\"TokenEncoder\"]\n```\n2026-12-31 07:08:03.653 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 07:08:03.655 | INFO     | metagpt.actions.write_code_review:run:175 - Code review and rewrite token_encoder/__init__.py: 1/2 | len(iterative_code)=107, len(self.i_context.code_doc.content)=107\n2026-12-31 07:08:39.873 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 07:08:39.876 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level2/AlienMajik_SnoopR",
+    "run": "run0",
+    "category": "mapped_tests_fail",
+    "files": 12,
+    "python_by_extension": 2,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 1,
+      "by_path": 1,
+      "by_name": 0
+    },
+    "missing": [],
+    "passed": 0,
+    "relay_status_counts": {
+      "429": 29,
+      "200": 12
+    },
+    "metagpt_log_tail": "    return SnoopR.main(argv)\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n```\n2026-12-31 06:42:28.107 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:42:28.108 | INFO     | metagpt.actions.write_code_review:run:175 - Code review and rewrite main.py: 2/2 | len(iterative_code)=314, len(self.i_context.code_doc.content)=281\n## Code Review: main.py\n1. Yes. It provides the required conventional executable entrypoint and delegates to `SnoopR.main()`.\n2. Yes. It returns the delegated exit code and raises `SystemExit` when run as a script.\n3. Yes. The entrypoint is intentionally minimal; the required data structures and domain interfaces reside in `SnoopR.py`.\n4. Yes. Both `main()` and script execution are implemented.\n5. Yes. No additional dependencies are needed.\n6. Yes. It reuses `SnoopR.main()` without duplicating logic.\n\n## Actions\npass\n\n## Code Review Result\nLGTM\n2026-12-31 06:42:29.773 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:42:29.774 | INFO     | metagpt.utils.file_repository:save:57 - save to: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level2__AlienMajik_SnoopR/MG/run0/workspace/alienmajik_snoopr/alienmajik_snoopr/main.py\n2026-12-31 06:42:29.775 | INFO     | metagpt.utils.file_repository:save:62 - update dependency: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level2__AlienMajik_SnoopR/MG/run0/workspace/alienmajik_snoopr/alienmajik_snoopr/main.py:['docs/system_design/20261231063924.json', 'docs/task/20261231063924.json']\n2026-12-31 06:42:29.780 | INFO     | metagpt.utils.git_repository:archive:168 - Archive: ['.dependencies.json', 'alienmajik_snoopr/SnoopR.py', 'alienmajik_snoopr/main.py', 'docs/prd/20261231063924.json', 'docs/requirement.txt', 'docs/system_design/20261231063924.json', 'docs/task/20261231063924.json', 'requirements.txt', 'resources/competitive_analysis/20261231063924.mmd', 'resources/data_api_design/20261231063924.mmd', 'resources/prd/20261231063924.md', 'resources/seq_flow/20261231063924.mmd', 'resources/system_design/20261231063924.md']",
+    "ended_with_rate_limit_error": false
+  },
+  {
+    "task": "level2/The-Swarm-Corporation_swarm-shield",
+    "run": "run0",
+    "category": "mapped_tests_fail",
+    "files": 12,
+    "python_by_extension": 2,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 2,
+      "by_path": 2,
+      "by_name": 0
+    },
+    "missing": [],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 10,
+      "429": 3
+    },
+    "metagpt_log_tail": "\"\"\"Public package exports for Swarm Shield.\"\"\"\n\nfrom .main import EncryptionStrength, SwarmShield\n\n__all__ = [\"EncryptionStrength\", \"SwarmShield\"]\n```\n2026-12-31 06:44:04.851 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:44:04.852 | INFO     | metagpt.actions.write_code_review:run:175 - Code review and rewrite swarm_shield/__init__.py: 1/2 | len(iterative_code)=147, len(self.i_context.code_doc.content)=147\n## Code Review: swarm_shield/__init__.py\n1. Yes. The module exposes the required public API.\n2. Yes. The imports and `__all__` declaration are correct.\n3. Yes. It re-exports `EncryptionStrength` and `SwarmShield` as specified.\n4. Yes. No additional functions are required in this file.\n5. Yes. No additional imports are needed.\n6. Yes. Both public classes are correctly reused from `swarm_shield.main`.\n\n## Actions\npass\n\n## Code Review Result\nLGTM\n2026-12-31 06:44:07.528 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:44:07.530 | INFO     | metagpt.utils.file_repository:save:57 - save to: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level2__The-Swarm-Corporation_swarm-shield/MG/run0/workspace/the_swarm_corporation_swarm_shield/the_swarm_corporation_swarm_shield/swarm_shield/__init__.py\n2026-12-31 06:44:07.531 | INFO     | metagpt.utils.file_repository:save:62 - update dependency: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level2__The-Swarm-Corporation_swarm-shield/MG/run0/workspace/the_swarm_corporation_swarm_shield/the_swarm_corporation_swarm_shield/swarm_shield/__init__.py:['docs/task/20261231064129.json', 'docs/system_design/20261231064129.json']\n2026-12-31 06:44:07.535 | INFO     | metagpt.utils.git_repository:archive:168 - Archive: ['.dependencies.json', 'docs/prd/20261231064129.json', 'docs/requirement.txt', 'docs/system_design/20261231064129.json', 'docs/task/20261231064129.json', 'requirements.txt', 'resources/competitive_analysis/20261231064129.mmd', 'resources/data_api_design/20261231064129.mmd', 'resources/prd/20261231064129.md', 'resources/seq_flow/20261231064129.mmd', 'resources/system_design/20261231064129.md', 'the_swarm_corporation_swarm_shield/swarm_shield/__init__.py', 'the_swarm_corporation_swarm_shield/swarm_shield/main.py']",
+    "ended_with_rate_limit_error": false
+  },
+  {
+    "task": "level2/cbornet_blockbuster",
+    "run": "run0",
+    "category": "not_mapped",
+    "files": 21,
+    "python_by_extension": 10,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 2,
+      "by_path": 0,
+      "by_name": 0
+    },
+    "missing": [
+      "blockbuster/__init__.py",
+      "blockbuster/blockbuster.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 34,
+      "429": 94
+    },
+    "metagpt_log_tail": "2026-12-31 06:40:31.742 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n## Code Review: proj_clean/blockbuster/wrapping.py\n1. No. The implementation meets the aggregation requirement, but `_load_wrapper()` treats every `ImportError` raised while importing a family module as if that family were unavailable. This can silently hide a broken family module or one of its missing dependencies.\n2. Apart from that issue, `wrap_all()` installs wrappers in a predictable order and deactivates wrappers already returned by earlier families if a later family fails.\n3. Yes. The `wrap_all(blocker) -> list[BlockBusterFunction]` interface matches the specified wrapping API.\n4. Yes. Both `_load_wrapper()` and `wrap_all()` are implemented.\n5. Yes. The required imports are present.\n6. Yes. The code reuses `BlockBusterFunction` and delegates installation to the family-specific wrapping modules.\n\n## Actions\n1. Narrow `_load_wrapper()`\u2019s import-error handling. Skip only when the family module itself is unavailable; allow import errors originating inside an available family module to propagate. For example, catch `ModuleNotFoundError` and check whether `error.name == module_name` before returning `None`; otherwise re-raise.\n\n## Code Review Result\nLBTM\n2026-12-31 06:40:58.040 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:41:01.023 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 06:41:01.024 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level2/semgrep_mcp",
+    "run": "run0",
+    "category": "mapped_tests_fail",
+    "files": 17,
+    "python_by_extension": 5,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 3,
+      "by_path": 3,
+      "by_name": 0
+    },
+    "missing": [],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 31,
+      "429": 25
+    },
+    "metagpt_log_tail": "2. No. It omits usage instructions for stdio and SSE, including the default SSE port of 8000 and how to configure the host and port.\n3. No. It does not document the available MCP tools or their inputs and outputs.\n4. No. The required operational guidance is missing, including the need to configure network access controls and authentication before exposing SSE beyond localhost.\n5. Yes. No Python dependencies need to be imported in a README.\n6. No. The README does not yet describe how to install or use the package entry points in `pyproject.toml` and `server.py`.\n\n## Actions\n1. Complete the installation section with the install command and a closed code block.\n2. Document how to launch the server over stdio and SSE, including the default port and host/port options.\n3. List the available tools and summarize their arguments and response behavior.\n4. Document the Semgrep executable prerequisite and warn that deployments exposed beyond localhost need externally configured network controls and authentication.\n\n## Code Review Result\nLBTM\n2026-12-31 06:55:09.314 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:55:12.202 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 06:55:12.203 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level3/ArborParser",
+    "run": "run0",
+    "category": "partly_mapped",
+    "files": 16,
+    "python_by_extension": 5,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 6,
+      "by_path": 0,
+      "by_name": 4
+    },
+    "missing": [
+      "src/build_strategy.py",
+      "src/tree.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 23,
+      "429": 89
+    },
+    "metagpt_log_tail": "    with pytest.raises(ValueError, match=\"non-empty list\"):\n        ChainParser(patterns).parse(\"5. Heading\")\n\n\ndef test_parse_rejects_non_string_source() -> None:\n    with pytest.raises(TypeError, match=\"Source text must be a string\"):\n        ChainParser().parse(None)  # type: ignore[arg-type]\n\n\ndef test_parser_rejects_non_pattern_entries() -> None:\n    with pytest.raises(TypeError, match=\"Every pattern must be a LevelPattern\"):\n        ChainParser([object()])  # type: ignore[list-item]\n```\n2026-12-31 07:08:18.902 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 07:08:18.904 | INFO     | metagpt.actions.write_code_review:run:175 - Code review and rewrite tests/test_chain.py: 1/2 | len(iterative_code)=4448, len(self.i_context.code_doc.content)=4448\n2026-12-31 07:08:46.157 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 07:08:46.157 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level3/Sikerdebaard_ducopy",
+    "run": "run0",
+    "category": "not_mapped",
+    "files": 14,
+    "python_by_extension": 2,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 6,
+      "by_path": 0,
+      "by_name": 0
+    },
+    "missing": [
+      "src/apikeygenerator.py",
+      "src/cli.py",
+      "src/client.py",
+      "src/ducopy.py",
+      "src/models.py",
+      "src/utils.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "429": 89,
+      "200": 15
+    },
+    "metagpt_log_tail": "2026-12-31 07:10:42.000 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n## Code Review: src/ducopy/retry.py\n1. No. The policy supports bounded retries and transient failure detection, but `delay()` can raise `OverflowError` for a sufficiently large `attempt`: the exponential is computed before the result is capped. Check whether the delay has reached the cap before exponentiating, or use a capped calculation that cannot overflow.\n2. Otherwise, the retry logic is correct: it recognizes the configured transient status codes and `httpx.TransportError`, and `max_attempts` includes the initial request.\n3. Yes. The class and its `should_retry()` and `delay()` methods match the specified `RetryPolicy` interface.\n4. Yes. All declared methods are implemented.\n5. Yes. `math` and `httpx` are imported for the validation, finite-number checks, and transport-error detection used here.\n6. Yes. The module uses `httpx.TransportError` directly and does not depend on or duplicate behavior from other files.\n\n## Actions\n1. Make `delay()` safely cap the exponential result for large `attempt` values, including when `backoff_factor` or `max_backoff` is zero. Add tests confirming large attempts return a bounded delay without raising.\n\n## Code Review Result\nLBTM\n2026-12-31 07:10:56.812 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 07:11:13.846 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 07:11:13.847 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level3/dbfriend",
+    "run": "run0",
+    "category": "name_not_python",
+    "files": 13,
+    "python_by_extension": 0,
+    "py_name_with_text_appended": [
+      "dbfriend/dbfriend/dbfriend.py \u2014 Define shared data structures and implement CLI parsing, secure password retrieval, logging configuration, and input validation."
+    ],
+    "mapping": {
+      "required": 1,
+      "by_path": 0,
+      "by_name": 0
+    },
+    "missing": [
+      "dbfriend.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 14,
+      "429": 37
+    },
+    "metagpt_log_tail": "## Code Review: dbfriend.py \u2014 Implement input discovery, vector-layer reading, CRS checks and reprojection, and geometry normalization.\n1. **No.** ZIP Shapefile validation checks only that exactly one `.shp` file is at the archive root. It does not verify the required `.shx` and `.dbf` components, so incomplete archives pass discovery and fail later during reading. Validate the matching Shapefile components and report which are missing.\n2. **No.** Geometry normalization can turn an invalid geometry into a `GeometryCollection` or a different geometry type. `_create_and_load` then declares the target geometry column using only the first feature\u2019s type, which can make inserts fail for later features. Use a generic `geometry` column type or validate that all normalized geometries match the chosen type before importing.\n3. **Yes.** The declared data structures and `InputReader` methods are present, and the reader performs input discovery, layer reading, CRS validation, reprojection, and geometry repair.\n4. **Yes.** The relevant input-reading and geometry-normalization functions are implemented. However, geometry-type compatibility needs validation or a generic target type, as noted above.\n5. **Yes.** Fiona, GeoPandas, pyproj, and Shapely are imported where needed, and missing-dependency errors are handled. The ZIP validation also uses the standard-library `zipfile` module.\n6. **Yes.** This module contains the shared implementation, and the workflow uses `InputReader` methods rather than duplicating their logic.\n\n## Actions\n1. Validate ZIP contents before reading: confirm the `.shp`, `.shx`, and `.dbf` files for the selected root-level Shapefile are present, and report missing components with an actionable error.\n2. Prevent geometry-type-dependent insert failures: create a generic PostGIS `geometry` column, or inspect all normalized geometries and reject incompatible types before starting the import transaction.\n\n## Code Review Result\nLBTM\n2026-12-31 06:38:22.192 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:38:52.213 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 06:38:52.214 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level3/geeknik_jwt-scanner",
+    "run": "run0",
+    "category": "name_not_python",
+    "files": 12,
+    "python_by_extension": 0,
+    "py_name_with_text_appended": [
+      "geeknik_jwt_scanner/geeknik_jwt_scanner/jwt_scanner.py \u2014 define the public data structures, input validation, JWT helpers, bounded HTTP client, and response snapshot handling."
+    ],
+    "mapping": {
+      "required": 1,
+      "by_path": 0,
+      "by_name": 0
+    },
+    "missing": [
+      "jwt_scanner.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "429": 57,
+      "200": 12
+    },
+    "metagpt_log_tail": "3. **Yes.** The data structures and principal scanner interfaces are implemented. Key-confusion testing is explicitly unsupported and sends no request; make sure this limitation is clear to CLI users and in documentation.\n4. **Yes.** The listed scanner methods are implemented, including explicit skipped outcomes when checks are unsupported or prerequisites are missing.\n5. **Yes.** Required imports are present. `shlex` is used for safe shell quoting.\n6. **Cannot fully verify from this file alone.** The scanner uses `requests` and standard-library modules as expected. Ensure `main.py` uses the implemented constructor and method signatures.\n\n## Actions\n\n1. Update `generate_poc()` to include configured headers, excluding or replacing `Authorization` so the PoC sends the finding\u2019s test token rather than the original token.\n2. In `verify_finding()`, detect when `endpoint` equals `self.target_url`. Either reject it as non-independent verification or label the result accordingly and do not increase confidence based on it.\n3. Keep key-confusion testing explicitly unsupported unless it is implemented with a deliberate, documented public-key input and safety controls. Do not send a key-confusion probe using an arbitrary key.\n\n## Code Review Result\n\nLBTM\n2026-12-31 07:16:07.848 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 07:16:32.620 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 07:16:32.621 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level3/gpubench",
+    "run": "run0",
+    "category": "name_not_python",
+    "files": 12,
+    "python_by_extension": 0,
+    "py_name_with_text_appended": [
+      "gpubench/gpubench/gpubench.py \u2014 Implement configuration, argument parsing, validation, compatibility names, dependency checks, and system information discovery."
+    ],
+    "mapping": {
+      "required": 1,
+      "by_path": 0,
+      "by_name": 0
+    },
+    "missing": [
+      "gpubench.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 10,
+      "429": 18
+    },
+    "metagpt_log_tail": "1. **No.** Most requested workloads and per-test error handling are implemented, but some resource checks are incomplete. CPU memory benchmarking allocates two buffers of `memory_size_mb_cpu` each while checking available memory as if it only needed one. Check the combined allocation against the safe limit before allocating.\n2. **No.** `--model-path` is ignored during inference because the runner passes `config.model` explicitly, which takes precedence over `config.model_path`. Pass `config.model_path or config.model`, or let `inference` choose the configured model itself. Also add GPU-memory checks before allocations in `data_generation` and `gpu_to_cpu` so large `--data-size-mb` values fail safely instead of risking an out-of-memory error.\n3. **Yes.** The code provides the specified `Config`, `DependencyChecker`, `SystemInfo`, benchmark classes, `BenchmarkRunner`, `GPULogger`, `ResultReporter`, and compatibility names `e` and `mp`.\n4. **Yes.** The declared benchmark functions and CLI support are implemented. However, the inference model-path selection and resource-check issues above need correction for the behavior to match the options and safeguards.\n5. **Yes.** Standard-library imports are present, and NumPy, psutil, tabulate, and PyTorch are imported with graceful handling when unavailable. `transformers` is imported only for inference, where it is needed.\n6. **Yes.** The implementation is self-contained in `gpubench.py`; it does not rely on functions from other files.\n\n## Actions\n1. Update the CPU memory safeguard to account for both buffers: compare `2 * requested` MiB against the safe available-memory limit before allocating.\n2. Make inference honor `--model-path` by passing `config.model_path or config.model` to the inference function, or remove the overriding argument.\n3. Check available GPU memory before allocating the data-generation and GPU-to-CPU tensors; raise a benchmark-specific error when the requested size exceeds the safe limit.\n\n## Code Review Result\nLBTM\n2026-12-31 06:47:41.325 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:48:18.615 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 06:48:18.616 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level3/langchain_mcp_tools",
+    "run": "run0",
+    "category": "mapped_tests_fail",
+    "files": 12,
+    "python_by_extension": 2,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 1,
+      "by_path": 1,
+      "by_name": 0
+    },
+    "missing": [],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 12
+    },
+    "metagpt_log_tail": "        await cleanup()\n\n\nif __name__ == \"__main__\":\n    asyncio.run(_run())\n```\n2026-12-31 06:32:24.206 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:32:24.206 | INFO     | metagpt.actions.write_code_review:run:175 - Code review and rewrite main.py: 2/2 | len(iterative_code)=2961, len(self.i_context.code_doc.content)=2742\n## Code Review: main.py\n1. Yes.\n2. Yes. Cleanup runs in a `finally` block after tool conversion succeeds; if conversion fails, the conversion function handles cleanup.\n3. Yes. The example uses the public `ServerConfig` type and conversion API.\n4. Yes. Argument parsing, server configuration, optional invocation, and cleanup are implemented.\n5. Yes. All required imports are present.\n6. Yes. The code reuses `convert_mcp_to_langchain_tools` and invokes LangChain tools through `ainvoke`.\n\n## Actions\npass\n\n## Code Review Result\nLGTM\n2026-12-31 06:32:28.125 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:32:28.126 | INFO     | metagpt.utils.file_repository:save:57 - save to: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level3__langchain_mcp_tools/MG/run0/workspace/langchain_mcp_tools/langchain_mcp_tools/main.py\n2026-12-31 06:32:28.127 | INFO     | metagpt.utils.file_repository:save:62 - update dependency: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level3__langchain_mcp_tools/MG/run0/workspace/langchain_mcp_tools/langchain_mcp_tools/main.py:['docs/system_design/20261231063017.json', 'docs/task/20261231063017.json']\n2026-12-31 06:32:28.131 | INFO     | metagpt.utils.git_repository:archive:168 - Archive: ['.dependencies.json', 'docs/prd/20261231063017.json', 'docs/requirement.txt', 'docs/system_design/20261231063017.json', 'docs/task/20261231063017.json', 'langchain_mcp_tools/langchain_mcp_tools.py', 'langchain_mcp_tools/main.py', 'requirements.txt', 'resources/competitive_analysis/20261231063017.mmd', 'resources/data_api_design/20261231063017.mmd', 'resources/prd/20261231063017.md', 'resources/seq_flow/20261231063017.mmd', 'resources/system_design/20261231063017.md']",
+    "ended_with_rate_limit_error": false
+  },
+  {
+    "task": "level3/muhammadibrahim",
+    "run": "run0",
+    "category": "passed_some",
+    "files": 13,
+    "python_by_extension": 3,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 2,
+      "by_path": 2,
+      "by_name": 0
+    },
+    "missing": [],
+    "passed": 8,
+    "relay_status_counts": {
+      "200": 18,
+      "429": 11
+    },
+    "metagpt_log_tail": "    render_landing_page()\n\n\nif __name__ == \"__main__\":\n    main()\n```\n2026-12-31 06:48:18.444 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:48:18.445 | INFO     | metagpt.actions.write_code_review:run:175 - Code review and rewrite main.py: 2/2 | len(iterative_code)=236, len(self.i_context.code_doc.content)=236\n## Code Review: main.py\n1. Yes. It provides a runnable Streamlit entry point and delegates page rendering to `Landing.py`.\n2. Yes. The entry point calls the renderer once when run directly.\n3. Yes. It implements the specified `main() -> None` interface.\n4. Yes. All required functions in this file are implemented.\n5. Yes. No additional imports are needed.\n6. Yes. It correctly reuses `render_landing_page()` from `Landing.py`.\n\n## Actions\npass\n\n## Code Review Result\nLGTM\n2026-12-31 06:48:26.798 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:48:26.800 | INFO     | metagpt.utils.file_repository:save:57 - save to: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level3__muhammadibrahim/MG/run0/workspace/muhammadibrahim/muhammadibrahim/main.py\n2026-12-31 06:48:26.801 | INFO     | metagpt.utils.file_repository:save:62 - update dependency: /home/runner/work/objectgraph-agent/objectgraph-agent/runs/experiment_5/level3__muhammadibrahim/MG/run0/workspace/muhammadibrahim/muhammadibrahim/main.py:['docs/task/20261231064549.json', 'docs/system_design/20261231064549.json']\n2026-12-31 06:48:26.806 | INFO     | metagpt.utils.git_repository:archive:168 - Archive: ['.dependencies.json', 'docs/prd/20261231064549.json', 'docs/requirement.txt', 'docs/system_design/20261231064549.json', 'docs/task/20261231064549.json', 'muhammadibrahim/Landing.py', 'muhammadibrahim/main.py', 'muhammadibrahim/utils.py', 'requirements.txt', 'resources/competitive_analysis/20261231064549.mmd', 'resources/data_api_design/20261231064549.mmd', 'resources/prd/20261231064549.md', 'resources/seq_flow/20261231064549.mmd', 'resources/system_design/20261231064549.md']",
+    "ended_with_rate_limit_error": false
+  },
+  {
+    "task": "level3/symeval",
+    "run": "run0",
+    "category": "mapped_tests_fail",
+    "files": 15,
+    "python_by_extension": 4,
+    "py_name_with_text_appended": [],
+    "mapping": {
+      "required": 3,
+      "by_path": 3,
+      "by_name": 0
+    },
+    "missing": [],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 19,
+      "429": 18
+    },
+    "metagpt_log_tail": "2026-12-31 07:15:48.678 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n## Code Review: tests/test_extraction.py\n1. No. The nested-box test expects the outer `\\boxed{...}` expression, but `ResponseExtractor.extract_boxed` searches matches in reverse order and returns the inner `\\boxed{2}` first. Update the extractor to select the outermost complete match, or revise the test if nested boxes should instead return the innermost value.\n2. No. `test_extract_nested_boxed_answer` will fail with the current extractor. The remaining tests appear consistent with the configured extraction behavior.\n3. Yes. The tests use the public `ExtractionConfig`, `ExtractionMode`, and `ResponseExtractor` interfaces.\n4. Yes. The tested extraction behaviors have corresponding implementations; the nested-box behavior needs correction.\n5. Yes. `pytest` and the tested package APIs are imported.\n6. Yes. The tests correctly reuse the package-level exports from `symeval`.\n\n## Actions\n1. Fix `ResponseExtractor.extract_boxed` so that nested commands do not take precedence over their containing boxed expression. Ensure the test passes while retaining the expected \u201clast boxed answer\u201d behavior for separate, non-nested boxes.\n\n## Code Review Result\nLBTM\n2026-12-31 07:16:27.785 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 07:16:30.964 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 07:16:30.965 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  },
+  {
+    "task": "level3/xqtr_feedln",
+    "run": "run0",
+    "category": "name_not_python",
+    "files": 12,
+    "python_by_extension": 0,
+    "py_name_with_text_appended": [
+      "xqtr_feedln/xqtr_feedln/feedln.py \u2014 Implement configuration loading/default creation and logging setup."
+    ],
+    "mapping": {
+      "required": 1,
+      "by_path": 0,
+      "by_name": 0
+    },
+    "missing": [
+      "feedln.py"
+    ],
+    "passed": 0,
+    "relay_status_counts": {
+      "200": 13,
+      "429": 33
+    },
+    "metagpt_log_tail": "       connection.execute(f\"RELEASE SAVEPOINT {savepoint}\")\n       result.imported += 1\n   except (sqlite3.Error, ValueError) as error:\n       connection.execute(f\"ROLLBACK TO SAVEPOINT {savepoint}\")\n       connection.execute(f\"RELEASE SAVEPOINT {savepoint}\")\n       result.skipped += 1\n       result.errors.append(\n           f\"Row {row_number}: could not import feed: {error}\"\n       )\n   ```\n   Alternatively, move the entire row write into one database method and ensure its operations share a single transaction.\n\n## Code Review Result\nLBTM\n2026-12-31 06:59:28.723 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.\n2026-12-31 06:59:32.418 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.\n2026-12-31 06:59:32.419 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:\nTraceback (most recent call last):\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/utils/common.py\", line 626, in wrapper\n    result = await func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/mgpt/lib/python3.11/site-packages/metagpt/team.py\", line 134, in run\n    await self.env.run()\nopenai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}\n",
+    "ended_with_rate_limit_error": true
+  }
+]

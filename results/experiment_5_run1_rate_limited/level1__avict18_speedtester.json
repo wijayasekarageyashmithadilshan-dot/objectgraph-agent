@@ -1,0 +1,102 @@
+{
+  "task": "level1/avict18_speedtester",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.18",
+  "git": {
+    "commit": "aeb6c4343e69665af39e691e2d519b1e78d44d44",
+    "tag": "prereg-v1.18",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 4,
+  "rows": [
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 1646,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 821,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 1694,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 869,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    },
+    {
+      "project": "level1/avict18_speedtester",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 2,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 1728,
+      "architect_tokens": 0,
+      "input_tokens": 825,
+      "output_tokens": 903,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 4,
+      "pass_rate": 0.0,
+      "files_written": [
+        "speed_tracker.py"
+      ],
+      "source_files_expected": [
+        "speed_tracker.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

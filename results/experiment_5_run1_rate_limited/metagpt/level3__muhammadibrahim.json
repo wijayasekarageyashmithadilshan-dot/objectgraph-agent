@@ -1,0 +1,43 @@
+{
+  "task": "level3/muhammadibrahim",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.18",
+  "git": {
+    "commit": "aeb6c4343e69665af39e691e2d519b1e78d44d44",
+    "tag": "prereg-v1.18",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 17,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level3/muhammadibrahim",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 99515,
+      "input_tokens": 80738,
+      "output_tokens": 18777,
+      "reasoning_tokens": 1672,
+      "calls": 29,
+      "refused_calls": 0,
+      "provider_errors": 11,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 178.0,
+      "files_generated": 3,
+      "required_files": 2,
+      "mapped_by_path": 2,
+      "mapped_by_name": 0,
+      "missing_files": 0,
+      "passed": 8,
+      "reference_passed": 17,
+      "pass_rate": 0.4706
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 99515
+}

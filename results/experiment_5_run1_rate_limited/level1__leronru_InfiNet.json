@@ -1,0 +1,102 @@
+{
+  "task": "level1/leronru_InfiNet",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.18",
+  "git": {
+    "commit": "aeb6c4343e69665af39e691e2d519b1e78d44d44",
+    "tag": "prereg-v1.18",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 13,
+  "rows": [
+    {
+      "project": "level1/leronru_InfiNet",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 12,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 3277,
+      "architect_tokens": 0,
+      "input_tokens": 1427,
+      "output_tokens": 1850,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 13,
+      "pass_rate": 0.0,
+      "files_written": [
+        "InfiNet.py"
+      ],
+      "source_files_expected": [
+        "InfiNet.py"
+      ]
+    },
+    {
+      "project": "level1/leronru_InfiNet",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 12,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 3107,
+      "architect_tokens": 0,
+      "input_tokens": 1427,
+      "output_tokens": 1680,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 13,
+      "pass_rate": 0.0,
+      "files_written": [
+        "InfiNet.py"
+      ],
+      "source_files_expected": [
+        "InfiNet.py"
+      ]
+    },
+    {
+      "project": "level1/leronru_InfiNet",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 12,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 2975,
+      "architect_tokens": 0,
+      "input_tokens": 1427,
+      "output_tokens": 1548,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 13,
+      "pass_rate": 0.0769,
+      "files_written": [
+        "InfiNet.py"
+      ],
+      "source_files_expected": [
+        "InfiNet.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

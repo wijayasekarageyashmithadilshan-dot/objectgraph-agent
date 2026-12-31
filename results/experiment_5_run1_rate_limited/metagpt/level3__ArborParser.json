@@ -1,0 +1,43 @@
+{
+  "task": "level3/ArborParser",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.18",
+  "git": {
+    "commit": "aeb6c4343e69665af39e691e2d519b1e78d44d44",
+    "tag": "prereg-v1.18",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 117,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level3/ArborParser",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 198586,
+      "input_tokens": 168082,
+      "output_tokens": 30504,
+      "reasoning_tokens": 5109,
+      "calls": 112,
+      "refused_calls": 0,
+      "provider_errors": 89,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 430.1,
+      "files_generated": 4,
+      "required_files": 6,
+      "mapped_by_path": 0,
+      "mapped_by_name": 4,
+      "missing_files": 2,
+      "passed": 0,
+      "reference_passed": 117,
+      "pass_rate": 0.0
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 198586
+}
