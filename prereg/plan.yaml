@@ -153,8 +153,8 @@ amendments:
       Amazon Bedrock (new block exp5_model), because the Azure resource used for Experiments 3 and 4 is no longer
       reachable (DNS failure at the test call of GitHub run 50836292538). The model (gpt-6-luna; Bedrock ID
       openai.gpt-6-luna), reasoning effort (low), max_completion_tokens (16,000), caps, tasks, conditions, runs,
-      questions and analysis are unchanged. Bedrock is called through its OpenAI-compatible endpoint with a
-      Bedrock API key; every record keeps the registered model name. Consequences fixed now: Q1 (MetaGPT against
+      questions and analysis are unchanged. Bedrock is called through its OpenAI-compatible bedrock-runtime endpoint in eu-north-1 with the global
+      inference profile global.openai.gpt-6-luna and a Bedrock API key; every record keeps the registered model name. Consequences fixed now: Q1 (MetaGPT against
       G2_now) compares runs made on the same provider at the same time, so it is unaffected; Q2 compares with
       Experiment 3 results served by Azure, so the difference between G2_now and the Experiment 3 one-agent
       results on the same projects is reported as a descriptive provider-and-time check, and Q2 is interpreted
@@ -308,7 +308,8 @@ exp3_model:
 exp5_model:                     # amendment v1.17: the same model as exp3_model, served by Amazon Bedrock
   provider: bedrock             # OpenAI-compatible endpoint; key in GitHub secret AWS_BEARER_TOKEN_BEDROCK,
                                 # base URL in variable BEDROCK_BASE_URL (default https://bedrock-mantle.us-east-1.api.aws/openai/v1)
-  name: gpt-6-luna              # Bedrock model ID openai.gpt-6-luna (us.openai.gpt-6-luna on bedrock-runtime)
+  name: gpt-6-luna              # Bedrock model ID openai.gpt-6-luna (mantle, us-east-1) or global inference profile
+                                # global.openai.gpt-6-luna (bedrock-runtime); the account used is in eu-north-1, so runtime + global profile
   temperature: 0.0              # sent; if the provider rejects a temperature, the model default is used and recorded per call
   reasoning_effort: low
   max_tokens_per_call: 16000    # max_completion_tokens, includes any reasoning tokens

@@ -52,7 +52,7 @@ def bedrock_base_url() -> str:
 def upstream_model_id(model: str, endpoint: str = "") -> str:
     """Model ID sent to the provider; records keep the registered name (e.g. gpt-6-luna).
     Amazon Bedrock names OpenAI models with a prefix: openai.<name> on the bedrock-mantle endpoint and the
-    inference profile us.openai.<name> on bedrock-runtime. LLM_UPSTREAM_MODEL_ID overrides both."""
+    global inference profile global.openai.<name> on bedrock-runtime. LLM_UPSTREAM_MODEL_ID overrides both."""
     override = (os.environ.get("LLM_UPSTREAM_MODEL_ID") or "").strip()
     if override:
         return override
@@ -61,8 +61,8 @@ def upstream_model_id(model: str, endpoint: str = "") -> str:
         return model
     if "bedrock-mantle" in ep:
         return "openai." + model
-    if "bedrock-runtime" in ep:
-        return "us.openai." + model
+    if "bedrock-runtime" in ep:   # in-Region calls are not offered; the global profile works from every source Region
+        return "global.openai." + model
     return model
 
 

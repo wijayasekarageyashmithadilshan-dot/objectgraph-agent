@@ -13,7 +13,7 @@ def test_bedrock_mantle(monkeypatch):
 
 def test_bedrock_runtime(monkeypatch):
     monkeypatch.delenv("LLM_UPSTREAM_MODEL_ID", raising=False)
-    assert upstream_model_id("gpt-6-luna", "https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1") == "us.openai.gpt-6-luna"
+    assert upstream_model_id("gpt-6-luna", "https://bedrock-runtime.eu-north-1.amazonaws.com/openai/v1") == "global.openai.gpt-6-luna"
 
 
 def test_override(monkeypatch):

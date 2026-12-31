@@ -268,7 +268,7 @@ The Azure resource that served gpt-6-luna for Experiments 3 and 4 stopped resolv
 same model, gpt-6-luna, on Amazon Bedrock. A provider "bedrock" was added (objectgraph/llm.py): it uses Bedrock's
 OpenAI-compatible endpoint (default https://bedrock-mantle.us-east-1.api.aws/openai/v1, overridable with
 BEDROCK_BASE_URL), a Bedrock API key in AWS_BEARER_TOKEN_BEDROCK, and the same request parameters as the Azure path;
-it sends the Bedrock model ID (openai.gpt-6-luna, or us.openai.gpt-6-luna on bedrock-runtime) while every record keeps
+it sends the Bedrock model ID (openai.gpt-6-luna on bedrock-mantle, or the global inference profile global.openai.gpt-6-luna on bedrock-runtime; the account used is in eu-north-1, where only the global profile can call this model, so requests may be served from any AWS Region) while every record keeps
 the registered name. The MetaGPT relay takes the provider from the plan. The GitHub workflow uses the secret
 AWS_BEARER_TOKEN_BEDROCK. Tested with unit tests and a relay dry run against the fake model. The registration was
 amended (prereg/plan.yaml: exp5_model and amendment v1.17) before any Experiment 5 call on Bedrock. Q1 is
