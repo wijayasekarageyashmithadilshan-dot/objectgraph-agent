@@ -15,19 +15,19 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: "full (gate, then the 20 projects), dev (gate only) or evaluation (20 projects only)"
+        description: "evaluation (projects only; the gate already ran: runs 1, run_cap 600000), full or dev (gate again - not needed)"
         required: true
-        default: full
+        default: evaluation
         type: choice
-        options: [full, dev, evaluation]
+        options: [evaluation, full, dev]
       runs:
-        description: "evaluation only: runs per project, as printed by the dev stage (1, 2 or 3)"
+        description: "evaluation only: runs per project, as set by the gate (1)"
         required: false
-        default: ""
+        default: "1"
       run_cap:
-        description: "evaluation only: token cap per run, as printed by the dev stage"
+        description: "evaluation only: token cap per run, as set by the gate (600000)"
         required: false
-        default: ""
+        default: "600000"
       max_total_tokens:
         description: "spending limit in tokens for the whole experiment (gate + 20 projects); about $0.20 per million"
         required: false
