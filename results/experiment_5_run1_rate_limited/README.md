@@ -12,3 +12,4 @@ Kept for the record and reported in the supplementary file; **not** the register
 - metagpt_inspection.json: per-run failure category, relay status counts, and the tail of MetaGPT's log.
 
 Model-generated code, prompts and caches are not committed (RealBench content).
+- The log-recovered files of directory-to-markdown (first run) are in recovered/.
