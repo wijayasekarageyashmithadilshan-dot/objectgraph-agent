@@ -1,0 +1,108 @@
+{
+  "task": "level2/cbornet_blockbuster",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 57,
+  "rows": [
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4748,
+      "architect_tokens": 0,
+      "input_tokens": 2028,
+      "output_tokens": 2720,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.381,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4986,
+      "architect_tokens": 0,
+      "input_tokens": 2028,
+      "output_tokens": 2958,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 57,
+      "pass_rate": 0.1579,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    },
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 22,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4462,
+      "architect_tokens": 0,
+      "input_tokens": 2028,
+      "output_tokens": 2434,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 57,
+      "pass_rate": 0.1579,
+      "files_written": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ],
+      "source_files_expected": [
+        "blockbuster/__init__.py",
+        "blockbuster/blockbuster.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

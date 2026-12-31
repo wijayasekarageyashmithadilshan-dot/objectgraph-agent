@@ -1,0 +1,43 @@
+{
+  "task": "level1/KOSASIH_celestrion-nexus-core",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 42,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 416396,
+      "input_tokens": 385568,
+      "output_tokens": 30828,
+      "reasoning_tokens": 4295,
+      "calls": 44,
+      "refused_calls": 0,
+      "provider_errors": 0,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 490.1,
+      "files_generated": 6,
+      "required_files": 3,
+      "mapped_by_path": 0,
+      "mapped_by_name": 3,
+      "missing_files": 0,
+      "passed": 0,
+      "reference_passed": 42,
+      "pass_rate": 0.0
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 416396
+}

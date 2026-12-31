@@ -1,0 +1,43 @@
+{
+  "task": "level2/cbornet_blockbuster",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 57,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level2/cbornet_blockbuster",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 164701,
+      "input_tokens": 140481,
+      "output_tokens": 24220,
+      "reasoning_tokens": 3563,
+      "calls": 24,
+      "refused_calls": 0,
+      "provider_errors": 0,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 334.1,
+      "files_generated": 3,
+      "required_files": 2,
+      "mapped_by_path": 2,
+      "mapped_by_name": 0,
+      "missing_files": 0,
+      "passed": 0,
+      "reference_passed": 57,
+      "pass_rate": 0.0
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 164701
+}

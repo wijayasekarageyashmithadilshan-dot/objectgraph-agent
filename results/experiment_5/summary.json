@@ -1,0 +1,623 @@
+{
+  "projects": 18,
+  "missing_projects": [
+    "level1/leronru_InfiNet",
+    "level3/nsm_port_scanner"
+  ],
+  "Q1_MG_vs_G2_now": {
+    "comparison": "MG - G2_now",
+    "projects": 18,
+    "wins": 0,
+    "losses": 16,
+    "ties": 2,
+    "mean_pass_diff": -0.358,
+    "pass_diff_ci90": [
+      -0.4759,
+      -0.2489
+    ],
+    "first_better": false,
+    "second_non_inferior": true,
+    "sign_flip_p_one_sided": 1.0,
+    "median_token_ratio": 46.8838,
+    "token_ratio_ci95": [
+      25.9431,
+      81.3609
+    ],
+    "holm_p": 1.0
+  },
+  "Q2_MG_vs_policy": {
+    "comparison": "MG - policy (Experiment 3)",
+    "projects": 18,
+    "wins": 0,
+    "losses": 14,
+    "ties": 4,
+    "mean_pass_diff": -0.3127,
+    "pass_diff_ci90": [
+      -0.4276,
+      -0.2033
+    ],
+    "first_better": false,
+    "second_non_inferior": true,
+    "sign_flip_p_one_sided": 1.0,
+    "median_token_ratio": 24.7184,
+    "token_ratio_ci95": [
+      14.7207,
+      69.6283
+    ],
+    "holm_p": 1.0
+  },
+  "Q3_token_ratio_MG_over_G2_now": {
+    "median_token_ratio": 46.8838,
+    "token_ratio_ci95": [
+      25.9431,
+      81.3609
+    ]
+  },
+  "reported_without_test": {
+    "MG_vs_G7_team": {
+      "comparison": "MG - G7 (team stratum)",
+      "projects": 6,
+      "wins": 0,
+      "losses": 5,
+      "ties": 1,
+      "mean_pass_diff": -0.3681,
+      "pass_diff_ci90": [
+        -0.5595,
+        -0.1727
+      ],
+      "first_better": false,
+      "second_non_inferior": true,
+      "sign_flip_p_one_sided": 1.0,
+      "median_token_ratio": 14.4383,
+      "token_ratio_ci95": [
+        10.4771,
+        38.2938
+      ]
+    },
+    "MG_vs_G2_single": {
+      "comparison": "MG - G2_now (single stratum)",
+      "projects": 12,
+      "wins": 0,
+      "losses": 10,
+      "ties": 2,
+      "mean_pass_diff": -0.2875,
+      "pass_diff_ci90": [
+        -0.4344,
+        -0.1578
+      ],
+      "first_better": false,
+      "second_non_inferior": true,
+      "sign_flip_p_one_sided": 1.0,
+      "median_token_ratio": 39.9221,
+      "token_ratio_ci95": [
+        16.4196,
+        97.6043
+      ]
+    },
+    "MG_vs_G2_team": {
+      "comparison": "MG - G2_now (team stratum)",
+      "projects": 6,
+      "wins": 0,
+      "losses": 6,
+      "ties": 0,
+      "mean_pass_diff": -0.4989,
+      "pass_diff_ci90": [
+        -0.658,
+        -0.3367
+      ],
+      "first_better": false,
+      "second_non_inferior": true,
+      "sign_flip_p_one_sided": 1.0,
+      "median_token_ratio": 58.0535,
+      "token_ratio_ci95": [
+        27.4456,
+        78.3702
+      ]
+    },
+    "drift_G2_now_vs_G2_exp3": {
+      "comparison": "G2_now - G2 (Experiment 3)",
+      "projects": 18,
+      "wins": 8,
+      "losses": 6,
+      "ties": 4,
+      "mean_pass_diff": 0.0016,
+      "pass_diff_ci90": [
+        -0.0291,
+        0.0318
+      ],
+      "first_better": false,
+      "second_non_inferior": true,
+      "sign_flip_p_one_sided": 0.4664,
+      "median_token_ratio": 0.9971,
+      "token_ratio_ci95": [
+        0.9809,
+        1.0083
+      ]
+    },
+    "without_floor_projects": {
+      "comparison": "MG - G2_now, floor projects removed",
+      "projects": 16,
+      "wins": 0,
+      "losses": 16,
+      "ties": 0,
+      "mean_pass_diff": -0.4027,
+      "pass_diff_ci90": [
+        -0.5218,
+        -0.29
+      ],
+      "first_better": false,
+      "second_non_inferior": true,
+      "sign_flip_p_one_sided": 1.0,
+      "median_token_ratio": 43.2699,
+      "token_ratio_ci95": [
+        17.0805,
+        88.9713
+      ]
+    },
+    "mean_pass": {
+      "MG": 0.0261,
+      "G2_now": 0.3841,
+      "policy": 0.3388
+    },
+    "runs_passing_no_test": {
+      "MG": 17,
+      "MG_runs": 18,
+      "G2_now": 12,
+      "G2_now_runs": 54
+    },
+    "MG_budget_stops": 5,
+    "MG_timeouts": 0
+  },
+  "per_project": {
+    "level1/maximalmaxx_clipboardy": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 636051,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 1,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.6190333333333333,
+        "tokens": 6294.666666666667,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.7143,
+        "tokens": 6373,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level3/dbfriend": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 612731,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 1,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.26983333333333337,
+        "tokens": 6111.666666666667,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.26983333333333337,
+        "tokens": 6295,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level2/cbornet_blockbuster": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 164701,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.10526666666666668,
+        "tokens": 4732,
+        "runs": 3,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.05263333333333334,
+        "tokens": 5177.666666666667,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level3/langchain_mcp_tools": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 609889,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 1.0,
+        "tokens": 5775.333333333333,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.8666666666666667,
+        "tokens": 5771,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level1/joseph-crowley_directory-to-markdown": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 98469,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.0,
+        "tokens": 2186.3333333333335,
+        "runs": 3,
+        "zero_runs": 3,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.0,
+        "tokens": 2184.3333333333335,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level2/AlienMajik_SnoopR": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 387059,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.26666666666666666,
+        "tokens": 4076.3333333333335,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.23333333333333334,
+        "tokens": 4150.666666666667,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level3/gpubench": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 210571,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.2941,
+        "tokens": 13322.666666666666,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.27449999999999997,
+        "tokens": 13422.333333333334,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level2/The-Swarm-Corporation_swarm-shield": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 83000,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.0909,
+        "tokens": 4872.666666666667,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.060599999999999994,
+        "tokens": 4840.333333333333,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level3/muhammadibrahim": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.4706,
+        "tokens": 43119,
+        "runs": 1,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.4902,
+        "tokens": 3442.6666666666665,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.4706,
+        "tokens": 3542.3333333333335,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level1/avict18_speedtester": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 143776,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.0,
+        "tokens": 1802,
+        "runs": 3,
+        "zero_runs": 3,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.0,
+        "tokens": 1700.6666666666667,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level2/semgrep_mcp": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 164985,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.1875,
+        "tokens": 6186.333333333333,
+        "runs": 3,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.28123333333333334,
+        "tokens": 5985.333333333333,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level3/geeknik_jwt-scanner": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 147470,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.5972333333333333,
+        "tokens": 11908.666666666666,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.6667,
+        "tokens": 11641.666666666666,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level3/xqtr_feedln": {
+      "stratum": "team",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 69603,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.5555666666666667,
+        "tokens": 4075,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.5555666666666667,
+        "tokens": 5751,
+        "k": 2,
+        "runs": 3
+      }
+    },
+    "level1/KOSASIH_celestrion-nexus-core": {
+      "stratum": "team",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 416396,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.15080000000000002,
+        "tokens": 6144.333333333333,
+        "runs": 3,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.0635,
+        "tokens": 24824,
+        "k": 6,
+        "runs": 3
+      }
+    },
+    "level3/ArborParser": {
+      "stratum": "team",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 619764,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 1,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.2849,
+        "tokens": 9198.333333333334,
+        "runs": 3,
+        "zero_runs": 2,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.0,
+        "tokens": 53004,
+        "k": 8,
+        "runs": 3
+      }
+    },
+    "level3/Sikerdebaard_ducopy": {
+      "stratum": "team",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 619299,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 1,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.44443333333333335,
+        "tokens": 12709,
+        "runs": 3,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.23456666666666667,
+        "tokens": 66868.66666666667,
+        "k": 8,
+        "runs": 3
+      }
+    },
+    "level1/tsensei_Semantic-Markdown-Parser": {
+      "stratum": "team",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 388864,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.7273,
+        "tokens": 4370.666666666667,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.7879,
+        "tokens": 7107,
+        "k": 2,
+        "runs": 3
+      }
+    },
+    "level3/symeval": {
+      "stratum": "team",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 612167,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 1,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.8304,
+        "tokens": 16190.333333333334,
+        "runs": 3,
+        "zero_runs": 0,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.5672666666666667,
+        "tokens": 27988.666666666668,
+        "k": 2,
+        "runs": 3
+      }
+    }
+  }
+}

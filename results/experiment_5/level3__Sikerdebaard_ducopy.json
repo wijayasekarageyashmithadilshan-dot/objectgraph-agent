@@ -1,0 +1,132 @@
+{
+  "task": "level3/Sikerdebaard_ducopy",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 81,
+  "rows": [
+    {
+      "project": "level3/Sikerdebaard_ducopy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 8,
+      "duties": 76,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 12383,
+      "architect_tokens": 0,
+      "input_tokens": 7276,
+      "output_tokens": 5107,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 81,
+      "pass_rate": 0.0,
+      "files_written": [
+        "src/apikeygenerator.py",
+        "src/cli.py",
+        "src/client.py",
+        "src/ducopy.py",
+        "src/models.py",
+        "src/utils.py"
+      ],
+      "source_files_expected": [
+        "src/apikeygenerator.py",
+        "src/cli.py",
+        "src/client.py",
+        "src/ducopy.py",
+        "src/models.py",
+        "src/utils.py"
+      ]
+    },
+    {
+      "project": "level3/Sikerdebaard_ducopy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 8,
+      "duties": 76,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 13090,
+      "architect_tokens": 0,
+      "input_tokens": 7276,
+      "output_tokens": 5814,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 59,
+      "reference_passed": 81,
+      "pass_rate": 0.7284,
+      "files_written": [
+        "src/apikeygenerator.py",
+        "src/cli.py",
+        "src/client.py",
+        "src/ducopy.py",
+        "src/models.py",
+        "src/utils.py"
+      ],
+      "source_files_expected": [
+        "src/apikeygenerator.py",
+        "src/cli.py",
+        "src/client.py",
+        "src/ducopy.py",
+        "src/models.py",
+        "src/utils.py"
+      ]
+    },
+    {
+      "project": "level3/Sikerdebaard_ducopy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 8,
+      "duties": 76,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 12654,
+      "architect_tokens": 0,
+      "input_tokens": 7276,
+      "output_tokens": 5378,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 49,
+      "reference_passed": 81,
+      "pass_rate": 0.6049,
+      "files_written": [
+        "src/apikeygenerator.py",
+        "src/cli.py",
+        "src/client.py",
+        "src/ducopy.py",
+        "src/models.py",
+        "src/utils.py"
+      ],
+      "source_files_expected": [
+        "src/apikeygenerator.py",
+        "src/cli.py",
+        "src/client.py",
+        "src/ducopy.py",
+        "src/models.py",
+        "src/utils.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

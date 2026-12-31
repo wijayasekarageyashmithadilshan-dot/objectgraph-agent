@@ -1,0 +1,43 @@
+{
+  "task": "level1/tsensei_Semantic-Markdown-Parser",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 11,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level1/tsensei_Semantic-Markdown-Parser",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 388864,
+      "input_tokens": 351925,
+      "output_tokens": 36939,
+      "reasoning_tokens": 6805,
+      "calls": 50,
+      "refused_calls": 0,
+      "provider_errors": 0,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 698.1,
+      "files_generated": 5,
+      "required_files": 4,
+      "mapped_by_path": 4,
+      "mapped_by_name": 0,
+      "missing_files": 0,
+      "passed": 0,
+      "reference_passed": 11,
+      "pass_rate": 0.0
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 388864
+}

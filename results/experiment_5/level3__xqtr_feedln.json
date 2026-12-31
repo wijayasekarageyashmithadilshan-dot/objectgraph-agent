@@ -1,0 +1,102 @@
+{
+  "task": "level3/xqtr_feedln",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 3,
+  "rows": [
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4061,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2510,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 3,
+      "pass_rate": 0.3333,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4110,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2559,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    },
+    {
+      "project": "level3/xqtr_feedln",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 2,
+      "duties": 16,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4054,
+      "architect_tokens": 0,
+      "input_tokens": 1551,
+      "output_tokens": 2503,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 3,
+      "pass_rate": 0.6667,
+      "files_written": [
+        "feedln.py"
+      ],
+      "source_files_expected": [
+        "feedln.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

@@ -1,0 +1,102 @@
+{
+  "task": "level3/dbfriend",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 21,
+  "rows": [
+    {
+      "project": "level3/dbfriend",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6775,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 4581,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 21,
+      "pass_rate": 0.2381,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5864,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 3670,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    },
+    {
+      "project": "level3/dbfriend",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5696,
+      "architect_tokens": 0,
+      "input_tokens": 2194,
+      "output_tokens": 3502,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 21,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "dbfriend.py"
+      ],
+      "source_files_expected": [
+        "dbfriend.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

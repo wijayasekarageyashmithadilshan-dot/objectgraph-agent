@@ -1,0 +1,114 @@
+{
+  "task": "level3/symeval",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 57,
+  "rows": [
+    {
+      "project": "level3/symeval",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 2,
+      "duties": 51,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 16146,
+      "architect_tokens": 0,
+      "input_tokens": 10579,
+      "output_tokens": 5567,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 46,
+      "reference_passed": 57,
+      "pass_rate": 0.807,
+      "files_written": [
+        "setup.py",
+        "symeval/_modidx.py",
+        "symeval/core.py"
+      ],
+      "source_files_expected": [
+        "setup.py",
+        "symeval/_modidx.py",
+        "symeval/core.py"
+      ]
+    },
+    {
+      "project": "level3/symeval",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 2,
+      "duties": 51,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 16350,
+      "architect_tokens": 0,
+      "input_tokens": 10579,
+      "output_tokens": 5771,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 48,
+      "reference_passed": 57,
+      "pass_rate": 0.8421,
+      "files_written": [
+        "setup.py",
+        "symeval/_modidx.py",
+        "symeval/core.py"
+      ],
+      "source_files_expected": [
+        "setup.py",
+        "symeval/_modidx.py",
+        "symeval/core.py"
+      ]
+    },
+    {
+      "project": "level3/symeval",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 2,
+      "duties": 51,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 16075,
+      "architect_tokens": 0,
+      "input_tokens": 10579,
+      "output_tokens": 5496,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 48,
+      "reference_passed": 57,
+      "pass_rate": 0.8421,
+      "files_written": [
+        "setup.py",
+        "symeval/_modidx.py",
+        "symeval/core.py"
+      ],
+      "source_files_expected": [
+        "setup.py",
+        "symeval/_modidx.py",
+        "symeval/core.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

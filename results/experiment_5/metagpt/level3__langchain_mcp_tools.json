@@ -1,0 +1,43 @@
+{
+  "task": "level3/langchain_mcp_tools",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 10,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 609889,
+      "input_tokens": 554129,
+      "output_tokens": 55760,
+      "reasoning_tokens": 7797,
+      "calls": 57,
+      "refused_calls": 0,
+      "provider_errors": 0,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 810.1,
+      "files_generated": 7,
+      "required_files": 1,
+      "mapped_by_path": 0,
+      "mapped_by_name": 0,
+      "missing_files": 1,
+      "passed": 0,
+      "reference_passed": 10,
+      "pass_rate": 0.0
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 609889
+}

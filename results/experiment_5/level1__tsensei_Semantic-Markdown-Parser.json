@@ -1,0 +1,120 @@
+{
+  "task": "level1/tsensei_Semantic-Markdown-Parser",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 11,
+  "rows": [
+    {
+      "project": "level1/tsensei_Semantic-Markdown-Parser",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 2,
+      "duties": 13,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4494,
+      "architect_tokens": 0,
+      "input_tokens": 2214,
+      "output_tokens": 2280,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 8,
+      "reference_passed": 11,
+      "pass_rate": 0.7273,
+      "files_written": [
+        "markdown_parser.py",
+        "text_splitter.py",
+        "token_encoder/__init__.py",
+        "token_encoder/encode.py"
+      ],
+      "source_files_expected": [
+        "markdown_parser.py",
+        "text_splitter.py",
+        "token_encoder/__init__.py",
+        "token_encoder/encode.py"
+      ]
+    },
+    {
+      "project": "level1/tsensei_Semantic-Markdown-Parser",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 2,
+      "duties": 13,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4311,
+      "architect_tokens": 0,
+      "input_tokens": 2214,
+      "output_tokens": 2097,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 11,
+      "pass_rate": 0.8182,
+      "files_written": [
+        "markdown_parser.py",
+        "text_splitter.py",
+        "token_encoder/__init__.py",
+        "token_encoder/encode.py"
+      ],
+      "source_files_expected": [
+        "markdown_parser.py",
+        "text_splitter.py",
+        "token_encoder/__init__.py",
+        "token_encoder/encode.py"
+      ]
+    },
+    {
+      "project": "level1/tsensei_Semantic-Markdown-Parser",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 2,
+      "duties": 13,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4307,
+      "architect_tokens": 0,
+      "input_tokens": 2214,
+      "output_tokens": 2093,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 7,
+      "reference_passed": 11,
+      "pass_rate": 0.6364,
+      "files_written": [
+        "markdown_parser.py",
+        "text_splitter.py",
+        "token_encoder/__init__.py",
+        "token_encoder/encode.py"
+      ],
+      "source_files_expected": [
+        "markdown_parser.py",
+        "text_splitter.py",
+        "token_encoder/__init__.py",
+        "token_encoder/encode.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

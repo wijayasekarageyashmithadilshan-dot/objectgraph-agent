@@ -1,0 +1,114 @@
+{
+  "task": "level1/KOSASIH_celestrion-nexus-core",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 42,
+  "rows": [
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6089,
+      "architect_tokens": 0,
+      "input_tokens": 3757,
+      "output_tokens": 2332,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 42,
+      "pass_rate": 0.0,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6247,
+      "architect_tokens": 0,
+      "input_tokens": 3757,
+      "output_tokens": 2490,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 8,
+      "reference_passed": 42,
+      "pass_rate": 0.1905,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6097,
+      "architect_tokens": 0,
+      "input_tokens": 3757,
+      "output_tokens": 2340,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 11,
+      "reference_passed": 42,
+      "pass_rate": 0.2619,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

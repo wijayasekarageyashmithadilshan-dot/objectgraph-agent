@@ -1,0 +1,102 @@
+{
+  "task": "level3/langchain_mcp_tools",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 10,
+  "rows": [
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5735,
+      "architect_tokens": 0,
+      "input_tokens": 3842,
+      "output_tokens": 1893,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 10,
+      "reference_passed": 10,
+      "pass_rate": 1.0,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    },
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5690,
+      "architect_tokens": 0,
+      "input_tokens": 3842,
+      "output_tokens": 1848,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 10,
+      "reference_passed": 10,
+      "pass_rate": 1.0,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    },
+    {
+      "project": "level3/langchain_mcp_tools",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 7,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 5901,
+      "architect_tokens": 0,
+      "input_tokens": 3842,
+      "output_tokens": 2059,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 10,
+      "reference_passed": 10,
+      "pass_rate": 1.0,
+      "files_written": [
+        "langchain_mcp_tools.py"
+      ],
+      "source_files_expected": [
+        "langchain_mcp_tools.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

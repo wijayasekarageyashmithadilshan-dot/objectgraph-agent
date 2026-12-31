@@ -1,0 +1,108 @@
+{
+  "task": "level2/The-Swarm-Corporation_swarm-shield",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.19",
+  "git": {
+    "commit": "218db3b32b1c4076e6cbb6c43913de1bbe9e7efd",
+    "tag": "prereg-v1.19",
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 11,
+  "rows": [
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4676,
+      "architect_tokens": 0,
+      "input_tokens": 1454,
+      "output_tokens": 3222,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4977,
+      "architect_tokens": 0,
+      "input_tokens": 1454,
+      "output_tokens": 3523,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    },
+    {
+      "project": "level2/The-Swarm-Corporation_swarm-shield",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 20,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 4965,
+      "architect_tokens": 0,
+      "input_tokens": 1454,
+      "output_tokens": 3511,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 1,
+      "reference_passed": 11,
+      "pass_rate": 0.0909,
+      "files_written": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ],
+      "source_files_expected": [
+        "swarm_shield/__init__.py",
+        "swarm_shield/main.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}
