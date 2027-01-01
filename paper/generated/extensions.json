@@ -1,0 +1,331 @@
+{
+ "exp5_intro": "This section reports two registered extensions that answer the external reviews. Each was registered, with its analysis script, before any of its model calls. {b:Key result:} a published multi-agent system passed far fewer tests than one agent, and one agent also beat the two-agent cut on the large team projects.",
+ "exp5": [
+  "{i:Why and how.} Reviewers asked how the rule compares with a published multi-agent coding system. MetaGPT {cite:hong2024metagpt} is the most cited open-source system that writes multi-file programs with fixed roles (product manager, architect, project manager and engineer). Version 0.8.1 was run as published, with its default settings and nothing changed, on the 20 projects of Experiment 3 with the same model (gpt-6-luna), the same three inputs joined into its requirement text, the same per-project test environments and the same scorer. MetaGPT chooses its own file names, so its Python files were mapped onto each project's required files by a rule fixed in advance (same path, then same file name). A local relay passed its calls to the model, counted tokens and stopped a run at its cap. One agent (G2) was re-run at the same time to remove drift over time. A development run on a task seen before fixed one MetaGPT run per project with a cap of 600,000 tokens, against three runs for one agent.",
+  "{i:Results.} MetaGPT passed 2.4% of the reference tests on average, one agent 34.7% and the rule's policy from Experiment 3 30.6% (Table @@T:exp5@@). MetaGPT passed more tests than one agent on no project (3 ties, 17 losses), the difference was −0.32 [−0.44, −0.22], and it used a median 55 times as many tokens. Against the rule's policy the difference was −0.28 [−0.39, −0.18], and against the rule's team on the 6 team projects −0.37 [−0.56, −0.17]. One agent re-run at the same time matched its Experiment 3 results (+0.002 [−0.026, +0.029]), so the model had not drifted. MetaGPT passed no test in 19 of its 20 runs, and 5 runs reached the token cap.",
+  "{i:Why MetaGPT failed.} The registered inspection of its workspaces (scripts/inspect_metagpt_runs.py) sorts every run into one category. In 9 runs its files were mapped but the tests failed, in 8 it wrote a description after the file name so the files were not Python files, in 2 its files did not match the project's layout, and 1 run passed some tests. Because the naming problem could look like a harness artifact, the file names were repaired afterwards by cutting each name after “.py”, without any model call. This check was not registered. It raised MetaGPT's mean pass rate from 2.6% to 4.5% on the 18 projects with a valid one-agent run, against 38.4% for one agent, and changed only 1 project (joseph-crowley_directory-to-markdown). The gap therefore comes from code that fails the tests, not from file names.",
+  "{i:Conduct of the study.} The first evaluation run was rate-limited by the provider, and MetaGPT's client stopped on the error in 13 of 18 runs. As fixed in the registered amendment before any repeat, the relay then waited out such replies (289 waits in the final run, none ending a run) and the whole evaluation was run again. Two projects were completed in a later job of the same plan after a harness fault and a corrupt file copy in the benchmark. The first run is reported in the supplementary file and in prereg/deviations.md, and it points the same way (−0.38 on 18 projects)."
+ ],
+ "exp5_rows": [
+  [
+   "MetaGPT − one agent (G2, same time)",
+   "20",
+   "0/3/17",
+   "−0.32 [−0.44, −0.22]",
+   "54.8 [30.7, 78.8]",
+   "1.00"
+  ],
+  [
+   "MetaGPT − rule's policy (Exp. 3)",
+   "20",
+   "0/5/15",
+   "−0.28 [−0.39, −0.18]",
+   "29.7 [16.2, 73.1]",
+   "1.00"
+  ],
+  [
+   "MetaGPT − one agent, k* = 1",
+   "14",
+   "0/3/11",
+   "−0.25 [−0.38, −0.13]",
+   "52.9 [21.2, 90.0]",
+   "–"
+  ],
+  [
+   "MetaGPT − one agent, k* > 1",
+   "6",
+   "0/0/6",
+   "−0.50 [−0.66, −0.34]",
+   "58.1 [27.4, 78.4]",
+   "–"
+  ],
+  [
+   "MetaGPT − rule's team, k* > 1",
+   "6",
+   "0/1/5",
+   "−0.37 [−0.56, −0.17]",
+   "14.4 [10.5, 38.3]",
+   "–"
+  ],
+  [
+   "MetaGPT − one agent, no floor projects",
+   "17",
+   "0/0/17",
+   "−0.38 [−0.50, −0.27]",
+   "48.7 [17.1, 89.0]",
+   "–"
+  ]
+ ],
+ "exp5_numbers": {
+  "mg": 0.0235,
+  "g2": 0.347,
+  "policy": 0.3062,
+  "ratio": 54.7627,
+  "wins": 0,
+  "ties": 3,
+  "losses": 17,
+  "n": 20
+ },
+ "exp5_project_rows": [
+  [
+   "KOSASIH_celestrion-nexus-core",
+   "team",
+   "0.00",
+   "0.15",
+   "0.06",
+   "416,396",
+   "6,144"
+  ],
+  [
+   "avict18_speedtester",
+   "single",
+   "0.00",
+   "0.00",
+   "0.00",
+   "143,776",
+   "1,802"
+  ],
+  [
+   "joseph-crowley_directory-to-markdown",
+   "single",
+   "0.00",
+   "0.00",
+   "0.00",
+   "98,469",
+   "2,186"
+  ],
+  [
+   "leronru_InfiNet",
+   "single",
+   "0.00",
+   "0.03",
+   "0.03",
+   "253,237",
+   "3,254"
+  ],
+  [
+   "maximalmaxx_clipboardy",
+   "single",
+   "0.00",
+   "0.62",
+   "0.71",
+   "636,051",
+   "6,295"
+  ],
+  [
+   "tsensei_Semantic-Markdown-Parser",
+   "team",
+   "0.00",
+   "0.73",
+   "0.79",
+   "388,864",
+   "4,371"
+  ],
+  [
+   "AlienMajik_SnoopR",
+   "single",
+   "0.00",
+   "0.27",
+   "0.23",
+   "387,059",
+   "4,076"
+  ],
+  [
+   "The-Swarm-Corporation_swarm-shield",
+   "single",
+   "0.00",
+   "0.09",
+   "0.06",
+   "83,000",
+   "4,873"
+  ],
+  [
+   "cbornet_blockbuster",
+   "single",
+   "0.00",
+   "0.11",
+   "0.05",
+   "164,701",
+   "4,732"
+  ],
+  [
+   "semgrep_mcp",
+   "single",
+   "0.00",
+   "0.19",
+   "0.28",
+   "164,985",
+   "6,186"
+  ],
+  [
+   "ArborParser",
+   "team",
+   "0.00",
+   "0.28",
+   "0.00",
+   "619,764",
+   "9,198"
+  ],
+  [
+   "Sikerdebaard_ducopy",
+   "team",
+   "0.00",
+   "0.44",
+   "0.23",
+   "619,299",
+   "12,709"
+  ],
+  [
+   "dbfriend",
+   "single",
+   "0.00",
+   "0.27",
+   "0.27",
+   "612,731",
+   "6,112"
+  ],
+  [
+   "geeknik_jwt-scanner",
+   "single",
+   "0.00",
+   "0.60",
+   "0.67",
+   "147,470",
+   "11,909"
+  ],
+  [
+   "gpubench",
+   "single",
+   "0.00",
+   "0.29",
+   "0.27",
+   "210,571",
+   "13,323"
+  ],
+  [
+   "langchain_mcp_tools",
+   "single",
+   "0.00",
+   "1.00",
+   "0.87",
+   "609,889",
+   "5,775"
+  ],
+  [
+   "muhammadibrahim",
+   "single",
+   "0.47",
+   "0.49",
+   "0.47",
+   "43,119",
+   "3,443"
+  ],
+  [
+   "nsm_port_scanner",
+   "single",
+   "0.00",
+   "0.00",
+   "0.00",
+   "424,560",
+   "6,983"
+  ],
+  [
+   "symeval",
+   "team",
+   "0.00",
+   "0.83",
+   "0.57",
+   "612,167",
+   "16,190"
+  ],
+  [
+   "xqtr_feedln",
+   "team",
+   "0.00",
+   "0.56",
+   "0.56",
+   "69,603",
+   "4,075"
+  ]
+ ],
+ "exp6": "{i:The missing comparison.} The post hoc check in Section XI-A compares one agent with the two-agent cut of the rule's hierarchy, but three team projects of Experiment 3 (k* = 6, 8 and 8) had no two-agent run. Experiment 6 ran exactly that comparison, with one agent and the two-agent cut (H2) three times each on those projects, with gpt-6-luna and the Experiment 3 environments. It was registered as descriptive, because three projects allow no test. One agent passed more tests on all 3 projects, by +0.39 on average (+0.06, +0.86, +0.25), and the split used a median 1.6 times as many tokens. In ArborParser the two-agent team passed no test in any run, because one agent's module contained a single error that stopped the whole test suite before any test ran. One bad module can therefore sink a team's program. With these runs, all 6 team projects now have a matched two-agent comparison, and one agent passed +0.22 [+0.03, +0.46] more tests, was better on 4, tied on 1 and worse on 1. Only one project needed a split by the registered margin of 0.10.",
+ "exp6_numbers": {
+  "n": 3,
+  "mean": 0.3916,
+  "all_mean": 0.2214,
+  "all_ci": [
+   0.027,
+   0.4558
+  ],
+  "all_n": 6
+ },
+ "exp7": null,
+ "robust_rows": [
+  [
+   "Registered analysis (project bootstrap)",
+   "+0.14",
+   "[+0.04, +0.26]",
+   "9 of 14 projects favor one agent, 4 ties, exact sign-flip p (one-sided) = 0.0059, Holm-adjusted 0.024"
+  ],
+  [
+   "Two-level bootstrap (projects, then runs within projects)",
+   "+0.14",
+   "[+0.04, +0.26]",
+   ""
+  ],
+  [
+   "Leave one project out (14 analyses)",
+   "+0.08 to +0.15",
+   "–",
+   "lowest lower bound of the 14 intervals = 0.023"
+  ],
+  [
+   "Projects whose reference passes at least 5 tests",
+   "+0.15",
+   "[+0.04, +0.27]",
+   "13 projects"
+  ],
+  [
+   "Median project difference",
+   "+0.03",
+   "–",
+   "several ties at 0 pull the median down"
+  ],
+  [
+   "Runs passing no test (one agent / split)",
+   "0.36 / 0.60",
+   "–",
+   ""
+  ],
+  [
+   "Tokens, split ÷ one agent (median)",
+   "1.45",
+   "–",
+   ""
+  ],
+  [
+   "Team projects, one agent − two-agent cut (Exp. 3 and 6)",
+   "+0.22",
+   "[+0.03, +0.46]",
+   "6 projects, descriptive"
+  ]
+ ],
+ "robust": "Table @@T:robust@@ checks the one significant registered result, one agent against the best two-agent split on the 14 single-agent projects, in several ways. The interval stays above zero with a two-level bootstrap, when any single project is left out and when projects with few reference tests are removed. The median is smaller because several projects tie at zero. The last rows extend the comparison to the team projects.",
+ "rq_rows": [
+  [
+   "RQ1: Can the design tell when one agent is enough?",
+   "V, VI, VIII, X-B, X-C, XI-A",
+   "When k* = 1, yes: one agent beat the split (+0.14, p = 0.024). But one agent was also enough where k* > 1, and the rule predicted no better than size rules."
+  ],
+  [
+   "RQ2: Do recommended teams beat one agent and random teams?",
+   "VII, VIII, X-A, XI-A",
+   "No. Fewer tokens than duty-level random teams, but never reliably more tests than one agent, at about 2.5 times the tokens. MetaGPT did worse still."
+  ],
+  [
+   "RQ3: Why do large teams fail, and does a shared interface help?",
+   "VIII-C, IX, X-A, X-B",
+   "Modules written by different agents did not fit together. A shared interface contract did not help."
+  ]
+ ]
+}

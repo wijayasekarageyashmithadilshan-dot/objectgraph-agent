@@ -103,5 +103,42 @@
     "failed_runs": 1,
     "budget_stops": 0,
     "note": "19 eligible; 4 excluded before any call; 15 analysed (pool A 7, pool B 8); one G2 run of level4/eqld_nlsh failed on a provider rate limit after 5 retries and is missing"
+  },
+  {
+    "experiment": "5",
+    "registered": 20,
+    "analysed": 20,
+    "excluded": 0,
+    "development_only": 0,
+    "exclusion_reasons": {},
+    "plan_tags": [
+      "prereg-v1.19",
+      "prereg-v1.20"
+    ],
+    "model": "gpt-6-luna",
+    "provider": "azure",
+    "settings": "reasoning low, temperature 0.0, 16,000 output tokens per call",
+    "runs": 60,
+    "failed_runs": 0,
+    "budget_stops": 0,
+    "note": "rows count the one-agent re-run; MetaGPT 0.8.1 ran 20 runs (5 reached the 600,000-token cap); a first, rate-limited run is kept in results/experiment_5_run1_rate_limited and not pooled"
+  },
+  {
+    "experiment": "6",
+    "registered": 3,
+    "analysed": 3,
+    "excluded": 0,
+    "development_only": 0,
+    "exclusion_reasons": {},
+    "plan_tags": [
+      "prereg-v1.20"
+    ],
+    "model": "gpt-6-luna",
+    "provider": "azure",
+    "settings": "reasoning low, temperature 0.0, 16,000 output tokens per call",
+    "runs": 18,
+    "failed_runs": 0,
+    "budget_stops": 0,
+    "note": "descriptive"
   }
 ]

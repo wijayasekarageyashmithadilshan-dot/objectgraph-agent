@@ -102,6 +102,21 @@ add_experiment("4", "experiment_4", "exp3_model", reg4, {x["task"]: x["reason"] 
                note="19 eligible; 4 excluded before any call; 15 analysed (pool A 7, pool B 8); "
                     "one G2 run of level4/eqld_nlsh failed on a provider rate limit after 5 retries and is missing")
 
+# Experiment 5: one agent re-run (G2_now) in results/experiment_5; MetaGPT runs in results/experiment_5/metagpt
+reg5 = [k["task"] for ks in s3["kept"].values() for k in ks]
+mg = list(result_files(R / "experiment_5/metagpt"))
+add_experiment("5", "experiment_5", "exp3_model", reg5, {},
+               note=f"rows count the one-agent re-run; MetaGPT 0.8.1 ran {sum(len(d['rows']) for d in mg)} runs "
+                    f"({sum(bool(r.get('stopped_by_budget')) for d in mg for r in d['rows'])} reached the 600,000-token cap); "
+                    "a first, rate-limited run is kept in results/experiment_5_run1_rate_limited and not pooled")
+# Experiment 6: the two-agent cut on the 3 team projects with k* > 2
+s6 = json.loads((R / "experiment_6/exp6_selected.json").read_text())
+add_experiment("6", "experiment_6", "exp3_model", [k["task"] for k in s6["kept"]["team"]], {}, note="descriptive")
+# Experiment 7: second-model replication (present once its results exist)
+if any((R / "experiment_7").glob("level*.json")):
+    s7 = json.loads((R / "experiment_7/exp7_selected.json").read_text())
+    add_experiment("7", "experiment_7", "exp7_model", [k["task"] for ks in s7["kept"].values() for k in ks], {})
+
 out = R / "synthesis"
 with open(out / "run_ledger.csv", "w", newline="") as fh:
     cols = ["experiment", "project", "status", "reason", "plan_tag", "model", "provider", "runs", "conditions",

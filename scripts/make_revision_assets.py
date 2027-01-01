@@ -257,7 +257,7 @@ def main() -> None:
         f"{cc['runs']} multi-agent runs, the weight of design dependencies cut between agents was only weakly related to "
         f"integration failure (Spearman ρ = {cc['spearman_rho']:.2f}, p = {cc['p']:.2f}), so coupling in the design is at best "
         "a weak proxy for coordination cost at run time. "
-        "Section X-A places these pass rates next to those published by the RealBench authors.")
+        "Section XI-A places these pass rates next to those published by the RealBench authors.")
     E4 = json.loads((ROOT / "results/experiment_4/summary.json").read_text())
     Q4x = E4["questions"]; D4 = json.loads((ROOT / "results/experiment_4/diagnosis.json").read_text())["by_team_size"]
     T4 = json.loads((ROOT / "results/experiment_4/token_total.json").read_text())
@@ -421,7 +421,7 @@ def main() -> None:
         "it, and the result holds when any single project is left out. But one agent was also at least as good where the rule "
         "recommends a team, so the registered comparison of the rule’s policy with always using one agent was not supported "
         "(Section VIII-B), design size did not modulate the effect, and neither the rule nor simple size rules predicted where "
-        "a split pays better than the default of one agent (Section X-A, Table @@T:detector@@). The class diagram therefore did not "
+        "a split pays better than the default of one agent (Section XI-A, Table @@T:detector@@). The class diagram therefore did not "
         "separate projects that need a team from projects that do not, and within the designs studied none needed one. This "
         "agrees with peer-reviewed reports that generated multi-agent systems often trail a single agent at higher cost "
         "{cite:jwalapuram2026illusion} and that many efficiency gains appear where a single agent already does well "
@@ -460,28 +460,32 @@ def main() -> None:
         "whether a UML class diagram can make that decision. A deterministic rule on the design’s duty graph, which needs no "
         "model call, was right when it said one agent. Splitting such designs cost both correctness and tokens. But one agent was "
         "also as good where it recommended a team, and the teams it recommended never reliably beat one agent with any of four "
-        "models, so as a policy it was no better than always using one agent. A post hoc check found no better prediction of "
+        "models, so as a policy it was no better than always using one agent. A published role-based system, MetaGPT, did much worse than one agent at far higher cost. A post hoc check found no better prediction of "
         "where splitting pays than simple size rules give, so the rule’s added predictive value remains unestablished, and the coupling that a class diagram records did not capture the cost of coordinating agents. For "
         "practitioners, the evidence supports one agent as the default for designs of this size, with a team considered only "
         "when one agent demonstrably runs out of capacity. For researchers, any method that sizes agent teams should be compared "
         "with a single agent and with the policy of always using one, and the released pre-registrations, cached responses and "
         "failure classifier provide that baseline for future work on coordination-aware sizing, integration repair between "
         "agents and designs written from requirements.")
+    XT = json.loads((ROOT / "paper/generated/extensions.json").read_text())
+    N5, has7 = XT["exp5_numbers"], bool(XT.get("exp7"))
     REV["abstract"] = (
-        "Teams of coding agents built on large language models (LLMs) are usually sized by hand or by costly search, yet "
-        "a single agent is often enough. This article asks whether the design of a program can tell, before any code is "
-        "written, whether to split the work among agents and how. ObjectGraph-Agent reads a Unified Modeling Language (UML) "
-        "class diagram, builds a graph of the design’s duties and cuts it at the size that maximizes modularization quality, "
-        "which may be a single agent. The rule needs no model call. We tested it on public "
-        "benchmarks in five pre-registered experiments with four LLMs. When the rule chose one agent, one agent passed more "
-        f"tests than a two-agent split on {q4['wins']} of {nS} fresh projects. When it chose a team, the "
-        "team never reliably beat one agent and used about "
-        f"{pl['median_token_ratio']:.1f} times as many tokens. As a policy, the rule was no better than always using one "
-        "agent, and it did not predict where splitting pays better than simple size rules. Large teams failed mainly because modules written by different agents did not fit together, and "
-        "a shared interface given to all agents did not fix this. The main contribution is this pre-registered evidence "
-        "that, for current coding agents, splitting a program by its design does not pay, together with the open harness, "
-        "data and failure analysis behind it. In practice, developers should start with one agent and test any "
-        "team-sizing method against that default.")
+        "Teams of coding agents built on large language models (LLMs) are usually sized by hand or by costly search. This "
+        "article tests whether a program’s design can decide, before any code is written, whether to split the work among "
+        "agents and how. ObjectGraph-Agent reads a Unified Modeling Language (UML) class diagram, builds a graph of the "
+        "design’s duties and cuts it at the size that maximizes modularization quality, which may be one agent, without any "
+        "model call. In " + ("eight" if has7 else "seven") + " pre-registered experiments with four LLMs on public benchmarks, "
+        "one agent was as good as or better than every team. When the rule chose one agent, one agent passed more tests "
+        f"than a two-agent split on {q4['wins']} of {nS} fresh projects"
+        + (", and this held with a second model" if has7 and XT["exp7_numbers"]["r1"]["replicated_p_lt_0_05"] else "") + ". "
+        "When it chose a team, the team never reliably beat one agent and used about "
+        f"{pl['median_token_ratio']:.1f} times as many tokens. A published multi-agent system, MetaGPT, passed "
+        f"{100 * N5['mg']:.0f}% of the tests against {100 * N5['g2']:.0f}% for one agent, at {N5['ratio']:.0f} times the "
+        "tokens. As a policy, the rule was no better than always using one agent, and it predicted where splitting pays no "
+        "better than simple size rules. Large teams failed mainly because modules written by different agents did not fit "
+        "together, and a shared interface did not fix this. The contribution is this pre-registered evidence, with the open "
+        "harness, data and failure analysis behind it. Developers should start with one agent and test any team-sizing "
+        "method against that default.")
     REV["abstract"] = REV["abstract"].replace("(mean -", "(mean −").replace("interval -", "interval −")
     REV["exp4"] = [t.replace("change -", "change −") for t in REV["exp4"]]
     (ROOT / "paper/generated/revision.json").write_text(json.dumps(REV, indent=1, ensure_ascii=False))
