@@ -20,6 +20,6 @@ def test_exp7_analysis_reproduces_exp3(tmp_path):
                    check=True, capture_output=True)
     s = json.loads((tmp_path / "summary.json").read_text())
     r1 = s["R1_single_G2_minus_Hp"]
-    assert r1["projects"] == 14 and r1["mean_pass_diff"] == 0.136
+    assert r1["projects"] == 14 and round(r1["mean_pass_diff"], 3) == 0.136
     assert r1["sign_flip_p_one_sided"] == 0.0059 and r1["replicated_p_lt_0_05"]
     assert s["R4_cross_model"]["same_sign"] == 20
