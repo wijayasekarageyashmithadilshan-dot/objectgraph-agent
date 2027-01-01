@@ -1,0 +1,34 @@
+{
+  "task": "level1/joseph-crowley_directory-to-markdown",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.18",
+  "reference_passed": 15,
+  "recovered_from_log": {
+    "job_id": "163823200791",
+    "run_id": "52914081050"
+  },
+  "source_log": "level1__joseph-crowley_directory-to-markdown.joblog.txt",
+  "dry_run": false,
+  "rows": [
+    {
+      "run_id": 0,
+      "passed": 0,
+      "reference_passed": 15,
+      "pass_rate": 0.0,
+      "tokens": 146020,
+      "calls": 48,
+      "files_generated": 0,
+      "mapped_by_path": 0,
+      "mapped_by_name": 0,
+      "required_files": 1,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "seconds": 284.0,
+      "recovered_from_log": {
+        "job_id": "163823200791",
+        "run_id": "52914081050"
+      }
+    }
+  ],
+  "failed_runs": []
+}

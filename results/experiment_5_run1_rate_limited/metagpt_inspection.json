@@ -1,525 +1,543 @@
 [
-  {
-    "task": "level1/KOSASIH_celestrion-nexus-core",
-    "run": "run0",
-    "category": "mapped_tests_fail",
-    "files": 20,
-    "python_by_extension": 9,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 3,
-      "by_path": 3,
-      "by_name": 0
-    },
-    "missing": [],
-    "passed": 0,
-    "relay_status_counts": {
-      "429": 50,
-      "200": 30
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 07:03:37.673 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:04:01.738 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:04:05.427 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 07:04:05.428 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+ {
+  "task": "level1/KOSASIH_celestrion-nexus-core",
+  "run": "run0",
+  "category": "mapped_tests_fail",
+  "files": 20,
+  "python_by_extension": 9,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 3,
+   "by_path": 3,
+   "by_name": 0
   },
-  {
-    "task": "level1/avict18_speedtester",
-    "run": "run0",
-    "category": "mapped_tests_fail",
-    "files": 14,
-    "python_by_extension": 2,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 1,
-      "by_path": 1,
-      "by_name": 0
-    },
-    "missing": [],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 17
-    },
-    "ended_with_rate_limit_error": false,
-    "metagpt_log_errors": [
-      "## Errors and Platform Notes",
-      "2026-12-31 06:47:28.839 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
-    ]
+  "missing": [],
+  "passed": 0,
+  "relay_status_counts": {
+   "429": 50,
+   "200": 30
   },
-  {
-    "task": "level1/leronru_InfiNet",
-    "run": "run0",
-    "category": "name_not_python",
-    "files": 13,
-    "python_by_extension": 0,
-    "py_name_with_text_appended": [
-      "leronru_infinet/leronru_infinet/InfiNet.py \u2014 Define DiagnosticResult and implement SafetyPolicy sanitization, consent, and simulation-labeling utilities; these are prerequisites for safe features.",
-      "leronru_infinet/leronru_infinet/InfiNet.py \u2014 Implement LocalStore for minimized local logs and readable report persistence, with graceful handling of file errors."
-    ],
-    "mapping": {
-      "required": 1,
-      "by_path": 0,
-      "by_name": 0
-    },
-    "missing": [
-      "InfiNet.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 15,
-      "429": 37
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "   except (AttributeError, NotImplementedError, OSError) as error:",
-      "2026-12-31 06:58:25.486 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:58:58.020 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 06:58:58.021 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 07:03:37.673 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:04:01.738 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:04:05.427 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 07:04:05.428 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level1/avict18_speedtester",
+  "run": "run0",
+  "category": "mapped_tests_fail",
+  "files": 14,
+  "python_by_extension": 2,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 1,
+   "by_path": 1,
+   "by_name": 0
   },
-  {
-    "task": "level1/maximalmaxx_clipboardy",
-    "run": "run0",
-    "category": "name_not_python",
-    "files": 11,
-    "python_by_extension": 0,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 1,
-      "by_path": 0,
-      "by_name": 0
-    },
-    "missing": [
-      "src/clipboardy.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 7,
-      "429": 18
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 06:33:51.446 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:33:54.552 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 06:33:54.553 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "missing": [],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 17
   },
-  {
-    "task": "level1/tsensei_Semantic-Markdown-Parser",
-    "run": "run0",
-    "category": "partly_mapped",
-    "files": 13,
-    "python_by_extension": 1,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 4,
-      "by_path": 1,
-      "by_name": 0
-    },
-    "missing": [
-      "markdown_parser.py",
-      "text_splitter.py",
-      "token_encoder/__init__.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "429": 56,
-      "200": 8
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 07:08:02.026 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:08:03.653 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:08:39.873 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 07:08:39.876 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "ended_with_rate_limit_error": false,
+  "metagpt_log_errors": [
+   "## Errors and Platform Notes",
+   "2026-12-31 06:47:28.839 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level1/leronru_InfiNet",
+  "run": "run0",
+  "category": "name_not_python",
+  "files": 13,
+  "python_by_extension": 0,
+  "py_name_with_text_appended": [
+   "leronru_infinet/leronru_infinet/InfiNet.py \u2014 Define DiagnosticResult and implement SafetyPolicy sanitization, consent, and simulation-labeling utilities; these are prerequisites for safe features.",
+   "leronru_infinet/leronru_infinet/InfiNet.py \u2014 Implement LocalStore for minimized local logs and readable report persistence, with graceful handling of file errors."
+  ],
+  "mapping": {
+   "required": 1,
+   "by_path": 0,
+   "by_name": 0
   },
-  {
-    "task": "level2/AlienMajik_SnoopR",
-    "run": "run0",
-    "category": "mapped_tests_fail",
-    "files": 12,
-    "python_by_extension": 2,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 1,
-      "by_path": 1,
-      "by_name": 0
-    },
-    "missing": [],
-    "passed": 0,
-    "relay_status_counts": {
-      "429": 29,
-      "200": 12
-    },
-    "ended_with_rate_limit_error": false,
-    "metagpt_log_errors": [
-      "2026-12-31 06:42:28.107 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:42:29.773 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
-    ]
+  "missing": [
+   "InfiNet.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 15,
+   "429": 37
   },
-  {
-    "task": "level2/The-Swarm-Corporation_swarm-shield",
-    "run": "run0",
-    "category": "mapped_tests_fail",
-    "files": 12,
-    "python_by_extension": 2,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 2,
-      "by_path": 2,
-      "by_name": 0
-    },
-    "missing": [],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 10,
-      "429": 3
-    },
-    "ended_with_rate_limit_error": false,
-    "metagpt_log_errors": [
-      "2026-12-31 06:44:04.851 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:44:07.528 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
-    ]
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "   except (AttributeError, NotImplementedError, OSError) as error:",
+   "2026-12-31 06:58:25.486 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:58:58.020 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 06:58:58.021 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level1/maximalmaxx_clipboardy",
+  "run": "run0",
+  "category": "name_not_python",
+  "files": 11,
+  "python_by_extension": 0,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 1,
+   "by_path": 0,
+   "by_name": 0
   },
-  {
-    "task": "level2/cbornet_blockbuster",
-    "run": "run0",
-    "category": "not_mapped",
-    "files": 21,
-    "python_by_extension": 10,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 2,
-      "by_path": 0,
-      "by_name": 0
-    },
-    "missing": [
-      "blockbuster/__init__.py",
-      "blockbuster/blockbuster.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 34,
-      "429": 94
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 06:40:31.742 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "1. No. The implementation meets the aggregation requirement, but `_load_wrapper()` treats every `ImportError` raised while importing a family module as if that family were unavailable. This can silently hide a broken family module or one of its missing dependencies.",
-      "1. Narrow `_load_wrapper()`\u2019s import-error handling. Skip only when the family module itself is unavailable; allow import errors originating inside an available family module to propagate. For example, catch `ModuleNotFoundError` and check whether `error.name == module_name` before returning `None`;",
-      "2026-12-31 06:40:58.040 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:41:01.023 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 06:41:01.024 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "missing": [
+   "src/clipboardy.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 7,
+   "429": 18
   },
-  {
-    "task": "level2/semgrep_mcp",
-    "run": "run0",
-    "category": "mapped_tests_fail",
-    "files": 17,
-    "python_by_extension": 5,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 3,
-      "by_path": 3,
-      "by_name": 0
-    },
-    "missing": [],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 31,
-      "429": 25
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 06:55:09.314 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:55:12.202 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 06:55:12.203 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 06:33:51.446 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:33:54.552 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 06:33:54.553 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level1/tsensei_Semantic-Markdown-Parser",
+  "run": "run0",
+  "category": "partly_mapped",
+  "files": 13,
+  "python_by_extension": 1,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 4,
+   "by_path": 1,
+   "by_name": 0
   },
-  {
-    "task": "level3/ArborParser",
-    "run": "run0",
-    "category": "partly_mapped",
-    "files": 16,
-    "python_by_extension": 5,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 6,
-      "by_path": 0,
-      "by_name": 4
-    },
-    "missing": [
-      "src/build_strategy.py",
-      "src/tree.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 23,
-      "429": 89
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "    with pytest.raises(ValueError, match=\"non-empty list\"):",
-      "    with pytest.raises(TypeError, match=\"Source text must be a string\"):",
-      "    with pytest.raises(TypeError, match=\"Every pattern must be a LevelPattern\"):",
-      "2026-12-31 07:08:18.902 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:08:46.157 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 07:08:46.157 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "missing": [
+   "markdown_parser.py",
+   "text_splitter.py",
+   "token_encoder/__init__.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "429": 56,
+   "200": 8
   },
-  {
-    "task": "level3/Sikerdebaard_ducopy",
-    "run": "run0",
-    "category": "not_mapped",
-    "files": 14,
-    "python_by_extension": 2,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 6,
-      "by_path": 0,
-      "by_name": 0
-    },
-    "missing": [
-      "src/apikeygenerator.py",
-      "src/cli.py",
-      "src/client.py",
-      "src/ducopy.py",
-      "src/models.py",
-      "src/utils.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "429": 89,
-      "200": 15
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "1. No. The policy supports bounded retries and transient failure detection, but `delay()` can raise `OverflowError` for a sufficiently large `attempt`: the exponential is computed before the result is capped. Check whether the delay has reached the cap before exponentiating, or use a capped calculat",
-      "2. Otherwise, the retry logic is correct: it recognizes the configured transient status codes and `httpx.TransportError`, and `max_attempts` includes the initial request.",
-      "6. Yes. The module uses `httpx.TransportError` directly and does not depend on or duplicate behavior from other files.",
-      "2026-12-31 07:10:56.812 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:11:13.846 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 07:11:13.847 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 07:08:02.026 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:08:03.653 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:08:39.873 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 07:08:39.876 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level2/AlienMajik_SnoopR",
+  "run": "run0",
+  "category": "mapped_tests_fail",
+  "files": 12,
+  "python_by_extension": 2,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 1,
+   "by_path": 1,
+   "by_name": 0
   },
-  {
-    "task": "level3/dbfriend",
-    "run": "run0",
-    "category": "name_not_python",
-    "files": 13,
-    "python_by_extension": 0,
-    "py_name_with_text_appended": [
-      "dbfriend/dbfriend/dbfriend.py \u2014 Define shared data structures and implement CLI parsing, secure password retrieval, logging configuration, and input validation."
-    ],
-    "mapping": {
-      "required": 1,
-      "by_path": 0,
-      "by_name": 0
-    },
-    "missing": [
-      "dbfriend.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 14,
-      "429": 37
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 06:38:22.192 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:38:52.213 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 06:38:52.214 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "missing": [],
+  "passed": 0,
+  "relay_status_counts": {
+   "429": 29,
+   "200": 12
   },
-  {
-    "task": "level3/geeknik_jwt-scanner",
-    "run": "run0",
-    "category": "name_not_python",
-    "files": 12,
-    "python_by_extension": 0,
-    "py_name_with_text_appended": [
-      "geeknik_jwt_scanner/geeknik_jwt_scanner/jwt_scanner.py \u2014 define the public data structures, input validation, JWT helpers, bounded HTTP client, and response snapshot handling."
-    ],
-    "mapping": {
-      "required": 1,
-      "by_path": 0,
-      "by_name": 0
-    },
-    "missing": [
-      "jwt_scanner.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "429": 57,
-      "200": 12
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 07:16:07.848 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:16:32.620 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 07:16:32.621 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "ended_with_rate_limit_error": false,
+  "metagpt_log_errors": [
+   "2026-12-31 06:42:28.107 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:42:29.773 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level2/The-Swarm-Corporation_swarm-shield",
+  "run": "run0",
+  "category": "mapped_tests_fail",
+  "files": 12,
+  "python_by_extension": 2,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 2,
+   "by_path": 2,
+   "by_name": 0
   },
-  {
-    "task": "level3/gpubench",
-    "run": "run0",
-    "category": "name_not_python",
-    "files": 12,
-    "python_by_extension": 0,
-    "py_name_with_text_appended": [
-      "gpubench/gpubench/gpubench.py \u2014 Implement configuration, argument parsing, validation, compatibility names, dependency checks, and system information discovery."
-    ],
-    "mapping": {
-      "required": 1,
-      "by_path": 0,
-      "by_name": 0
-    },
-    "missing": [
-      "gpubench.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 10,
-      "429": 18
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 06:47:41.325 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:48:18.615 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 06:48:18.616 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "missing": [],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 10,
+   "429": 3
   },
-  {
-    "task": "level3/langchain_mcp_tools",
-    "run": "run0",
-    "category": "mapped_tests_fail",
-    "files": 12,
-    "python_by_extension": 2,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 1,
-      "by_path": 1,
-      "by_name": 0
-    },
-    "missing": [],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 12
-    },
-    "ended_with_rate_limit_error": false,
-    "metagpt_log_errors": [
-      "2026-12-31 06:32:24.206 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:32:28.125 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
-    ]
+  "ended_with_rate_limit_error": false,
+  "metagpt_log_errors": [
+   "2026-12-31 06:44:04.851 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:44:07.528 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level2/cbornet_blockbuster",
+  "run": "run0",
+  "category": "not_mapped",
+  "files": 21,
+  "python_by_extension": 10,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 2,
+   "by_path": 0,
+   "by_name": 0
   },
-  {
-    "task": "level3/muhammadibrahim",
-    "run": "run0",
-    "category": "passed_some",
-    "files": 13,
-    "python_by_extension": 3,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 2,
-      "by_path": 2,
-      "by_name": 0
-    },
-    "missing": [],
-    "passed": 8,
-    "relay_status_counts": {
-      "200": 18,
-      "429": 11
-    },
-    "ended_with_rate_limit_error": false,
-    "metagpt_log_errors": [
-      "2026-12-31 06:48:18.444 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:48:26.798 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
-    ]
+  "missing": [
+   "blockbuster/__init__.py",
+   "blockbuster/blockbuster.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 34,
+   "429": 94
   },
-  {
-    "task": "level3/symeval",
-    "run": "run0",
-    "category": "mapped_tests_fail",
-    "files": 15,
-    "python_by_extension": 4,
-    "py_name_with_text_appended": [],
-    "mapping": {
-      "required": 3,
-      "by_path": 3,
-      "by_name": 0
-    },
-    "missing": [],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 19,
-      "429": 18
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "2026-12-31 07:15:48.678 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:16:27.785 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 07:16:30.964 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 07:16:30.965 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 06:40:31.742 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "1. No. The implementation meets the aggregation requirement, but `_load_wrapper()` treats every `ImportError` raised while importing a family module as if that family were unavailable. This can silently hide a broken family module or one of its missing dependencies.",
+   "1. Narrow `_load_wrapper()`\u2019s import-error handling. Skip only when the family module itself is unavailable; allow import errors originating inside an available family module to propagate. For example, catch `ModuleNotFoundError` and check whether `error.name == module_name` before returning `None`;",
+   "2026-12-31 06:40:58.040 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:41:01.023 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 06:41:01.024 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level2/semgrep_mcp",
+  "run": "run0",
+  "category": "mapped_tests_fail",
+  "files": 17,
+  "python_by_extension": 5,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 3,
+   "by_path": 3,
+   "by_name": 0
   },
-  {
-    "task": "level3/xqtr_feedln",
-    "run": "run0",
-    "category": "name_not_python",
-    "files": 12,
-    "python_by_extension": 0,
-    "py_name_with_text_appended": [
-      "xqtr_feedln/xqtr_feedln/feedln.py \u2014 Implement configuration loading/default creation and logging setup."
-    ],
-    "mapping": {
-      "required": 1,
-      "by_path": 0,
-      "by_name": 0
-    },
-    "missing": [
-      "feedln.py"
-    ],
-    "passed": 0,
-    "relay_status_counts": {
-      "200": 13,
-      "429": 33
-    },
-    "ended_with_rate_limit_error": true,
-    "metagpt_log_errors": [
-      "   except (sqlite3.Error, ValueError) as error:",
-      "2026-12-31 06:59:28.723 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
-      "2026-12-31 06:59:32.418 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
-      "2026-12-31 06:59:32.419 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
-      "Traceback (most recent call last):",
-      "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
-    ]
-  }
+  "missing": [],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 31,
+   "429": 25
+  },
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 06:55:09.314 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:55:12.202 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 06:55:12.203 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/ArborParser",
+  "run": "run0",
+  "category": "partly_mapped",
+  "files": 16,
+  "python_by_extension": 5,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 6,
+   "by_path": 0,
+   "by_name": 4
+  },
+  "missing": [
+   "src/build_strategy.py",
+   "src/tree.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 23,
+   "429": 89
+  },
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "    with pytest.raises(ValueError, match=\"non-empty list\"):",
+   "    with pytest.raises(TypeError, match=\"Source text must be a string\"):",
+   "    with pytest.raises(TypeError, match=\"Every pattern must be a LevelPattern\"):",
+   "2026-12-31 07:08:18.902 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:08:46.157 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 07:08:46.157 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/Sikerdebaard_ducopy",
+  "run": "run0",
+  "category": "not_mapped",
+  "files": 14,
+  "python_by_extension": 2,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 6,
+   "by_path": 0,
+   "by_name": 0
+  },
+  "missing": [
+   "src/apikeygenerator.py",
+   "src/cli.py",
+   "src/client.py",
+   "src/ducopy.py",
+   "src/models.py",
+   "src/utils.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "429": 89,
+   "200": 15
+  },
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "1. No. The policy supports bounded retries and transient failure detection, but `delay()` can raise `OverflowError` for a sufficiently large `attempt`: the exponential is computed before the result is capped. Check whether the delay has reached the cap before exponentiating, or use a capped calculat",
+   "2. Otherwise, the retry logic is correct: it recognizes the configured transient status codes and `httpx.TransportError`, and `max_attempts` includes the initial request.",
+   "6. Yes. The module uses `httpx.TransportError` directly and does not depend on or duplicate behavior from other files.",
+   "2026-12-31 07:10:56.812 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:11:13.846 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 07:11:13.847 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/dbfriend",
+  "run": "run0",
+  "category": "name_not_python",
+  "files": 13,
+  "python_by_extension": 0,
+  "py_name_with_text_appended": [
+   "dbfriend/dbfriend/dbfriend.py \u2014 Define shared data structures and implement CLI parsing, secure password retrieval, logging configuration, and input validation."
+  ],
+  "mapping": {
+   "required": 1,
+   "by_path": 0,
+   "by_name": 0
+  },
+  "missing": [
+   "dbfriend.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 14,
+   "429": 37
+  },
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 06:38:22.192 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:38:52.213 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 06:38:52.214 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/geeknik_jwt-scanner",
+  "run": "run0",
+  "category": "name_not_python",
+  "files": 12,
+  "python_by_extension": 0,
+  "py_name_with_text_appended": [
+   "geeknik_jwt_scanner/geeknik_jwt_scanner/jwt_scanner.py \u2014 define the public data structures, input validation, JWT helpers, bounded HTTP client, and response snapshot handling."
+  ],
+  "mapping": {
+   "required": 1,
+   "by_path": 0,
+   "by_name": 0
+  },
+  "missing": [
+   "jwt_scanner.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "429": 57,
+   "200": 12
+  },
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 07:16:07.848 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:16:32.620 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 07:16:32.621 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/gpubench",
+  "run": "run0",
+  "category": "name_not_python",
+  "files": 12,
+  "python_by_extension": 0,
+  "py_name_with_text_appended": [
+   "gpubench/gpubench/gpubench.py \u2014 Implement configuration, argument parsing, validation, compatibility names, dependency checks, and system information discovery."
+  ],
+  "mapping": {
+   "required": 1,
+   "by_path": 0,
+   "by_name": 0
+  },
+  "missing": [
+   "gpubench.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 10,
+   "429": 18
+  },
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 06:47:41.325 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:48:18.615 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 06:48:18.616 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/langchain_mcp_tools",
+  "run": "run0",
+  "category": "mapped_tests_fail",
+  "files": 12,
+  "python_by_extension": 2,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 1,
+   "by_path": 1,
+   "by_name": 0
+  },
+  "missing": [],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 12
+  },
+  "ended_with_rate_limit_error": false,
+  "metagpt_log_errors": [
+   "2026-12-31 06:32:24.206 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:32:28.125 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/muhammadibrahim",
+  "run": "run0",
+  "category": "passed_some",
+  "files": 13,
+  "python_by_extension": 3,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 2,
+   "by_path": 2,
+   "by_name": 0
+  },
+  "missing": [],
+  "passed": 8,
+  "relay_status_counts": {
+   "200": 18,
+   "429": 11
+  },
+  "ended_with_rate_limit_error": false,
+  "metagpt_log_errors": [
+   "2026-12-31 06:48:18.444 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:48:26.798 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS."
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/symeval",
+  "run": "run0",
+  "category": "mapped_tests_fail",
+  "files": 15,
+  "python_by_extension": 4,
+  "py_name_with_text_appended": [],
+  "mapping": {
+   "required": 3,
+   "by_path": 3,
+   "by_name": 0
+  },
+  "missing": [],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 19,
+   "429": 18
+  },
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "2026-12-31 07:15:48.678 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:16:27.785 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 07:16:30.964 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 07:16:30.965 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ },
+ {
+  "task": "level3/xqtr_feedln",
+  "run": "run0",
+  "category": "name_not_python",
+  "files": 12,
+  "python_by_extension": 0,
+  "py_name_with_text_appended": [
+   "xqtr_feedln/xqtr_feedln/feedln.py \u2014 Implement configuration loading/default creation and logging setup."
+  ],
+  "mapping": {
+   "required": 1,
+   "by_path": 0,
+   "by_name": 0
+  },
+  "missing": [
+   "feedln.py"
+  ],
+  "passed": 0,
+  "relay_status_counts": {
+   "200": 13,
+   "429": 33
+  },
+  "ended_with_rate_limit_error": true,
+  "metagpt_log_errors": [
+   "   except (sqlite3.Error, ValueError) as error:",
+   "2026-12-31 06:59:28.723 | WARNING  | metagpt.utils.cost_manager:update_cost:49 - Model gpt-6-luna not found in TOKEN_COSTS.",
+   "2026-12-31 06:59:32.418 | WARNING  | metagpt.utils.common:wrapper:649 - There is a exception in role's execution, in order to resume, we delete the newest role communication message in the role's memory.",
+   "2026-12-31 06:59:32.419 | ERROR    | metagpt.utils.common:wrapper:631 - Exception occurs, start to serialize the project, exp:",
+   "Traceback (most recent call last):",
+   "openai.RateLimitError: Error code: 429 - {'error': {'message': 'Your requests to gpt-6-luna for gpt-6-luna in eastus have exceeded token rate limit.', 'type': 'too_many_requests', 'param': None, 'code': 'rate_limit_exceeded'}}"
+  ],
+  "metagpt_log_tail": ""
+ }
 ]

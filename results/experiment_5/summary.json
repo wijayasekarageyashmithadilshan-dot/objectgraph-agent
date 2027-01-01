@@ -1,56 +1,53 @@
 {
-  "projects": 18,
-  "missing_projects": [
-    "level1/leronru_InfiNet",
-    "level3/nsm_port_scanner"
-  ],
+  "projects": 20,
+  "missing_projects": [],
   "Q1_MG_vs_G2_now": {
     "comparison": "MG - G2_now",
-    "projects": 18,
+    "projects": 20,
     "wins": 0,
-    "losses": 16,
-    "ties": 2,
-    "mean_pass_diff": -0.358,
+    "losses": 17,
+    "ties": 3,
+    "mean_pass_diff": -0.3235,
     "pass_diff_ci90": [
-      -0.4759,
-      -0.2489
+      -0.4369,
+      -0.2197
     ],
     "first_better": false,
     "second_non_inferior": true,
     "sign_flip_p_one_sided": 1.0,
-    "median_token_ratio": 46.8838,
+    "median_token_ratio": 54.7627,
     "token_ratio_ci95": [
-      25.9431,
-      81.3609
+      30.7375,
+      78.8011
     ],
     "holm_p": 1.0
   },
   "Q2_MG_vs_policy": {
     "comparison": "MG - policy (Experiment 3)",
-    "projects": 18,
+    "projects": 20,
     "wins": 0,
-    "losses": 14,
-    "ties": 4,
-    "mean_pass_diff": -0.3127,
+    "losses": 15,
+    "ties": 5,
+    "mean_pass_diff": -0.2827,
     "pass_diff_ci90": [
-      -0.4276,
-      -0.2033
+      -0.3942,
+      -0.1794
     ],
     "first_better": false,
     "second_non_inferior": true,
     "sign_flip_p_one_sided": 1.0,
-    "median_token_ratio": 24.7184,
+    "median_token_ratio": 29.6874,
     "token_ratio_ci95": [
-      14.7207,
-      69.6283
+      16.231,
+      73.1445
     ],
     "holm_p": 1.0
   },
   "Q3_token_ratio_MG_over_G2_now": {
-    "median_token_ratio": 46.8838,
+    "median_token_ratio": 54.7627,
     "token_ratio_ci95": [
-      25.9431,
-      81.3609
+      30.7375,
+      78.8011
     ]
   },
   "reported_without_test": {
@@ -76,22 +73,22 @@
     },
     "MG_vs_G2_single": {
       "comparison": "MG - G2_now (single stratum)",
-      "projects": 12,
+      "projects": 14,
       "wins": 0,
-      "losses": 10,
-      "ties": 2,
-      "mean_pass_diff": -0.2875,
+      "losses": 11,
+      "ties": 3,
+      "mean_pass_diff": -0.2483,
       "pass_diff_ci90": [
-        -0.4344,
-        -0.1578
+        -0.3828,
+        -0.1299
       ],
       "first_better": false,
       "second_non_inferior": true,
       "sign_flip_p_one_sided": 1.0,
-      "median_token_ratio": 39.9221,
+      "median_token_ratio": 52.9173,
       "token_ratio_ci95": [
-        16.4196,
-        97.6043
+        21.2374,
+        90.0214
       ]
     },
     "MG_vs_G2_team": {
@@ -116,54 +113,54 @@
     },
     "drift_G2_now_vs_G2_exp3": {
       "comparison": "G2_now - G2 (Experiment 3)",
-      "projects": 18,
+      "projects": 20,
       "wins": 8,
       "losses": 6,
-      "ties": 4,
-      "mean_pass_diff": 0.0016,
+      "ties": 6,
+      "mean_pass_diff": 0.0015,
       "pass_diff_ci90": [
-        -0.0291,
-        0.0318
+        -0.0263,
+        0.0286
       ],
       "first_better": false,
       "second_non_inferior": true,
       "sign_flip_p_one_sided": 0.4664,
-      "median_token_ratio": 0.9971,
+      "median_token_ratio": 1.0008,
       "token_ratio_ci95": [
-        0.9809,
-        1.0083
+        0.9849,
+        1.0137
       ]
     },
     "without_floor_projects": {
       "comparison": "MG - G2_now, floor projects removed",
-      "projects": 16,
+      "projects": 17,
       "wins": 0,
-      "losses": 16,
+      "losses": 17,
       "ties": 0,
-      "mean_pass_diff": -0.4027,
+      "mean_pass_diff": -0.3805,
       "pass_diff_ci90": [
-        -0.5218,
-        -0.29
+        -0.4966,
+        -0.269
       ],
       "first_better": false,
       "second_non_inferior": true,
       "sign_flip_p_one_sided": 1.0,
-      "median_token_ratio": 43.2699,
+      "median_token_ratio": 48.7292,
       "token_ratio_ci95": [
         17.0805,
         88.9713
       ]
     },
     "mean_pass": {
-      "MG": 0.0261,
-      "G2_now": 0.3841,
-      "policy": 0.3388
+      "MG": 0.0235,
+      "G2_now": 0.347,
+      "policy": 0.3062
     },
     "runs_passing_no_test": {
-      "MG": 17,
-      "MG_runs": 18,
-      "G2_now": 12,
-      "G2_now_runs": 54
+      "MG": 19,
+      "MG_runs": 20,
+      "G2_now": 17,
+      "G2_now_runs": 60
     },
     "MG_budget_stops": 5,
     "MG_timeouts": 0
@@ -465,6 +462,56 @@
       "policy_exp3": {
         "pass": 0.6667,
         "tokens": 11641.666666666666,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level1/leronru_InfiNet": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 253237,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.02563333333333333,
+        "tokens": 3254.3333333333335,
+        "runs": 3,
+        "zero_runs": 2,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.02563333333333333,
+        "tokens": 3198,
+        "k": 1,
+        "runs": 3
+      }
+    },
+    "level3/nsm_port_scanner": {
+      "stratum": "single",
+      "MG": {
+        "pass": 0.0,
+        "tokens": 424560,
+        "runs": 1,
+        "zero_runs": 1,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "G2_now": {
+        "pass": 0.0,
+        "tokens": 6983.333333333333,
+        "runs": 3,
+        "zero_runs": 3,
+        "budget_stops": 0,
+        "timeouts": 0
+      },
+      "policy_exp3": {
+        "pass": 0.0,
+        "tokens": 6327,
         "k": 1,
         "runs": 3
       }

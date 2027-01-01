@@ -1,0 +1,10 @@
+job_id=163823200791 run_id=52914081050
+level1/joseph-crowley_directory-to-markdown: mapping check OK (reference 15, mapped reference 15, missing 0)
+level1/joseph-crowley_directory-to-markdown: reference passes 15 -> usable
+level1/joseph-crowley_directory-to-markdown: k*=1 -> single stratum, 3 runs
+level1/joseph-crowley_directory-to-markdown G2 run0: k=1 pass=0.0 (0/15) tokens=2082
+level1/joseph-crowley_directory-to-markdown G2 run1: k=1 pass=0.0 (0/15) tokens=2282
+level1/joseph-crowley_directory-to-markdown G2 run2: k=1 pass=0.0 (0/15) tokens=2386
+level1/joseph-crowley_directory-to-markdown: new tokens sent this job = 3591 in + 3159 out
+level1/joseph-crowley_directory-to-markdown MG run0: pass=0.0 (0/15) tokens=146020 calls=48 files=0 mapped=0+0/1 budget_stop=False timeout=False 284.0s
+level1/joseph-crowley_directory-to-markdown: tokens this job = 146020

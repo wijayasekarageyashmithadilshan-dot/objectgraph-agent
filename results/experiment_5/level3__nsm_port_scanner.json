@@ -1,0 +1,102 @@
+{
+  "task": "level3/nsm_port_scanner",
+  "model": "gpt-6-luna",
+  "provider": "azure",
+  "plan_tag": "prereg-v1.20",
+  "git": {
+    "commit": "90141ae4749d9de99ed1db270be14d38f1c01533",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 23,
+  "rows": [
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6930,
+      "architect_tokens": 0,
+      "input_tokens": 2082,
+      "output_tokens": 4848,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [
+        "nsm_port_scanner.py"
+      ],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7270,
+      "architect_tokens": 0,
+      "input_tokens": 2082,
+      "output_tokens": 5188,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [
+        "nsm_port_scanner.py"
+      ],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 6750,
+      "architect_tokens": 0,
+      "input_tokens": 2082,
+      "output_tokens": 4668,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [
+        "nsm_port_scanner.py"
+      ],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

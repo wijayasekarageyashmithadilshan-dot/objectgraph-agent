@@ -6,5 +6,13 @@
     "errors": 0,
     "total": 3,
     "reason": ""
+  },
+  "level3/nsm_port_scanner": {
+    "usable": true,
+    "passed": 23,
+    "failed": 1,
+    "errors": 0,
+    "total": 24,
+    "reason": ""
   }
 }

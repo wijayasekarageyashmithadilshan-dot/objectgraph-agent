@@ -1,0 +1,43 @@
+{
+  "task": "level1/leronru_InfiNet",
+  "model": "gpt-6-luna",
+  "plan_tag": "prereg-v1.20",
+  "git": {
+    "commit": "90141ae4749d9de99ed1db270be14d38f1c01533",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 13,
+  "dry_run": false,
+  "rows": [
+    {
+      "project": "level1/leronru_InfiNet",
+      "condition": "MG",
+      "description": "MetaGPT 0.8.1, default settings",
+      "run_id": 0,
+      "tokens": 253237,
+      "input_tokens": 220193,
+      "output_tokens": 33044,
+      "reasoning_tokens": 3458,
+      "calls": 22,
+      "refused_calls": 0,
+      "provider_errors": 0,
+      "provider_refused": false,
+      "cap": 600000,
+      "stopped_by_budget": false,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 382.1,
+      "files_generated": 0,
+      "required_files": 1,
+      "mapped_by_path": 0,
+      "mapped_by_name": 0,
+      "missing_files": 1,
+      "passed": 0,
+      "reference_passed": 13,
+      "pass_rate": 0.0
+    }
+  ],
+  "failed_runs": [],
+  "job_tokens": 253237
+}
