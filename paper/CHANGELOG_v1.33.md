@@ -59,3 +59,5 @@ Build: paper 20 pages; abstract 249 words; layout check clean (page 5 has a full
 | 8 | 7 pt text in dense tables | Tables II and XIII | Raised to 8 pt | Resolved |
 
 Layout check: clean, 20 pages. **Still open (authors):** issue 1 (similarity check), issue 2 (new release, new Zenodo DOI, update [44] and the tag), issue 9 (confirm the current IEEE Access template), issue 10 (confirm the DevBench licence for the pilot files in the repository).
+
+**Issue 9 (template), checked 1 Jan 2027:** the IEEE Access submission guidelines page links to the Word template **Access-Template-2024.docx**, the same file this manuscript is built on. The LaTeX template on that page is dated 2026-05-13. Either is accepted, because the journal requires "a Word or LaTeX file and a PDF". The Overleaf LaTeX template found online (created December 2019, DOI line "ACCESS.2017.DOI", footer "VOLUME 4, 2016") is older and should not be used. **Resolved.**
