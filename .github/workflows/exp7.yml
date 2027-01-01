@@ -1,0 +1,193 @@
+# Experiment 7 (plan v1.21): second-model replication. The Experiment 3 comparison of one agent with two-agent
+# splits on the same 20 RealBench projects (14 single: G2, Hp; 6 team: G2, G7, H2), 3 runs each, with
+# deepseek/deepseek-v4.1-flash-1214-free through TokenRouter (secret TOKENROUTER_API_KEY).
+# Create the release tag prereg-v1.21 first. Expected 2-4 million tokens (free tier).
+# To repeat only failed runs: give the run ID of the earlier attempt in reuse_run_id; its completed runs are
+# answered from its cache and cost nothing.
+name: Experiment 7 (second model, v1.21)
+
+on:
+  workflow_dispatch:
+    inputs:
+      only_task:
+        description: "Run only these projects (space-separated, e.g. level3/ArborParser); leave empty for all 20"
+        required: false
+        default: ""
+      reuse_run_id:
+        description: "Earlier Experiment 7 run ID whose completed runs should be reused (only to repeat failed runs)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PIP_MAIN: numpy scipy networkx pandas matplotlib scikit-learn infomap pyyaml openai httpx
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download RealBench and keep the 20 projects (no model calls)
+        id: pick
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install pyyaml gdown
+          /tmp/main/bin/gdown 1RB3jUmD-6JvqvE5M1E5w_xYaxz3PC_T3 -O /tmp/rb.zip
+          cd /tmp && unzip -q rb.zip -x "__MACOSX/*" && cd -
+          /tmp/main/bin/python - <<'EOF'
+          import json, os, shutil
+          from pathlib import Path
+          data = next(Path("/tmp").rglob("projs_filtered_uml"))
+          sel = json.load(open("results/experiment_7/exp7_selected.json"))["kept"]
+          tasks = [k["task"] for k in sel["single"] + sel["team"]]
+          only = "${{ inputs.only_task }}".split()
+          if only:
+              bad = [t for t in only if t not in tasks]
+              if bad:
+                  raise SystemExit(f"only_task must be among {tasks}; not found: {bad}")
+              tasks = only
+          for t in tasks:
+              level, name = t.split("/", 1)
+              src = next(p for p in (data / level).glob(f"*/{name}") if p.is_dir())
+              shutil.copytree(src, Path("/tmp/subset/projs_filtered_uml") / level / src.parent.name / name)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("matrix=" + json.dumps(tasks) + "\n")
+          print(len(tasks), "projects:", tasks)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: realbench-subset-e7
+          path: /tmp/subset
+          retention-days: 2
+
+  dev:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: One short test call with the registered settings (checks key and model)
+        env:
+          TOKENROUTER_API_KEY: ${{ secrets.TOKENROUTER_API_KEY }}
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install pyyaml openai
+          /tmp/main/bin/python - <<'EOF'
+          import os, yaml
+          from openai import OpenAI
+          from objectgraph.llm import OPENAI_COMPATIBLE
+          plan = yaml.safe_load(open("prereg/plan.yaml"))
+          m = plan[plan["experiment_7"]["model"]]
+          if not os.environ.get("TOKENROUTER_API_KEY"):
+              raise SystemExit("Set the repository secret TOKENROUTER_API_KEY.")
+          base = OPENAI_COMPATIBLE[m["provider"]][0]
+          c = OpenAI(base_url=base, api_key=os.environ["TOKENROUTER_API_KEY"], max_retries=2)
+          r = c.chat.completions.create(model=m["name"], temperature=m["temperature"],
+                                        max_tokens=m["max_tokens_per_call"],
+                                        messages=[{"role": "user", "content": "Reply with OK."}])
+          print("provider:", m["provider"], "| asked:", m["name"], "| returned:", r.model,
+                "| reply:", (r.choices[0].message.content or "").strip()[:40], "| tokens:", r.usage.total_tokens)
+          EOF
+
+  task:
+    needs: [select, dev]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        task: ${{ fromJson(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the run checks plan.yaml against the prereg-* tags
+      - name: Environments
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q python3-venv python3-pip python3-tk
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed torch --index-url https://download.pytorch.org/whl/cpu
+          sudo /usr/bin/python3 -m pip install -q --break-system-packages --ignore-installed -r scripts/realbench_test_requirements.txt
+          /usr/bin/python3 -m venv /tmp/main && /tmp/main/bin/pip -q install $PIP_MAIN
+      - uses: actions/download-artifact@v4
+        with:
+          name: realbench-subset-e7
+          path: /tmp/rb
+      - name: Rebuild this project's environment from the Experiment 3 freeze
+        run: |
+          DATA=$(find /tmp/rb -type d -name projs_filtered_uml | head -1)
+          T="${{ matrix.task }}"
+          D=$(find "$DATA" -type d -path "*/${T%%/*}/*/${T#*/}" | head -1)
+          PY=$(/tmp/main/bin/python scripts/project_env.py "$D" /tmp/venvs/task \
+                 --freeze-in "results/experiment_3/envs/${T//\//__}.txt" | tail -1)
+          echo "DATA=$DATA" >> "$GITHUB_ENV"; echo "PY=$PY" >> "$GITHUB_ENV"
+          echo "ART=$(echo "$T" | tr '/' '_')" >> "$GITHUB_ENV"
+      - name: Reuse completed runs of an earlier attempt (no model calls)
+        if: ${{ inputs.reuse_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p cache results/experiment_7
+          if gh run download "${{ inputs.reuse_run_id }}" -R "${{ github.repository }}" -n "exp7-$ART" -D /tmp/prev; then
+            for f in /tmp/prev/cache/tokenrouter__*.jsonl; do [ -f "$f" ] && cp "$f" cache/tokenrouter__deepseek--deepseek-v4.1-flash-1214-free.jsonl; done
+            cp /tmp/prev/results/experiment_7/level*.json results/experiment_7/ 2>/dev/null || true
+            echo "reused run ${{ inputs.reuse_run_id }}"
+          else
+            echo "run ${{ inputs.reuse_run_id }} has no artifact for this project; starting fresh"
+          fi
+      - name: Run the registered conditions, 3 runs each (model calls)
+        env:
+          TOKENROUTER_API_KEY: ${{ secrets.TOKENROUTER_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          /tmp/main/bin/python scripts/run_realbench.py --block experiment_7 --data "$DATA" --task "${{ matrix.task }}" \
+              --fresh-reference --python "$PY" --cache cache
+      - name: Name the cache for the artifact
+        if: always()
+        run: |
+          for f in cache/tokenrouter__*.jsonl; do [ -f "$f" ] && mv "$f" "${f%.jsonl}__$ART.jsonl"; done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp7-${{ env.ART }}
+          path: |
+            results/experiment_7/level*.json
+            results/experiment_7/reference.json
+            runs/experiment_7
+            cache/tokenrouter__*
+          if-no-files-found: warn
+
+  analyse:
+    needs: task
+    if: ${{ always() && needs.task.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/parts
+          pattern: exp7-*
+      - name: Merge and run the registered analysis
+        run: |
+          python3 -m venv /tmp/main && /tmp/main/bin/pip -q install numpy pyyaml
+          mkdir -p results/experiment_7 runs/experiment_7
+          for d in /tmp/parts/exp7-*; do
+            cp -r "$d"/results/experiment_7/. results/experiment_7/ 2>/dev/null || true
+            cp "$d"/level*.json results/experiment_7/ 2>/dev/null || true
+            cp -r "$d"/runs/experiment_7/. runs/experiment_7/ 2>/dev/null || true
+          done
+          /tmp/main/bin/python - <<'EOF'
+          import json, glob
+          for f in sorted(glob.glob("results/experiment_7/level*.json")):
+              d = json.load(open(f))
+              print(f"{d['task']:45s} scored runs {len(d['rows']):2d}  failed {len(d.get('failed_runs', []))}")
+          EOF
+          /tmp/main/bin/python scripts/analyse_exp7.py --results results/experiment_7 | tee results/experiment_7/summary_print.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exp7_results
+          path: |
+            results/experiment_7

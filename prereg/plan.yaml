@@ -201,6 +201,15 @@ amendments:
     change: >
       Adds Experiment 6 (block experiment_6) and the condition H2 (objectgraph/conditions.py: the criterion's own
       hierarchy cut at two agents, added after every existing condition so none changes). Experiments 1-5 are unchanged.
+  - version: v1.21
+    date: 2027-01-01
+    tag: prereg-v1.21
+    before_any_model_run: true    # Experiment 7: before any of its model calls (one 50-token key check was made)
+    change: >
+      Adds Experiment 7 (block experiment_7) and the model block exp7_model: a replication of the Experiment 3
+      comparison of one agent with two-agent splits on the same 20 projects with a second model from another
+      family (deepseek/deepseek-v4.1-flash-1214-free via TokenRouter; provider "tokenrouter" added to
+      objectgraph/llm.py). Experiments 1-6 are unchanged.
 date_frozen: 2026-11-22            # fill in when you tag
 question: >
   On the same model, prompts and token cap, does the criterion team (G7) pass
@@ -355,6 +364,17 @@ exp5_model:                     # amendment v1.17 (not used since v1.18): the sa
   temperature: 0.0              # sent; if the provider rejects a temperature, the model default is used and recorded per call
   reasoning_effort: low
   max_tokens_per_call: 16000    # max_completion_tokens, includes any reasoning tokens
+
+exp7_model:                     # amendment v1.21: second model, another family, for the Experiment 7 replication
+  provider: tokenrouter         # TokenRouter gateway (https://api.tokenrouter.com/v1); key in the GitHub secret TOKENROUTER_API_KEY
+  name: deepseek/deepseek-v4.1-flash-1214-free   # free tier of DeepSeek V4.1 Flash, dated snapshot 1214; the gateway reports "deepseek-v4.1-flash-1214"
+  temperature: 0.0
+  max_tokens_per_call: 16000    # as exp3_model
+  why: >
+    Experiments 3-6 use one model (gpt-6-luna). Reviewers can ask whether the finding (one agent is as good as
+    or better than a two-agent split) depends on that model. A model from another developer, with a dated
+    snapshot, tests this. The free tier is chosen for cost; if it is withdrawn or rate limits stop the study,
+    the same snapshot is used with paid credits (recorded as a deviation); the model is never changed mid-study.
 
 experiment_3:
   status: >
@@ -594,3 +614,52 @@ experiment_6:
   failure_rule: >
     A run that fails at the provider is not scored and is reported; it is not repeated. A provider refusal
     (key, credit, access) stops the job and is reported.
+
+experiment_7:
+  status: plan v1.21 (2027-01-01), registered before any Experiment 7 model call.
+  why: >
+    Second-model replication. Experiment 3 found, on 14 single-stratum projects, that one agent passed more
+    reference tests than the best two-agent split (G2 - Hp = +0.136, 90% CI [0.041, 0.255]). Experiments 3 and 6
+    found the same tendency on the 6 team-stratum projects. All of this used gpt-6-luna. Experiment 7 repeats
+    these comparisons, unchanged, with a model from another developer.
+  benchmark: RealBench
+  tasks_file: exp7_selected.json       # identical copy of results/experiment_3/exp3_selected.json: 14 single + 6 team projects
+  environments: the per-project freezes of Experiment 3 (results/experiment_3/envs); reference re-checked in that environment
+  agent_input: same as experiment_2
+  duty_graph: same as experiment_2
+  model: exp7_model
+  conditions_team: [G2, G7, H2]        # k* > 1; where k* = 2, H2 is the same team as G7 and is answered from the cache
+  conditions_single: [G2, Hp]          # k* = 1; Hp = the best two-agent split, as in Experiment 3
+  random_conditions: []
+  random_runs: 0
+  deterministic_runs: 3
+  task_token_ceiling: 900000           # as Experiment 3
+  margins:
+    delta_pass: 0.10
+  questions:
+    R1_single_stratum: >
+      Confirmatory. Single stratum (14 projects): G2 - Hp. Primary: one-sided exact sign-flip test of
+      G2 > Hp on project means, alpha 0.05 (the Experiment 3 direction). Also reported: mean difference with a
+      project-bootstrap 90% interval (10,000 resamples, seed 20261215), wins/ties/losses and the median token
+      ratio Hp/G2 with a 95% interval. "Replicated" = p < 0.05. "Direction replicated" = mean > 0.
+      "One agent non-inferior" = lower 90% bound > -0.10. A split that beats one agent (90% interval of
+      Hp - G2 above 0) is reported as a failure to replicate.
+    R2_team_stratum: >
+      Descriptive (6 projects). G2 - G7 (the criterion's team) and G2 - H2 (the two-agent cut), each with mean,
+      90% bootstrap interval, wins/ties/losses and token ratio.
+    R3_policy_overall: >
+      Descriptive. The criterion's policy (G2 when k* = 1, G7 when k* > 1) against always one agent, all 20 projects.
+    R4_cross_model: >
+      Descriptive. For each project, the R1/R2 differences under both models side by side, with the number of
+      projects where the sign agrees. Not a test.
+  tests: "R1 is the only test; no Holm correction is needed."
+  floor_rule: >
+    Projects where every condition passes no test stay in the analysis and are listed; a sensitivity analysis
+    without them is also reported.
+  failure_rule: >
+    A run that fails at the provider (error, rate limit after the client's retries) is not scored and is
+    reported. Failed runs are repeated once, in a later job, with completed runs served from the cache. A
+    project enters R1/R2 only if each compared condition has at least one scored run; missing projects are listed.
+    A provider refusal (key, credit, access, model withdrawn) stops the job and is reported.
+  budget: "at most 900,000 new tokens per project job; about 20 projects x (6 or 9) runs; expected 2-4 million tokens"
+  analysis: "python scripts/analyse_exp7.py --results results/experiment_7"

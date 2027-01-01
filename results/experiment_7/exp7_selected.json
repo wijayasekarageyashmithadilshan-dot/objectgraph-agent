@@ -1,0 +1,192 @@
+{
+  "kept": {
+    "single": [
+      {
+        "task": "level1/maximalmaxx_clipboardy",
+        "k_star": 1,
+        "duties": 24,
+        "reference_passed": 7
+      },
+      {
+        "task": "level3/dbfriend",
+        "k_star": 1,
+        "duties": 23,
+        "reference_passed": 21
+      },
+      {
+        "task": "level2/cbornet_blockbuster",
+        "k_star": 1,
+        "duties": 22,
+        "reference_passed": 57
+      },
+      {
+        "task": "level3/langchain_mcp_tools",
+        "k_star": 1,
+        "duties": 7,
+        "reference_passed": 10
+      },
+      {
+        "task": "level1/joseph-crowley_directory-to-markdown",
+        "k_star": 1,
+        "duties": 3,
+        "reference_passed": 15
+      },
+      {
+        "task": "level2/AlienMajik_SnoopR",
+        "k_star": 1,
+        "duties": 11,
+        "reference_passed": 10
+      },
+      {
+        "task": "level3/gpubench",
+        "k_star": 1,
+        "duties": 30,
+        "reference_passed": 17
+      },
+      {
+        "task": "level2/The-Swarm-Corporation_swarm-shield",
+        "k_star": 1,
+        "duties": 20,
+        "reference_passed": 11
+      },
+      {
+        "task": "level3/muhammadibrahim",
+        "k_star": 1,
+        "duties": 8,
+        "reference_passed": 17
+      },
+      {
+        "task": "level1/avict18_speedtester",
+        "k_star": 1,
+        "duties": 2,
+        "reference_passed": 4
+      },
+      {
+        "task": "level2/semgrep_mcp",
+        "k_star": 1,
+        "duties": 25,
+        "reference_passed": 32
+      },
+      {
+        "task": "level3/geeknik_jwt-scanner",
+        "k_star": 1,
+        "duties": 27,
+        "reference_passed": 24
+      },
+      {
+        "task": "level1/leronru_InfiNet",
+        "k_star": 1,
+        "duties": 12,
+        "reference_passed": 13
+      },
+      {
+        "task": "level3/nsm_port_scanner",
+        "k_star": 1,
+        "duties": 19,
+        "reference_passed": 23
+      }
+    ],
+    "team": [
+      {
+        "task": "level3/xqtr_feedln",
+        "k_star": 2,
+        "duties": 16,
+        "reference_passed": 3
+      },
+      {
+        "task": "level1/KOSASIH_celestrion-nexus-core",
+        "k_star": 6,
+        "duties": 23,
+        "reference_passed": 42
+      },
+      {
+        "task": "level3/ArborParser",
+        "k_star": 8,
+        "duties": 33,
+        "reference_passed": 117
+      },
+      {
+        "task": "level3/Sikerdebaard_ducopy",
+        "k_star": 8,
+        "duties": 76,
+        "reference_passed": 81
+      },
+      {
+        "task": "level1/tsensei_Semantic-Markdown-Parser",
+        "k_star": 2,
+        "duties": 13,
+        "reference_passed": 11
+      },
+      {
+        "task": "level3/symeval",
+        "k_star": 2,
+        "duties": 51,
+        "reference_passed": 57
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "task": "level2/maximecharriere_GarminExercisesCollector",
+      "stratum": "single",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level1/rpfilomeno_crystalwire",
+      "stratum": "single",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level1/mahmudnibir__HiddenMessage",
+      "stratum": "single",
+      "reason": "no tests shipped"
+    },
+    {
+      "task": "level1/KellerJordan_Muon",
+      "stratum": "team",
+      "reason": "no tests shipped"
+    },
+    {
+      "task": "level2/phihung_fh_utils",
+      "stratum": "team",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level4/integral-business-intelligence_chroma-auditor",
+      "stratum": "team",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level1/AasaiAlangaram__PySecOC",
+      "stratum": "team",
+      "reason": "no tests shipped"
+    },
+    {
+      "task": "level3/Ai-Terminal-X",
+      "stratum": "team",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level4/Crypt-Guard_CryptGuard",
+      "stratum": "team",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level4/simons-freedom_X-monitor",
+      "stratum": "team",
+      "reason": "reference passes no test in its own environment"
+    },
+    {
+      "task": "level1/tcsenpai__sigmon",
+      "stratum": "team",
+      "reason": "no tests shipped"
+    }
+  ],
+  "not_checked": {
+    "single": [
+      "level3/column_generator",
+      "level3/koenigleon_oads-download",
+      "level3/security-pride_CommitShield"
+    ]
+  }
+}
