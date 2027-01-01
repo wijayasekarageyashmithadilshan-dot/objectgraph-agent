@@ -19,6 +19,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+
+# Only MetaGPT's own log records and exception lines; lines of generated code or project text are left out.
+LOG_LINE = re.compile(r"^\s*(\d{4}-\d\d-\d\d[ T].*(ERROR|WARNING|Error|exceeded)|Traceback \(most recent|[\w.]+(Error|Exception)(: |$))")
 import tarfile
 from collections import Counter
 from pathlib import Path
@@ -79,7 +82,7 @@ def main() -> None:
         log_tail = ""
         if (rd / "metagpt.log").exists():     # error lines only: the rest of the log repeats project text
             lines = (rd / "metagpt.log").read_text(encoding="utf-8", errors="replace").splitlines()
-            log_tail = "\n".join(ln[:300] for ln in lines if re.search(r"Error|WARNING|Traceback|Exception|exceeded", ln))
+            log_tail = "\n".join(ln[:300] for ln in lines if LOG_LINE.search(ln))
         names = [f for f, _ in files]
         row = {"task": task, "run": rd.name, "category": classify(files, mapping, score),
                "files": len(names), "python_by_extension": sum(f.endswith(".py") for f in names),
