@@ -32,7 +32,7 @@ Each experiment's rules were frozen in `prereg/plan.yaml` and tagged as a GitHub
 
 Experiments 2 to 4 ran on GitHub Actions (`.github/workflows/exp2b.yml`, `exp3.yml`, `exp4.yml`). Every model reply is cached, so the analyses can be rerun without new calls.
 
-**Benchmark data.** Neither benchmark is copied into this repository. `scripts/fetch_devbench.sh` downloads DevBench at commit `bb593c1` (Apache-2.0). RealBench is not redistributed under its license terms; `docs/realbench_mapping.md` lists the projects used, and the results files carry only project names, counts and scores.
+**Benchmark data.** `scripts/fetch_devbench.sh` downloads DevBench at commit `bb593c1`. DevBench code is under Apache 2.0 and its data under CC BY 4.0. The pilot runs (`runs/pilot/`) and the model caches (`cache/`) contain prompts built from DevBench designs; `NOTICE` gives the attribution and the changes made. RealBench is not redistributed under its license terms; `docs/realbench_mapping.md` lists the projects used, and the results files carry only project names, counts and scores.
 
 ## Reproduce
 

@@ -1,0 +1,32 @@
+ObjectGraph-Agent
+Copyright 2026 Yashmitha Dilshan, Achala Aponso, Lakshika Chandradeva and Maninda Edirisooriya.
+The code of this repository is under the MIT License (see LICENSE).
+
+Third-party material
+--------------------
+
+DevBench
+  Source:  https://github.com/open-compass/DevBench (now served as open-compass/DevEval),
+           commit bb593c1f9c535ff0dde0c9f4807d58c9566c3a6c
+  Paper:   B. Li et al., "Prompting Large Language Models to Tackle the Full
+           Software Development Lifecycle: A Case Study," Proc. COLING 2025,
+           pp. 7511-7531. Preprint arXiv:2403.08604.
+  License: DevBench code is under the Apache License 2.0. DevBench data is under
+           the Creative Commons Attribution 4.0 International License (CC BY 4.0),
+           https://creativecommons.org/licenses/by/4.0/
+
+  Where it appears here:
+    runs/pilot/  prompts, designs and model responses of the pilot runs. The
+                 prompts contain product requirement documents and UML designs
+                 from DevBench.
+    cache/       cached model calls of the DevBench runs, which contain the same
+                 prompts.
+
+  Changes made: the DevBench designs were parsed into duty graphs, split into
+  per-agent prompts and sent to language models. The responses and generated
+  code in these folders were written by the models, not by the DevBench authors.
+  The DevBench authors do not endorse this work.
+
+RealBench
+  Not redistributed. Only project names, counts and scores are in this
+  repository. See docs/realbench_mapping.md.
