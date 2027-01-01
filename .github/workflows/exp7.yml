@@ -17,6 +17,10 @@ on:
         description: "Earlier Experiment 7 run ID whose completed runs should be reused (only to repeat failed runs)"
         required: false
         default: ""
+      max_parallel:
+        description: "Projects at the same time (lower = fewer rate limits on the free tier)"
+        required: false
+        default: "2"
 
 permissions:
   contents: read
@@ -91,6 +95,13 @@ jobs:
                                         messages=[{"role": "user", "content": "Reply with OK."}])
           print("provider:", m["provider"], "| asked:", m["name"], "| returned:", r.model,
                 "| reply:", (r.choices[0].message.content or "").strip()[:40], "| tokens:", r.usage.total_tokens)
+          # the streamed path the runs use (deviation 2027-01-01): usage must come back
+          from objectgraph.llm import LLM
+          llm = LLM(m["provider"], m["name"], "/tmp/devcache", temperature=m["temperature"], max_tokens=m["max_tokens_per_call"])
+          text, inp, out, model = llm._call_provider("You are a careful programmer.", "Reply with OK.")
+          print("streamed:", model, "| reply:", text.strip()[:40], "| tokens in/out:", inp, out)
+          if not (inp and out):
+              raise SystemExit("The streamed reply carried no token usage; stop before any run.")
           EOF
 
   task:
@@ -99,7 +110,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: ${{ fromJson(inputs.max_parallel || '2') }}
       matrix:
         task: ${{ fromJson(needs.select.outputs.matrix) }}
     steps:
@@ -172,6 +183,7 @@ jobs:
           pattern: exp7-*
       - name: Merge and run the registered analysis
         run: |
+          set -o pipefail
           python3 -m venv /tmp/main && /tmp/main/bin/pip -q install numpy pyyaml
           mkdir -p results/experiment_7 runs/experiment_7
           for d in /tmp/parts/exp7-*; do

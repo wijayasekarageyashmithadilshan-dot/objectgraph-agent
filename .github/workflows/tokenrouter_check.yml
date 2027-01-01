@@ -57,4 +57,18 @@ jobs:
               except Exception as e:
                   print(f"\nTEST FAILED for {m}: {type(e).__name__}: {str(e)[:400]}")
                   raise SystemExit(1)
+              # streamed call, as Experiment 7 uses it: usage must arrive in the last chunk
+              t = time.time()
+              st = c.chat.completions.create(model=m, max_tokens=400, temperature=0, stream=True,
+                  stream_options={"include_usage": True},
+                  messages=[{"role": "user", "content": "Write a Python function add(a, b) that returns a + b. Reply with code only."}])
+              text, usage = [], None
+              for ch in st:
+                  if getattr(ch, "usage", None): usage = ch.usage
+                  for cc in (ch.choices or []):
+                      if cc.delta and cc.delta.content: text.append(cc.delta.content)
+              print(f"STREAM {'OK' if usage else 'NO USAGE'}: tokens in={getattr(usage,'prompt_tokens',None)} "
+                    f"out={getattr(usage,'completion_tokens',None)} chars={len(''.join(text))} {time.time()-t:.1f}s")
+              if not usage:
+                  raise SystemExit("The streamed reply carried no token usage.")
           PY

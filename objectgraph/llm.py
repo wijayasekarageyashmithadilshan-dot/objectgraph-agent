@@ -203,7 +203,10 @@ class LLM:
             import time
             import openai as _oa
             last = None
-            for wait in (0, 20, 45, 90, 180):
+            # TokenRouter's free tier answers bursts with 429 and long replies with 524 (gateway timeout):
+            # longer waits there (plan v1.21, deviation 2027-01-01); other providers unchanged
+            waits = (0, 30, 60, 120, 240, 480, 600, 600) if self.provider == "tokenrouter" else (0, 20, 45, 90, 180)
+            for wait in waits:
                 if wait:
                     print(f"   provider error ({type(last).__name__}: {str(last)[:160]}); retrying in {wait}s")
                     time.sleep(wait)
@@ -221,7 +224,7 @@ class LLM:
                 except (_oa.APIConnectionError, _oa.APITimeoutError) as e:
                     last = e
             else:
-                raise RuntimeError(f"{self.provider} kept failing after 5 tries: {str(last)[:300]}")
+                raise RuntimeError(f"{self.provider} kept failing after {len(waits)} tries: {str(last)[:300]}")
             text = resp.choices[0].message.content or ""
             u = resp.usage
             inp = getattr(u, "prompt_tokens", 0) or 0 if u else 0
@@ -232,6 +235,8 @@ class LLM:
     def _create(self, system: str, user: str):
         if self.provider in ("azure", "bedrock"):   # GPT-6 family: same parameters on both providers
             return self._create_azure(system, user)
+        if self.provider == "tokenrouter":          # streamed, so long replies do not hit the gateway timeout (524)
+            return self._create_streamed(system, user)
         return self._client.chat.completions.create(
                 model=self.model,
                 messages=[{"role": "system", "content": system},
@@ -240,6 +245,25 @@ class LLM:
                 **({"reasoning_effort": self.params["reasoning_effort"]} if "reasoning_effort" in self.params else {}),
                 **({"extra_body": {"reasoning": {"enabled": self.params["reasoning_enabled"]}}}
                    if "reasoning_enabled" in self.params else {}))
+
+    def _create_streamed(self, system: str, user: str):
+        """Same request as _create, received as a stream and put back together; the reply text is identical."""
+        from types import SimpleNamespace
+        stream = self._client.chat.completions.create(
+            model=self.model,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            temperature=self.params["temperature"], max_tokens=self.params["max_tokens"],
+            stream=True, stream_options={"include_usage": True})
+        parts, usage, model = [], None, self.model
+        for ch in stream:
+            model = getattr(ch, "model", None) or model
+            if getattr(ch, "usage", None):
+                usage = ch.usage
+            for c in (ch.choices or []):
+                if c.delta and c.delta.content:
+                    parts.append(c.delta.content)
+        msg = SimpleNamespace(content="".join(parts))
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg)], usage=usage, model=model)
 
     _azure_no_temperature = False
 

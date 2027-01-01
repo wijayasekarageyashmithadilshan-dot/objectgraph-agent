@@ -362,3 +362,20 @@ ran a second time on level1/draeician_crules (one MetaGPT run, 621,152 tokens, s
 printed GATE STOP; no evaluation job ran. The gate is a one-time step: amendment v1.19 fixed the evaluation settings
 from the original gate (runs = 1, run_cap = 600,000), and the 18 projects of run 52941067850 were run with them.
 This second gate result is reported here and not used. The two projects are re-run with stage `evaluation`.
+
+## 2027-01-01 - Experiment 7 (plan v1.21): failed runs on the free tier, repeat as registered
+
+- First run 53113867809 (all 20 projects, 4 at a time): 93 runs scored, 45 failed at the provider and were
+  not scored (33 rate limits, HTTP 429, after the client's 5 tries; 12 gateway timeouts, HTTP 524, on long
+  replies). By condition: G2 14 failed, Hp 6, G7 13, H2 12. ArborParser has no scored run, Sikerdebaard_ducopy
+  and symeval one each.
+- The analysis step then stopped on the project with no scored run (an indexing error in the shared loader,
+  masked by `tee`). No Experiment 7 result was computed or looked at. Fixed: the loader skips a project with no
+  scored run (the registered failure rule), and the step uses `set -o pipefail`. Experiment 3's analysis is
+  unchanged (its test still reproduces it).
+- As registered (failure_rule), the failed runs are repeated once in a later job of the same plan, with the
+  completed runs answered from the first run's cache. Before that repeat, only how calls reach the model changes,
+  not the model, prompts, settings or scoring: TokenRouter calls are streamed (the reply text is put back
+  together unchanged, tokens from the final usage record) so long replies do not hit the 524 timeout, the
+  client waits longer between tries on TokenRouter only (up to 8 tries, waits up to 600 s), and 2 projects run
+  at a time instead of 4. The development step checks the streamed path returns token counts before any run.

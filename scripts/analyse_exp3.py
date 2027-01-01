@@ -27,6 +27,8 @@ def load(res: Path) -> dict:
     proj = {}
     for f in sorted(res.glob("level*.json")):
         d = json.loads(f.read_text())
+        if not d["rows"]:          # every run failed at the provider: the project has no scored run (Exp. 7 rule)
+            continue
         by = {}
         for r in d["rows"]:
             by.setdefault(r["condition"], []).append(r)
