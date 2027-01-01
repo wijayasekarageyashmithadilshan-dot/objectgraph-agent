@@ -73,3 +73,4 @@ Layout check: clean, 20 pages. **Still open (authors):** issue 1 (similarity che
 - **Item 6, DevBench licence.** Datasets and Code now says DevBench data are under CC BY 4.0 and its code under Apache 2.0.
 - **AI-use section.** A grammar slip ("which the authors revised, searched for literature ...") made Claude's literature search read as the authors' work. The sentence duplicated the "By part" sentences, so it now reads "It also helped to check the manuscript format." Literature search stays in the references sentence.
 - Layout check is clean: 20 pages, abstract 245 words.
+- **Biography spacing.** The space after the references and between biographies is now an 18 pt and a 15 pt fixed gap. Before this, the space sat above each biography's text, so the text started about 40 pt below the top of its photo and the photo touched the text above it. Each photo now lines up with the first line of its biography. Still 20 pages, layout check clean.

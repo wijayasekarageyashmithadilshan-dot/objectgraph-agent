@@ -809,17 +809,28 @@ def build(template: Path, out: Path) -> None:
         raise SystemExit(f"references never cited: {unused}")
     photos = [ROOT / "paper/photos/dilshan.png", ROOT / "paper/photos/aponso.png", ROOT / "paper/photos/chandradeva.png", ROOT / "paper/photos/edirisooriya.png"]
     ph = [d.photo(x, i + 1) if x.exists() else "" for i, x in enumerate(photos)]
+    # Clear space above each biography. A fixed-height empty paragraph is used rather than space-before on the
+    # biography itself, because the photo is anchored to the top of its paragraph: space-before would push the
+    # text down beside the photo and leave no gap above the photo.
+    def gap(twips: int) -> str:
+        return (f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="{twips}" w:lineRule="exact"/>'
+                '<w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>')
+    GAP_REFS, GAP_BIOS = gap(360), gap(300)  # 18 pt after the references, 15 pt between biographies
     bios = [
-        '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="240"/></w:pPr>' + ph[0] +
+        GAP_REFS +
+        '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="0" w:after="0"/></w:pPr>' + ph[0] +
         '<w:r><w:rPr><w:rStyle w:val="AUBiosbd"/></w:rPr><w:t>YASHMITHA DILSHAN</w:t></w:r>' + runs(
             " is currently pursuing the B.Sc. degree in computer science at the Informatics Institute of Technology, Colombo, Sri Lanka, in collaboration with the University of Westminster, London, U.K., with expected graduation in 2027. His research interests include large language model agents, multi-agent systems for software engineering, human–computer interaction, and the reproducible evaluation of machine learning.") + "</w:p>",
-        '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="840"/></w:pPr>' + ph[1] +
+        GAP_BIOS +
+        '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="0" w:after="0"/></w:pPr>' + ph[1] +
         '<w:r><w:rPr><w:rStyle w:val="AUBiosbd"/></w:rPr><w:t>ACHALA APONSO</w:t></w:r>' + runs(
             " (Member, IEEE) received the B.Sc. (Hons.) degree in software engineering from the University of Westminster, U.K., the M.Sc. degree in artificial intelligence (AI) from the University of Moratuwa, Sri Lanka, and the Ph.D. degree from Edith Cowan University, Australia, in 2011, 2018, and 2026, respectively. He is currently a Sessional Academic with Curtin University and also teaches at Academies Australasia Polytechnic and Kaplan Business School, Perth, Australia. He was previously a Senior Lecturer with IIT. His research interests include personalized machine learning, multimodal affective computing, trustworthy large language model systems, and AI-augmented software engineering. He received the President’s Award for Scientific Research Publication, and his early work was cited as prior art in two Nissan Motor Co. patents.") + "</w:p>",
-        '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="840"/></w:pPr>' + ph[2] +
+        GAP_BIOS +
+        '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="0" w:after="0"/></w:pPr>' + ph[2] +
         '<w:r><w:rPr><w:rStyle w:val="AUBiosbd"/></w:rPr><w:t>LAKSHIKA CHANDRADEVA</w:t></w:r>' + runs(
             " received the B.Eng. degree in software engineering and the M.Sc. degree in cyber security and forensics from the University of Westminster, U.K. She is currently a Ph.D. Researcher in computer applications with Dublin City University, Ireland, studying security and regulatory compliance for medical devices in EU digital health. She has more than nine years of experience in information security, most recently as a Senior Consultant with Virtusa, and is a National Committee Member of the National Standards Authority of Ireland.") + "</w:p>",
-        '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="840"/></w:pPr>' + ph[3] +
+        GAP_BIOS +
+        '<w:p><w:pPr><w:pStyle w:val="AUBios"/><w:spacing w:before="0" w:after="0"/></w:pPr>' + ph[3] +
         '<w:r><w:rPr><w:rStyle w:val="AUBiosbd"/></w:rPr><w:t>MANINDA EDIRISOORIYA</w:t></w:r>' + runs(
             " received the B.Sc.Eng. degree (Hons.) in computer science and engineering and the M.B.A. degree in management of technology from the University of Moratuwa, Sri Lanka, in 2011 and 2019, respectively. He is currently a Senior Lecturer with the School of Computing, Informatics Institute of Technology (IIT), Sri Lanka, where he teaches machine vision and applied artificial intelligence (AI). From 2011 to 2023, he held engineering and technical leadership roles at WSO2, most recently as an Associate Technical Lead. His research interests include trustworthy and explainable AI, machine learning, generative and agentic AI, natural language processing, and computer vision. He is an Associate Member of the Institution of Engineers, Sri Lanka, and a Corporate Life Member of the Radio Society of Sri Lanka.") + "</w:p>",
     ]
