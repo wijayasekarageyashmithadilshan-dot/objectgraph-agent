@@ -1,0 +1,23 @@
+{
+  "task": "level1/leronru_InfiNet",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [],
+      "mapped": {
+        "required": 1,
+        "by_path": 0,
+        "by_name": 0
+      },
+      "missing": [
+        "InfiNet.py"
+      ],
+      "passed_repaired": 0,
+      "passed_registered": null,
+      "reference_passed": 13,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

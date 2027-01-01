@@ -1,0 +1,8 @@
+Experiment 6 (plan v1.20, descriptive): 3 of 3 projects
+  level1/KOSASIH_celestrion-nexus-core       Experiment 6  k*=6  G2 0.064  H2 0.000  G2-split +0.064  tokens 5941 vs 9527
+  level3/ArborParser                         Experiment 6  k*=8  G2 0.860  H2 0.000  G2-split +0.860  tokens 9152 vs 14590
+  level3/Sikerdebaard_ducopy                 Experiment 6  k*=8  G2 0.444  H2 0.193  G2-split +0.251  tokens 12776 vs 20705
+  level3/xqtr_feedln                         Experiment 3  k*=2  G2 0.556  G7 0.556  G2-split +0.000  tokens 4160 vs 5751
+  level1/tsensei_Semantic-Markdown-Parser    Experiment 3  k*=2  G2 0.667  G7 0.788  G2-split -0.121  tokens 4552 vs 7107
+  level3/symeval                             Experiment 3  k*=2  G2 0.842  G7 0.567  G2-split +0.275  tokens 16033 vs 27989
+All 6 team projects: G2 - best two-agent split = 0.2214 (90% CI [0.027, 0.4558]); one agent passed more tests on 4, ties 1; split needed (> 0.1): ['level1/tsensei_Semantic-Markdown-Parser']

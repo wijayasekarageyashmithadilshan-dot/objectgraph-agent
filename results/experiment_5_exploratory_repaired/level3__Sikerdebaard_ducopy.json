@@ -1,0 +1,26 @@
+{
+  "task": "level3/Sikerdebaard_ducopy",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [
+        [
+          "sikerdebaard_ducopy/tests/test_utils.py (additional)",
+          "sikerdebaard_ducopy/tests/test_utils.py"
+        ]
+      ],
+      "mapped": {
+        "required": 6,
+        "by_path": 6,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 81,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

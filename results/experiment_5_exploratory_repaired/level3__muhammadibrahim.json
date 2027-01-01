@@ -1,0 +1,21 @@
+{
+  "task": "level3/muhammadibrahim",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [],
+      "mapped": {
+        "required": 2,
+        "by_path": 2,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 8,
+      "passed_registered": 8,
+      "reference_passed": 17,
+      "pass_rate_repaired": 0.4706
+    }
+  ]
+}

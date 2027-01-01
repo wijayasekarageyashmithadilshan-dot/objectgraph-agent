@@ -1,0 +1,42 @@
+{
+  "task": "level1/maximalmaxx_clipboardy",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [
+        [
+          "maximalmaxx_clipboardy/src/clipboardy.py \u2014 define constants, paths, Clip, Settings, and data-directory helper",
+          "maximalmaxx_clipboardy/src/clipboardy.py"
+        ],
+        [
+          "maximalmaxx_clipboardy/src/clipboardy.py \u2014 implement ClipboardyApp UI, search/filtering, clip actions, settings, and reset confirmation",
+          "maximalmaxx_clipboardy/src/clipboardy.py"
+        ],
+        [
+          "maximalmaxx_clipboardy/src/clipboardy.py \u2014 implement atomic persistence, ClipStore, SettingsStore, and module-level storage helpers",
+          "maximalmaxx_clipboardy/src/clipboardy.py"
+        ],
+        [
+          "maximalmaxx_clipboardy/src/clipboardy.py \u2014 implement encryption, decryption, and content-classification helpers",
+          "maximalmaxx_clipboardy/src/clipboardy.py"
+        ],
+        [
+          "maximalmaxx_clipboardy/src/clipboardy.py \u2014 integrate clipboard polling and autosave through Tkinter\u2019s event loop",
+          "maximalmaxx_clipboardy/src/clipboardy.py"
+        ]
+      ],
+      "mapped": {
+        "required": 1,
+        "by_path": 1,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 7,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

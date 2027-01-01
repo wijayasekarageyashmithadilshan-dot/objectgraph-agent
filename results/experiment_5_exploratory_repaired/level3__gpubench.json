@@ -1,0 +1,30 @@
+{
+  "task": "level3/gpubench",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [
+        [
+          "gpubench/gpubench.py \u2014 Implement configuration parsing and validation, benchmark/result data structures, dependency checks, hardware discovery, workload dispatch, score calculation, GPU logging, reporting, and CLI entry point. This is the prerequisite implementation for the other project files.",
+          "gpubench/gpubench.py"
+        ],
+        [
+          "gpubench/main.py \u2014 Add the thin conventional entry point delegating to gpubench.main.",
+          "gpubench/main.py"
+        ]
+      ],
+      "mapped": {
+        "required": 1,
+        "by_path": 1,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 17,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

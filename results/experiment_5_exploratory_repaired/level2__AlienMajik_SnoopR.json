@@ -1,0 +1,46 @@
+{
+  "task": "level2/AlienMajik_SnoopR",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [
+        [
+          "alienmajik_snoopr/SnoopR.py \u2014 define configuration and implement validation, sanitization, distance, and drone-identification utilities",
+          "alienmajik_snoopr/SnoopR.py"
+        ],
+        [
+          "alienmajik_snoopr/SnoopR.py \u2014 implement CLI argument parsing and newest Kismet database discovery",
+          "alienmajik_snoopr/SnoopR.py"
+        ],
+        [
+          "alienmajik_snoopr/SnoopR.py \u2014 implement defensive, schema-aware device and alert extraction",
+          "alienmajik_snoopr/SnoopR.py"
+        ],
+        [
+          "alienmajik_snoopr/SnoopR.py \u2014 implement interactive map generation with safe popups and differentiated markers",
+          "alienmajik_snoopr/SnoopR.py"
+        ],
+        [
+          "alienmajik_snoopr/SnoopR.py \u2014 implement pairwise movement-based snooper detection",
+          "alienmajik_snoopr/SnoopR.py"
+        ],
+        [
+          "alienmajik_snoopr/SnoopR.py \u2014 integrate the CLI flow and actionable error handling",
+          "alienmajik_snoopr/SnoopR.py"
+        ]
+      ],
+      "mapped": {
+        "required": 1,
+        "by_path": 1,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 10,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

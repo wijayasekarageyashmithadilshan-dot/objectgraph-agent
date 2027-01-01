@@ -1,0 +1,117 @@
+{
+  "plan": "v1.20",
+  "descriptive": true,
+  "table_x_label": "post hoc",
+  "experiment_6": {
+    "projects": 3,
+    "missing": [],
+    "mean_G2_minus_H2": 0.3916,
+    "one_agent_more_tests": 3,
+    "ties": 0
+  },
+  "team_stratum_all": {
+    "projects": 6,
+    "mean_G2_minus_split": 0.2214,
+    "ci90": [
+      0.027,
+      0.4558
+    ],
+    "one_agent_more_tests": 4,
+    "ties": 1,
+    "split_needed": [
+      "level1/tsensei_Semantic-Markdown-Parser"
+    ]
+  },
+  "per_project": [
+    {
+      "task": "level1/KOSASIH_celestrion-nexus-core",
+      "source": "Experiment 6",
+      "k_star": 6,
+      "split": "H2",
+      "G2_pass": 0.0635,
+      "split_pass": 0.0,
+      "G2_minus_split": 0.0635,
+      "G2_tokens": 5941,
+      "split_tokens": 9527,
+      "runs": [
+        3,
+        3
+      ]
+    },
+    {
+      "task": "level3/ArborParser",
+      "source": "Experiment 6",
+      "k_star": 8,
+      "split": "H2",
+      "G2_pass": 0.8604,
+      "split_pass": 0.0,
+      "G2_minus_split": 0.8604,
+      "G2_tokens": 9152,
+      "split_tokens": 14590,
+      "runs": [
+        3,
+        3
+      ]
+    },
+    {
+      "task": "level3/Sikerdebaard_ducopy",
+      "source": "Experiment 6",
+      "k_star": 8,
+      "split": "H2",
+      "G2_pass": 0.4444,
+      "split_pass": 0.1934,
+      "G2_minus_split": 0.251,
+      "G2_tokens": 12776,
+      "split_tokens": 20705,
+      "runs": [
+        3,
+        3
+      ]
+    },
+    {
+      "task": "level3/xqtr_feedln",
+      "source": "Experiment 3",
+      "k_star": 2,
+      "split": "G7",
+      "G2_pass": 0.5556,
+      "split_pass": 0.5556,
+      "G2_minus_split": 0.0,
+      "G2_tokens": 4160,
+      "split_tokens": 5751,
+      "runs": [
+        3,
+        3
+      ]
+    },
+    {
+      "task": "level1/tsensei_Semantic-Markdown-Parser",
+      "source": "Experiment 3",
+      "k_star": 2,
+      "split": "G7",
+      "G2_pass": 0.6667,
+      "split_pass": 0.7879,
+      "G2_minus_split": -0.1212,
+      "G2_tokens": 4552,
+      "split_tokens": 7107,
+      "runs": [
+        3,
+        3
+      ]
+    },
+    {
+      "task": "level3/symeval",
+      "source": "Experiment 3",
+      "k_star": 2,
+      "split": "G7",
+      "G2_pass": 0.8421,
+      "split_pass": 0.5673,
+      "G2_minus_split": 0.2748,
+      "G2_tokens": 16033,
+      "split_tokens": 27989,
+      "runs": [
+        3,
+        3
+      ]
+    }
+  ]
+}

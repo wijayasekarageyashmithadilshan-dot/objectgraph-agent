@@ -1,0 +1,28 @@
+{
+  "task": "level3/ArborParser",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [],
+      "mapped": {
+        "required": 6,
+        "by_path": 0,
+        "by_name": 0
+      },
+      "missing": [
+        "src/build_strategy.py",
+        "src/chain.py",
+        "src/node.py",
+        "src/pattern.py",
+        "src/tree.py",
+        "src/utils.py"
+      ],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 117,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

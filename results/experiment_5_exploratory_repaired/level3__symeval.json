@@ -1,0 +1,21 @@
+{
+  "task": "level3/symeval",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [],
+      "mapped": {
+        "required": 3,
+        "by_path": 3,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 57,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "task": "level1/joseph-crowley_directory-to-markdown",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [
+        [
+          "joseph_crowley_directory_to_markdown/directory_to_markdown.py \u2014 Implement configuration and result dataclasses, defaults, validation, helper functions, traversal and filtering, safe file reading, Markdown rendering, output writing, and CLI parsing/execution.",
+          "joseph_crowley_directory_to_markdown/directory_to_markdown.py"
+        ],
+        [
+          "joseph_crowley_directory_to_markdown/main.py \u2014 Add the thin executable entry point that delegates to directory_to_markdown.main().",
+          "joseph_crowley_directory_to_markdown/main.py"
+        ],
+        [
+          "joseph_crowley_directory_to_markdown/tests/test_directory_to_markdown.py \u2014 Add and run standard-library tests for the specified behavior; fix any implementation defects revealed by the tests.",
+          "joseph_crowley_directory_to_markdown/tests/test_directory_to_markdown.py"
+        ]
+      ],
+      "mapped": {
+        "required": 1,
+        "by_path": 1,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 5,
+      "passed_registered": 0,
+      "reference_passed": 15,
+      "pass_rate_repaired": 0.3333
+    }
+  ]
+}

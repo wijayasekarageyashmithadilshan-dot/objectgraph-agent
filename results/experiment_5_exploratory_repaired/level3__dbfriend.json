@@ -1,0 +1,50 @@
+{
+  "task": "level3/dbfriend",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [
+        [
+          "dbfriend/dbfriend.py: Define shared data structures and configuration interfaces (CLIOptions, DatabaseConfig, InputDataset, FeatureIdentity, SyncStats); establish imports and logging conventions.",
+          "dbfriend/dbfriend.py"
+        ],
+        [
+          "dbfriend/dbfriend.py: Implement CLI argument parsing, required-option validation, environment-based DB_PASSWORD lookup, and getpass prompting when interactive; fail safely when credentials are unavailable non-interactively.",
+          "dbfriend/dbfriend.py"
+        ],
+        [
+          "dbfriend/dbfriend.py: Implement SQLAlchemy/psycopg connection setup, safe identifier quoting, parameterized values, schema existence checks, and transaction lifecycle.",
+          "dbfriend/dbfriend.py"
+        ],
+        [
+          "dbfriend/dbfriend.py: Implement deterministic canonicalization and geometry-plus-attributes fingerprints; support stable unique-key matching when a suitable key is identified and document duplicate-feature limitations.",
+          "dbfriend/dbfriend.py"
+        ],
+        [
+          "dbfriend/dbfriend.py: Implement file, directory, and glob discovery; derive table names, enforce --table's single-input rule, and reject collisions before connecting to the database.",
+          "dbfriend/dbfriend.py"
+        ],
+        [
+          "dbfriend/dbfriend.py: Implement staging-table creation and validation without altering the destination; implement timestamped same-database backups when enabled.",
+          "dbfriend/dbfriend.py"
+        ],
+        [
+          "dbfriend/dbfriend.py: Implement vector loading, active geometry detection, source CRS validation, explicit-EPSG reprojection, and optional --coordinates output.",
+          "dbfriend/dbfriend.py"
+        ]
+      ],
+      "mapped": {
+        "required": 1,
+        "by_path": 1,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 21,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

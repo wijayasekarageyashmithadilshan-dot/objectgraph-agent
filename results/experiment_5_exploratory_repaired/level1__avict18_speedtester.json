@@ -1,0 +1,34 @@
+{
+  "task": "level1/avict18_speedtester",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [
+        [
+          "avict18_speedtester/main.py \u2014 implement argument parsing and validation, immediate first run, configurable periodic scheduling, serial numbering, actionable error handling, and graceful Ctrl+C exit.",
+          "avict18_speedtester/main.py"
+        ],
+        [
+          "avict18_speedtester/speed_tracker.py \u2014 implement TestResult, speed measurement, Mbps conversion, download-based status evaluation, terminal output, and append-only CSV persistence.",
+          "avict18_speedtester/speed_tracker.py"
+        ],
+        [
+          "avict18_speedtester/tests/test_speed_tracker.py \u2014 add focused tests for status boundaries, CSV header and append behavior, and CLI configuration and scheduling using mocks.",
+          "avict18_speedtester/tests/test_speed_tracker.py"
+        ]
+      ],
+      "mapped": {
+        "required": 1,
+        "by_path": 1,
+        "by_name": 0
+      },
+      "missing": [],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 4,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task": "level1/KOSASIH_celestrion-nexus-core",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": [
+    {
+      "run": "run0",
+      "renamed_files": [],
+      "mapped": {
+        "required": 3,
+        "by_path": 0,
+        "by_name": 3
+      },
+      "missing": [],
+      "passed_repaired": 0,
+      "passed_registered": 0,
+      "reference_passed": 41,
+      "pass_rate_repaired": 0.0
+    }
+  ]
+}

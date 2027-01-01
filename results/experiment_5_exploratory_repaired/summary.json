@@ -1,0 +1,143 @@
+{
+  "projects": 19,
+  "mean_registered": 0.0248,
+  "mean_repaired": 0.0423,
+  "mean_G2_now": 0.3652,
+  "projects_repaired_above_one_agent": 1,
+  "exploratory": true,
+  "rows": [
+    {
+      "task": "level1/KOSASIH_celestrion-nexus-core",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.1508
+    },
+    {
+      "task": "level1/avict18_speedtester",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 3,
+      "G2_now": 0.0
+    },
+    {
+      "task": "level1/joseph-crowley_directory-to-markdown",
+      "registered": 0.0,
+      "repaired": 0.3333,
+      "renamed": 3,
+      "G2_now": 0.0
+    },
+    {
+      "task": "level1/leronru_InfiNet",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.0256
+    },
+    {
+      "task": "level1/maximalmaxx_clipboardy",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 5,
+      "G2_now": 0.619
+    },
+    {
+      "task": "level1/tsensei_Semantic-Markdown-Parser",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.7273
+    },
+    {
+      "task": "level2/AlienMajik_SnoopR",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 6,
+      "G2_now": 0.2667
+    },
+    {
+      "task": "level2/The-Swarm-Corporation_swarm-shield",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.0909
+    },
+    {
+      "task": "level2/cbornet_blockbuster",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.1053
+    },
+    {
+      "task": "level2/semgrep_mcp",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.1875
+    },
+    {
+      "task": "level3/ArborParser",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.2849
+    },
+    {
+      "task": "level3/Sikerdebaard_ducopy",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 1,
+      "G2_now": 0.4444
+    },
+    {
+      "task": "level3/dbfriend",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 7,
+      "G2_now": 0.2698
+    },
+    {
+      "task": "level3/geeknik_jwt-scanner",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.5972
+    },
+    {
+      "task": "level3/gpubench",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 2,
+      "G2_now": 0.2941
+    },
+    {
+      "task": "level3/langchain_mcp_tools",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 1.0
+    },
+    {
+      "task": "level3/muhammadibrahim",
+      "registered": 0.4706,
+      "repaired": 0.4706,
+      "renamed": 0,
+      "G2_now": 0.4902
+    },
+    {
+      "task": "level3/symeval",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.8304
+    },
+    {
+      "task": "level3/xqtr_feedln",
+      "registered": 0.0,
+      "repaired": 0.0,
+      "renamed": 0,
+      "G2_now": 0.5556
+    }
+  ]
+}

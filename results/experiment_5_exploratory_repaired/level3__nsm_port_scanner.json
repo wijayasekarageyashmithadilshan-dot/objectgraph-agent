@@ -1,0 +1,6 @@
+{
+  "task": "level3/nsm_port_scanner",
+  "exploratory": true,
+  "what": "file names cut after '.py'; registered mapping and scorer unchanged",
+  "rows": []
+}
