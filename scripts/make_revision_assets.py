@@ -418,7 +418,7 @@ def main() -> None:
         "gpt-6-luna projects. Dashed lines mark the pre-registered margin of ±0.10, and the right column gives the median "
         "token ratio of the team to one agent. Exploratory.")
     REV["exp3_discussion"] = (
-        "{i:RQ1, when one agent is enough.} By the registered margin of 0.10, one agent was enough in 16 of the 17 projects with "
+        "{i:RQ2, when to split.} Partly supported. By the registered margin of 0.10, one agent was enough in 16 of the 17 projects with "
         "a two-agent comparison (Table @@T:detector@@). When the rule says one agent, the registered test with gpt-6-luna confirms "
         "it, and the result holds when any single project is left out. But no team that the rule recommended reliably passed more "
         "tests than one agent either, so the registered comparison of the rule’s policy with always using one agent was not supported "
@@ -430,13 +430,13 @@ def main() -> None:
         "{cite:jwalapuram2026illusion} and that many efficiency gains appear where a single agent already does well "
         "{cite:zhang2026rethinking}, and it extends them to design-based splitting of coding work with registered tests.")
     REV["rq2_discussion"] = (
-        "{i:RQ2, whether recommended teams pay.} They did not. The criterion’s teams used fewer tokens than duty-level random "
+        "{i:RQ3, team value.} Not supported against one agent. The criterion’s teams used fewer tokens than duty-level random "
         "teams, but part of this saving is structural, and it disappears against class-atomic random teams. With none of the "
         "four models did the recommended teams pass reliably more tests than one agent, and every team cost more. The rule’s "
         "grouping is principled, since it never splits a class, but in these data its choice of size added nothing to the "
         "default of one agent, and a penalty on head count barely moves k* on these designs.")
     REV["exp4_discussion"] = (
-        "{i:RQ3, why large teams fail.} Most observed failures were at integration: separately written modules did not fit together, the kind of "
+        "{i:RQ4, failure mechanism.} Most observed failures were at integration: separately written modules did not fit together, the kind of "
         "inter-agent misalignment that Cemri et al. {cite:cemri2025why} identify as a major cause of multi-agent failure. A "
         "shared interface contract written before the agents start did not reduce these failures and, on small designs, "
         "lowered pass rates. This suggests that coordination fails for reasons that a static list of names and signatures does "
@@ -462,7 +462,7 @@ def main() -> None:
     REV["conclusion"] = (
         "Before coordinating LLM coding agents, a developer must decide whether to split the work at all. This article tested "
         "whether a UML class diagram can make that decision. A deterministic rule on the design’s duty graph, which needs no "
-        "model call, was supported by the registered test when it said one agent. Splitting such designs cost correctness with one model, made no significant difference with a second and cost tokens with both. "
+        "model call, produced structurally sound teams that cut far less dependency than random teams and never split a class, and it was supported by the registered test when it said one agent. Splitting such designs cost correctness with one model, made no significant difference with a second and cost tokens with both. "
         "Where it recommended a team, the teams "
         "never reliably beat one agent with any of four "
         "models, so as a policy it was no better than always using one agent. A published role-based system, MetaGPT, did much worse than one agent at far higher cost. A post hoc check found no better prediction of "
@@ -475,23 +475,24 @@ def main() -> None:
     XT = json.loads((ROOT / "paper/generated/extensions.json").read_text())
     N5, has7 = XT["exp5_numbers"], bool(XT.get("exp7"))
     REV["abstract"] = (
-        "Teams of coding agents built on large language models (LLMs) are usually sized by hand or by costly search. This "
-        "article tests whether a program’s design can decide, before any code is written, whether to split the work among "
+        "Coding-agent teams built on large language models (LLMs) are sized by hand or by costly search. This "
+        "article tests whether a program’s design can decide whether to split the work among "
         "agents and how. ObjectGraph-Agent reads a Unified Modeling Language (UML) class diagram, builds a graph of the "
-        "design’s duties and cuts it at the size that maximizes modularization quality, which may be one agent, without any "
-        "model call. In " + ("eight" if has7 else "seven") + " pre-registered experiments with four LLMs on public benchmarks, "
-        "no team reliably passed more tests than one agent given the whole design. When the rule chose one agent, one agent passed more tests "
-        f"than a two-agent split on {q4['wins']} of {nS} fresh projects"
-        + ((", and this held with a second model" if XT["exp7_numbers"]["r1"]["replicated_p_lt_0_05"]
-            else ", but not significantly with a second model") if has7 else "") + ". "
-        "When it chose a team, the team never reliably beat one agent and used a median "
-        f"{pl['median_token_ratio']:.1f} times as many tokens ({pl['projects']} gpt-6-luna projects). A published multi-agent system, MetaGPT, passed "
-        f"{100 * N5['mg']:.0f}% of the tests against {100 * N5['g2']:.0f}% for one agent, at {N5['ratio']:.0f} times the "
-        "tokens. As a policy, the rule was no better than always using one agent, and it predicted where splitting pays no "
-        "better than simple size rules. Most large-team failures were integration failures, in which modules written by "
-        "different agents did not fit together, and a shared interface did not reduce them. For Python projects of up to 95 "
-        "duties and a single-pass orchestrator, developers should therefore start with one agent and test any team-sizing "
-        "method against that default.")
+        "design’s duties and cuts it at the size that maximizes modularization quality, possibly one agent, without any "
+        "model call. On the DevBench designs it splits, its teams had 52–97% less cross-agent "
+        "dependency than random teams of equal sizes and never split a class. In " + ("eight" if has7 else "seven") +
+        " pre-registered experiments with four LLMs, when the rule chose one agent, one agent passed more "
+        f"tests than a two-agent split on {q4['wins']} of {nS} fresh projects (Holm p = 0.024)"
+        + ((", and again with a second model" if XT["exp7_numbers"]["r1"]["replicated_p_lt_0_05"]
+            else ", though not significantly with a second model") if has7 else "") + ". "
+        f"One agent also passed {100 * N5['g2']:.0f}% of the tests against {100 * N5['mg']:.0f}% for a published "
+        f"multi-agent system, MetaGPT, which used {N5['ratio']:.0f} times the tokens. But where the rule chose a team, no "
+        "team reliably beat one agent, the teams used a median "
+        f"{pl['median_token_ratio']:.1f} times as many tokens ({pl['projects']} gpt-6-luna projects), and the rule predicted "
+        "where splitting pays no better than simple size rules. Most large-team failures were integration failures that a "
+        "shared interface did not prevent. For Python projects of up to 95 duties and a single-pass orchestrator, the findings "
+        "support the design graph as a structural tool and a signal for when not to split, and one agent as the default, "
+        "but not design-based teams as a route to better correctness.")
     REV["abstract"] = REV["abstract"].replace("(mean -", "(mean −").replace("interval -", "interval −")
     REV["exp4"] = [t.replace("change -", "change −") for t in REV["exp4"]]
     (ROOT / "paper/generated/revision.json").write_text(json.dumps(REV, indent=1, ensure_ascii=False))

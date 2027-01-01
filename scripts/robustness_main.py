@@ -46,7 +46,8 @@ def main() -> None:
     for f in res.glob("level*.json"):
         D = json.loads(f.read_text())
         if D["task"] in d:
-            runs[D["task"]] = {c: [r["pass_rate"] for r in D["rows"] if r["condition"] == c] for c in ("G2", "Hp")}
+            runs[D["task"]] = {c: [r["pass_rate"] for r in sorted(D["rows"], key=lambda r: r["run_id"])
+                                   if r["condition"] == c] for c in ("G2", "Hp")}
     rng, two = random.Random(SEED), []
     for _ in range(B):
         vals = []
@@ -57,6 +58,8 @@ def main() -> None:
         two.append(st.mean(vals))
     two.sort()
     loo = {t: [d[u] for u in single if u != t] for t in single}
+    # run-by-run stability (exploratory): one agent's k-th run against the split's k-th run, project by project
+    by_run = [[runs[t]["G2"][k] - runs[t]["Hp"][k] for t in single] for k in range(3)]
     big = [d[t] for t in single if refp[t] >= 5]
     zero = lambda c: sum(sum(r == 0 for r in runs[t][c]) for t in single) / sum(len(runs[t][c]) for t in single)
     out = {
@@ -71,6 +74,9 @@ def main() -> None:
             {"check": "Leave one project out (14 analyses)",
              "estimate": [round(min(st.mean(x) for x in loo.values()), 3), round(max(st.mean(x) for x in loo.values()), 3)],
              "interval90": None, "note": f"lowest lower bound of the 14 intervals = {min(boot(x)[0] for x in loo.values())}"},
+            {"check": "Each run alone (run 1, run 2, run 3)",
+             "estimate": [round(st.mean(x), 3) for x in by_run], "interval90": None,
+             "note": "90% intervals " + ", ".join(str(boot(x)) for x in by_run) + "; exploratory"},
             {"check": "Projects whose reference passes at least 5 tests", "estimate": round(st.mean(big), 3),
              "interval90": boot(big), "note": f"{len(big)} projects"},
             {"check": "Median project difference", "estimate": round(st.median(v), 3), "interval90": None,

@@ -33,3 +33,16 @@ Build: paper 20 pages; abstract 249 words; layout check clean (page 5 has a full
 - **Left out of the main text:** Experiment 7 times include waits for the free tier's rate limits, so they are reported in Table S6 only. The LLM architect row is omitted because too few of its runs could be timed.
 - **Not measured:** the orchestrator runs agents one after another, so no parallel speedup was measured. The text says so.
 - **Layout:** check clean, 20 pages.
+
+## v1.35: positives first, labelled questions, run-by-run check (framing only, no new runs)
+
+- **Abstract and main contribution** now report the results in this order:
+  - Positive: structurally sound teams (52–97% less cross-agent dependency than random teams, no class split).
+  - Positive: when the rule says one agent, one agent beats the split (Holm p = 0.024), though not significantly with DeepSeek.
+  - Positive: one agent beats MetaGPT.
+  - Negative: no recommended team beat one agent, at a median 2.5× the tokens, and the rule predicts no better than size rules.
+  - The text ends with one "taken together" sentence stating what the findings support and what they do not, within the stated scope. Abstract: 250 words.
+- **Research questions:** now four, each with a short label: RQ1 structure, RQ2 when to split, RQ3 team value, RQ4 failure mechanism. Table I has a Verdict column (Supported / Partly supported / Not supported vs. one agent / Association, exploratory). Section XI-B has a new RQ1 answer, and the other answers are relabelled.
+- **Robustness table (Table IX):** new exploratory row, "each run on its own". One agent minus the split is +0.15, +0.09 and +0.17 in runs 1–3: positive in all three, with the 90% interval above 0 in two of three (run 2 reaches −0.003).
+- **Unchanged:** no registered result or label. The negative results and the failed Experiment 7 replication are still stated as such.
+- **Layout:** check clean, 20 pages.

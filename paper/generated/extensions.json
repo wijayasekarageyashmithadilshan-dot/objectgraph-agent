@@ -492,6 +492,12 @@
    "lowest lower bound of the 14 intervals = 0.023"
   ],
   [
+   "Each run on its own (runs 1, 2, 3; exploratory)",
+   "+0.15, +0.09, +0.17",
+   "–",
+   "positive in all 3, 90% interval above 0 in 2 of 3"
+  ],
+  [
    "Projects whose reference passes at least 5 tests",
    "+0.15",
    "[+0.04, +0.27]",
@@ -528,22 +534,31 @@
    "6 projects, descriptive"
   ]
  ],
- "robust": "Table @@T:robust@@ checks the one significant registered result, one agent against the best two-agent split on the 14 single-agent projects, in several ways. The interval stays above zero with a two-level bootstrap, when any single project is left out and when projects with few reference tests are removed. The median is smaller because several projects tie at zero. The last rows extend the comparison to the team projects and to a second model, with which the difference was not significant (Section X-C).",
+ "robust": "Table @@T:robust@@ checks the one significant registered result, one agent against the best two-agent split on the 14 single-agent projects, in several ways. The interval stays above zero with a two-level bootstrap, when any single project is left out and when projects with few reference tests are removed, and the estimate is positive in each of the three runs taken on its own. The median is smaller because several projects tie at zero. The last rows extend the comparison to the team projects and to a second model (Section X-C), where it was not significant.",
  "rq_rows": [
   [
-   "RQ1: Can the design tell when one agent is enough?",
-   "V, VI, VIII, X-B, X-C, XI-A",
-   "When k* = 1, mostly: one agent beat the split with gpt-6-luna (+0.14, p = 0.024; Exp. 7 (DeepSeek): −0.02, not significant). But one agent was also enough where k* > 1, and the rule predicted no better than size rules."
+   "RQ1, structure: does the duty graph give cohesive, loosely coupled teams?",
+   "V, VII",
+   "Yes. On the DevBench designs it splits, its teams cut 52–97% less cross-agent dependency than random teams of the same sizes (median 78%), and it never split a class.",
+   "Supported"
   ],
   [
-   "RQ2: Do recommended teams beat one agent and random teams?",
-   "VII, VIII, X-A, XI-A",
-   "No. Fewer tokens than duty-level random teams, but never reliably more tests than one agent, at a median 2.5 times the tokens (21 gpt-6-luna team projects). MetaGPT did worse still."
+   "RQ2, when to split: can the design tell when one agent is enough?",
+   "VIII, X-B, X-C, XI-A",
+   "When k* = 1, one agent beat the split with gpt-6-luna (+0.14, Holm p = 0.024) but did not differ significantly with DeepSeek (−0.02). One agent was also enough in 16 of 17 projects, and the rule predicted where a split pays no better than size rules.",
+   "Partly supported"
   ],
   [
-   "RQ3: Why do large teams fail, and does a shared interface help?",
+   "RQ3, team value: are the recommended teams better or cheaper than one agent, random teams and a published system?",
+   "VI, VII, VIII, IX, X-A, XI-A",
+   "Cheaper than duty-level random teams, but never reliably more tests than one agent, at a median 2.5 times the tokens (21 gpt-6-luna projects). One agent in turn beat MetaGPT.",
+   "Not supported (vs. one agent)"
+  ],
+  [
+   "RQ4, failure mechanism: why do large teams fail, and does a shared interface help?",
    "VIII-C, IX, X-A, X-B",
-   "Mostly integration failures (an observed association): modules written by different agents did not fit together. A shared interface contract did not help."
+   "Mostly integration failures: modules written by different agents did not fit together. A shared interface contract did not help.",
+   "Association (exploratory)"
   ]
  ],
  "efficiency": "{i:Time and money (exploratory, not registered):} run times and cost bounds were recovered from data already recorded, without any model call (scripts/efficiency_from_logs.py). GitHub Actions stamps every log line, so a run's wall-clock time, covering its model calls, merging and tests, is the gap between consecutive run lines. With gpt-6-luna, the rule's team took a median 1.76 [1.09, 3.12] times as long per run as one agent on the 6 team projects of Experiment 3 and 1.55 [1.23, 2.61] times as long on the 15 projects of Experiment 4, where one agent was faster on 14. The two-agent split of the single-agent stratum took 1.06 [1.00, 1.18] times as long, and MetaGPT 17 times as long, partly because its client waited out rate limits. Prices differ by provider and change, so none is assumed. For any prices, the cost ratio lies between the input-token and the output-token ratio, which puts the rule's team at 1.4 to 3.9 times the cost of one agent and MetaGPT at 14 to 90 times. The orchestrator runs agents one after another, so a parallel schedule could shorten a team's time but not its token cost. Table @@T:eff@@ in the supplementary file gives every comparison. Experiment 7 times include waits for the free tier's rate limits and are reported there only.",

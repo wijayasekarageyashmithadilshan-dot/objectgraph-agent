@@ -30,6 +30,16 @@
       "note": "lowest lower bound of the 14 intervals = 0.023"
     },
     {
+      "check": "Each run alone (run 1, run 2, run 3)",
+      "estimate": [
+        0.147,
+        0.093,
+        0.17
+      ],
+      "interval90": null,
+      "note": "90% intervals [0.028, 0.287], [-0.003, 0.209], [0.068, 0.3]; exploratory"
+    },
+    {
       "check": "Projects whose reference passes at least 5 tests",
       "estimate": 0.147,
       "interval90": [
