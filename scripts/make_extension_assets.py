@@ -56,11 +56,11 @@ def main() -> None:
     X["exp5"] = [
         "{i:Why and how.} Reviewers asked how the rule compares with a published multi-agent coding system. MetaGPT "
         "{cite:hong2024metagpt} is the most cited open-source system that writes multi-file programs with fixed roles "
-        "(product manager, architect, project manager and engineer). Version 0.8.1 was run as published, with its default "
+        "(product manager, architect, project manager, and engineer). Version 0.8.1 was run as published, with its default "
         "settings and nothing changed, on the 20 projects of Experiment 3 with the same model (gpt-6-luna), the same three "
-        "inputs joined into its requirement text, the same per-project test environments and the same scorer. MetaGPT chooses "
+        "inputs joined into its requirement text, the same per-project test environments, and the same scorer. MetaGPT chooses "
         "its own file names, so its Python files were mapped onto each project's required files by a rule fixed in advance "
-        "(same path, then same file name). A local relay passed its calls to the model, counted tokens and stopped a run at "
+        "(same path, then same file name). A local relay passed its calls to the model, counted tokens, and stopped a run at "
         "its cap. One agent (G2) was re-run at the same time to remove drift over time. A development run on a task seen "
         "before fixed one MetaGPT run per project with a cap of 600,000 tokens, against three runs for one agent.",
         f"{{i:Results.}} MetaGPT passed {100 * MP['MG']:.1f}% of the reference tests on average, one agent "
@@ -118,7 +118,7 @@ def main() -> None:
     tok = st.median(p["split_tokens"] / p["G2_tokens"] for p in per6)
     X["exp6"] = (
         "{i:The missing comparison.} The post hoc check in Section XI-A compares one agent with the two-agent cut of the "
-        "rule's hierarchy, but three team projects of Experiment 3 (k* = 6, 8 and 8) had no two-agent run. Experiment 6 "
+        "rule's hierarchy, but three team projects of Experiment 3 (k* = 6, 8, and 8) had no two-agent run. Experiment 6 "
         "ran exactly that comparison, with one agent and the two-agent cut (H2) three times each on those projects, with "
         "gpt-6-luna and the Experiment 3 environments. It was registered as descriptive, because three projects allow no "
         f"test. One agent passed more tests on all {e6['projects']} projects, by {mn(e6['mean_G2_minus_H2'])} on average "
@@ -127,7 +127,7 @@ def main() -> None:
         "that stopped the whole test suite before any test ran. One bad module can therefore sink a team's program. With "
         f"these runs, all {ta['projects']} team projects now have a matched two-agent comparison, and one agent passed "
         f"{mn(ta['mean_G2_minus_split'])} {iv(ta['ci90'])} more tests, was better on {ta['one_agent_more_tests']}, tied on "
-        f"{ta['ties']} and worse on {ta['projects'] - ta['one_agent_more_tests'] - ta['ties']}. Only one project "
+        f"{ta['ties']}, and worse on {ta['projects'] - ta['one_agent_more_tests'] - ta['ties']}. Only one project "
         "needed a split by the registered margin of 0.10.")
     X["exp6_numbers"] = {"n": e6["projects"], "mean": e6["mean_G2_minus_H2"], "all_mean": ta["mean_G2_minus_split"],
                          "all_ci": ta["ci90"], "all_n": ta["projects"]}
@@ -148,7 +148,7 @@ def main() -> None:
             "{i:A second model.} Every result so far with gpt-6-luna might depend on that model. Experiment 7 repeated the "
             "comparisons of Experiment 3, unchanged, on the same 20 projects with DeepSeek V4.1 Flash (snapshot 1214), a "
             "model from another developer, served through the TokenRouter gateway at temperature 0. One agent, the best "
-            "two-agent split and, on team projects, the rule's team and its two-agent cut each ran three times. The only "
+            "two-agent split, and, on team projects, the rule's team and its two-agent cut each ran three times. The only "
             "registered test was the Experiment 3 direction in the single-agent stratum. "
             f"There, one agent minus the two-agent split was {mn(r1['mean_pass_diff'])} {iv(r1['pass_diff_ci90'])} "
             f"({r1['wins']} wins, {r1['projects'] - r1['wins'] - r1['losses']} ties, {r1['losses']} losses, one-sided "
@@ -203,7 +203,7 @@ def main() -> None:
     X["robust"] = (
         "Table @@T:robust@@ checks the one significant registered result, one agent against "
         "the best two-agent split on the 14 single-agent projects, in several ways. The interval stays above zero with a "
-        "two-level bootstrap, when any single project is left out and when projects with few reference tests are removed, "
+        "two-level bootstrap, when any single project is left out, and when projects with few reference tests are removed, "
         "and the estimate is positive in each of the three runs taken on its own. "
         "The median is smaller because several projects tie at zero. The last rows extend the comparison to the team projects"
         + (" and to a second model (Section X-C), where it was not significant." if X["exp7"] else "."))
@@ -220,7 +220,7 @@ def main() -> None:
          + (f" but did not differ significantly with DeepSeek ({mn(e7v)})" if e7v is not None else "")
          + ". One agent was also enough in 16 of 17 projects, and the rule predicted where a split pays no better than size rules.",
          "Partly supported"],
-        ["RQ3, team value: are the recommended teams better or cheaper than one agent, random teams and a published system?",
+        ["RQ3, team value: are the recommended teams better or cheaper than one agent, random teams, and a published system?",
          "VI, VII, VIII, IX, X-A, XI-A",
          "Cheaper than duty-level random teams, but never reliably more tests than one agent, at a median 2.5 times the tokens "
          "(21 gpt-6-luna projects). One agent in turn beat MetaGPT.", "Not supported (vs. one agent)"],
@@ -239,7 +239,7 @@ def main() -> None:
     X["efficiency"] = (
         "{i:Time and money (exploratory, not registered):} run times and cost bounds were recovered from data already "
         "recorded, without any model call (scripts/efficiency_from_logs.py). GitHub Actions stamps every log line, so a run's "
-        "wall-clock time, covering its model calls, merging and tests, is the gap between consecutive run lines. With "
+        "wall-clock time, covering its model calls, merging, and tests, is the gap between consecutive run lines. With "
         f"gpt-6-luna, the rule's team took a median {tr(t3)} times as long per run as one agent on the {t3['projects']} team "
         f"projects of Experiment 3 and {tr(t4)} times as long on the {t4['projects']} projects of Experiment 4, where one agent "
         f"was faster on {t4['faster_G2']}. The two-agent split of the single-agent stratum took {tr(sp)} times as long, and "

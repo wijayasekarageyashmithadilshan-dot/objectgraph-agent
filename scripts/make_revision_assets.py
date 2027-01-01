@@ -90,7 +90,7 @@ def main() -> None:
     REV["exp2b_rows"] = rows2b
     REV["rean1"] = (
         "All cached runs of Experiments 2 and 2b were reanalyzed without new model calls (scripts/reanalyse_cached.py): a ledger "
-        "of every run with tokens, cap hits, files written and test counts; project-level paired effects with bootstrap intervals; "
+        "of every run with tokens, cap hits, files written, and test counts; project-level paired effects with bootstrap intervals; "
         "a failure class for every run that passed no test; and the number of classes each team splits (Table @@T:paired@@). "
         f"Against random teams of the same sizes, the mean pass-rate difference was {pm(ds['G4']['mean_diff_pass'])} "
         f"(95% interval {ci(ds['G4']['mean_diff_pass_ci95'])}) with the first model and {pm(nm['G4']['mean_diff_pass'])} "
@@ -103,7 +103,7 @@ def main() -> None:
         f"{'Random teams split classes'}: a random team assigns duties at random, so it split at least one class in every project "
         f"({g4f_ds['projects_with_split_class']} of {g4f_ds['projects']} and {g4f_nm['projects_with_split_class']} of "
         f"{g4f_nm['projects']}; {g4f_ds['classes_split_total']} of {g4f_ds['classes_total']} classes with the first model), "
-        "whereas the criterion, one agent per class and Infomap never did. A split class makes two agents receive and rewrite "
+        "whereas the criterion, one agent per class, and Infomap never did. A split class makes two agents receive and rewrite "
         "the same class, which costs tokens whatever the model does. A zero-call replay separates the two effects. When every "
         "agent returns its share of the reference code (so output is fixed), the criterion’s teams still cost a median "
         f"{rep_med:.2f} of the random teams’ tokens on the six replayable tasks, against {mod_med:.2f} with the model. On the two "
@@ -117,7 +117,7 @@ def main() -> None:
     REV["rean3"] = (
         f"With the first model, {ds_missing} of the {ds_zero} runs that passed no test failed on a missing module or name, "
         f"{ds_cap} were cut off at the output cap with files missing, and the rest failed on circular imports, interface "
-        "mismatches or unclear causes (results/reanalysis/failures.csv). Missing names usually come from tests that call helpers "
+        "mismatches, or unclear causes (results/reanalysis/failures.csv). Missing names usually come from tests that call helpers "
         "absent from the design, which no partition can fix. The cap was hit by "
         f"{capd['G2']} of 27 single-agent runs and {capd['G7']} of 27 criterion-team runs with the first model, and by "
         f"{capn['G2']} of 8 and {capn['G7']} of 8 with the second, so a per-call cap also limits a single agent that must write "
@@ -159,18 +159,18 @@ def main() -> None:
         "in the repository as underpowered. Amendment v1.14 was registered before any further call (release tag prereg-v1.14): "
         "each project is tested in its own environment built from its declared requirements, every condition runs three times, and "
         "the model is gpt-6-luna on Azure OpenAI with reasoning effort low and 16,000 completion tokens per call. Questions, margins, "
-        "rules and the analysis script were unchanged.",
+        "rules, and the analysis script were unchanged.",
         "{bi:Projects:} all RealBench projects not used before, split into a single-agent stratum (k* = 1) and a team stratum "
         "(2 ≤ k* ≤ 8, at most 120 duties), are ordered by a seeded shuffle with difficulty levels interleaved; in that order, a "
         "project is kept if its reference code passes at least one of its own tests and empty code passes none, up to "
         f"{plan['eval_per_stratum']} per stratum. Of 34 candidates, {nS} single-agent and {nT} team projects were kept, {nexc} were "
-        f"excluded (no tests shipped, or the reference passed no test in its own environment) and {nnc} were not checked because "
+        f"excluded (no tests shipped, or the reference passed no test in its own environment), and {nnc} were not checked because "
         "the single-agent stratum was full; the team stratum was exhausted. Two earlier projects served only as a development gate "
         "for the output cap and are not pooled.",
         "{bi:Conditions:} in the team stratum, the single agent (G2), the criterion’s team (G7), class-atomic random teams with the "
         "same number of agents and classes per agent (G4a), duty-level random teams as before (G4), the criterion’s own hierarchy at "
         "k* − 1 (Hm) and k* + 1 (Hp), and a one-call LLM architect (G8). In the single-agent stratum, one agent is compared with the two-agent cut "
-        "of the criterion’s own hierarchy (Hp), class-atomic random two-agent teams, one agent per class (GC) and the LLM architect. Every condition runs three times "
+        "of the criterion’s own hierarchy (Hp), class-atomic random two-agent teams, one agent per class (GC), and the LLM architect. Every condition runs three times "
         "(random ones with three different teams), averaged within project; the deployment did not accept a temperature, so its "
         "default sampling was used.",
         "{bi:Decision rules:} grouping is judged efficient if the median token ratio of the criterion’s team to class-atomic random teams is at most "
@@ -226,13 +226,13 @@ def main() -> None:
         "{bi:Why large teams failed (exploratory, not registered):} every run was classified from its saved test log "
         "(scripts/diagnose_exp3.py, no model calls). The share of runs that passed no test rose with the number of agents: "
         f"{bt['k=1']['zero_pass_share']:.0%} with one agent, {bt['k=2-3']['zero_pass_share']:.0%} with two or three, "
-        f"{bt['k=4-6']['zero_pass_share']:.0%} with four to six and {bt['k=7-9']['zero_pass_share']:.0%} with seven to nine "
+        f"{bt['k=4-6']['zero_pass_share']:.0%} with four to six, and {bt['k=7-9']['zero_pass_share']:.0%} with seven to nine "
         f"({bt['k=7-9']['runs']} runs). The rise is mostly integration failure, in which separately written modules do not fit "
         "together (a name imported but never defined, a circular import, mixed import styles), so no test can be collected: "
         f" {bt['k=1']['integration_share']:.0%}, {bt['k=2-3']['integration_share']:.0%}, "
-        f"{bt['k=4-6']['integration_share']:.0%} and {bt['k=7-9']['integration_share']:.0%} of runs in the same bands. Team size "
+        f"{bt['k=4-6']['integration_share']:.0%}, and {bt['k=7-9']['integration_share']:.0%} of runs in the same bands. Team size "
         "is confounded with project size across projects, so the two largest designs were examined separately. There, large teams "
-        f"were all-or-nothing. Of {BIG['runs']} runs with seven to nine agents, whether formed by the criterion, at random or class "
+        f"were all-or-nothing. Of {BIG['runs']} runs with seven to nine agents, whether formed by the criterion, at random, or class "
         f"by class, {BIG['zero']} passed no test, while the {BIG['runs'] - BIG['zero']} whose modules fitted together passed "
         f"{BIG['lo']:.0%}–{BIG['hi']:.0%} of the reference tests; the architect’s teams of three to six agents passed 74–86% and "
         "one agent 29% and 64%. This pattern suggests that the failures reflect coordination between agents rather than the "
@@ -250,7 +250,7 @@ def main() -> None:
           for f in sorted((ROOT / "results/experiment_3").glob("level*.json"))]
     REV["exp3_extra"] = (
         "Two further exploratory checks address two natural questions (scripts/exp3_oracle_coupling.py). "
-        "{i:Best tested size:} among the sizes run along the criterion’s own hierarchy (one agent, k* − 1, k* and k* + 1), the "
+        "{i:Best tested size:} among the sizes run along the criterion’s own hierarchy (one agent, k* − 1, k*, and k* + 1), the "
         f"criterion’s size was the best or tied on {cb['single']} of {cb['n_single']} single-agent projects with any passing "
         f"test (mean shortfall {OC['mean_shortfall']['single']:.3f}) but on only {cb['team']} of {cb['n_team']} team projects "
         f"(mean shortfall {OC['mean_shortfall']['team']:.2f}); choosing the best of noisy means favors this oracle. "
@@ -284,10 +284,10 @@ def main() -> None:
         "together, a shared interface fixed before the agents start should help. Experiment 4 tests this. It was registered after "
         "the Experiment 3 results and before any of its own calls (release tag prereg-v1.15), and it does not use the projects "
         "of Experiment 3, from which the idea came. The {i:contract} is built from the design without a model call: for every "
-        "file, the classes with their method signatures, the functions and the variables it must define, with four rules "
+        "file, the classes with their method signatures, the functions, and the variables it must define, with four rules "
         "(define each listed name only in its home file, import names only from their home file, put imports needed by two "
         "files that use each other inside the function that uses them, and create no other modules). The conditions are the "
-        "single agent (G2), the single agent with the contract (G2c), the criterion’s team (G7) and the criterion’s team with "
+        "single agent (G2), the single agent with the contract (G2c), the criterion’s team (G7), and the criterion’s team with "
         "the contract (G7c), each run three times with the same model.",
         f"Pool A holds every RealBench design with 9 ≤ k* ≤ 20 that no earlier experiment used, and pool B the nine Experiment 2 "
         f"tasks, which had been run before with other models (two of them, crules and crx-analyzer, also with one agent and the criterion’s team in the "
@@ -296,7 +296,7 @@ def main() -> None:
         f"test in its own environment. One task job of pool B stopped when its GitHub runner lost contact, most "
         f"likely because a generated program flooded memory during its tests; the test runner was given memory and output limits "
         f"and that task alone was run again, so all {n4} projects enter the analysis. The registered questions "
-        "are whether the contract makes the team pass more tests (Q1), whether it reduces integration failures (Q2) and whether "
+        "are whether the contract makes the team pass more tests (Q1), whether it reduces integration failures (Q2), and whether "
         "the contract team passes more tests than one agent (Q3), all three with Holm correction.",
         f"{{i:Results:}} none of the three was supported (Table @@T:exp4@@). With the contract, the team won {q41['wins']} projects "
         f"and lost {q41['losses']} (mean difference {iv(q41)}), integration failures did not fall (the share of runs that failed "
@@ -398,7 +398,7 @@ def main() -> None:
         "already gives. This check was not registered and uses only saved results (scripts/detector_baselines.py, with one row per "
         "project in results/synthesis/project_table.csv). It compares one agent with the same comparator, the two-agent cut "
         "of the criterion’s hierarchy, in both strata of Experiment 3: Hp in the single-agent stratum and the criterion’s own "
-        f"team for the {tm['projects']} team projects with k* = 2. The other {len(BM['missing_k2'])} team projects (k* = 6, 8 "
+        f"team for the {tm['projects']} team projects with k* = 2. The other {len(BM['missing_k2'])} team projects (k* = 6, 8, "
         "and 8) have no two-agent run and are not substituted. One agent passed more tests than the two-agent cut by "
         f"{mn(sg['mean_G2_minus_k2'], 2)} {ci90s(sg['ci90'])} where k* = 1 and by {mn(tm['mean_G2_minus_k2'], 2)} {ci90s(tm['ci90'])} "
         f"where k* = 2, a contrast of {mn(ct['value'], 2)} {ci90s(ct['ci90'])}, and it used fewer tokens in all "
@@ -414,7 +414,7 @@ def main() -> None:
         "demonstrated predictive value beyond always using one agent or a simple size rule.")
     REV["synth_caption"] = (
         "Criterion team (G7) minus one agent (G2) in every experiment that ran both: mean difference in the share of reference "
-        "tests passed with 90% project-bootstrap interval, model and number of projects. The diamond pools the 21 distinct "
+        "tests passed with 90% project-bootstrap interval, model, and number of projects. The diamond pools the 21 distinct "
         "gpt-6-luna projects. Dashed lines mark the pre-registered margin of ±0.10, and the right column gives the median "
         "token ratio of the team to one agent. Exploratory.")
     REV["exp3_discussion"] = (
@@ -440,7 +440,7 @@ def main() -> None:
         "inter-agent misalignment that Cemri et al. {cite:cemri2025why} identify as a major cause of multi-agent failure. A "
         "shared interface contract written before the agents start did not reduce these failures and, on small designs, "
         "lowered pass rates. This suggests that coordination fails for reasons that a static list of names and signatures does "
-        "not reach, such as differing assumptions about behavior, data formats and control flow. In these data, splitting by the "
+        "not reach, such as differing assumptions about behavior, data formats, and control flow. In these data, splitting by the "
         "design failed mostly at the interfaces between agents, and neither a better partition nor a shared list of names "
         "repaired it. These are observed associations in one orchestrator without test-driven repair, not an established cause.")
     REV["mde_note"] = (
@@ -462,23 +462,23 @@ def main() -> None:
     REV["conclusion"] = (
         "Before coordinating LLM coding agents, a developer must decide whether to split the work at all. This article tested "
         "whether a UML class diagram can make that decision. A deterministic rule on the design’s duty graph, which needs no "
-        "model call, produced structurally sound teams that cut far less dependency than random teams and never split a class, and it was supported by the registered test when it said one agent. Splitting such designs cost correctness with one model, made no significant difference with a second and cost tokens with both. "
+        "model call, produced structurally sound teams that cut far less dependency than random teams and never split a class, and it was supported by the registered test when it said one agent. Splitting such designs cost correctness with one model, made no significant difference with a second, and cost tokens with both. "
         "Where it recommended a team, the teams "
         "never reliably beat one agent with any of four "
         "models, so as a policy it was no better than always using one agent. A published role-based system, MetaGPT, did much worse than one agent at far higher cost. A post hoc check found no better prediction of "
-        "where splitting pays than simple size rules give, so the rule’s added predictive value remains unestablished, and the coupling that a class diagram records did not capture the cost of coordinating agents. These conclusions are limited to the Python benchmarks, the four models, designs of up to 95 duties and the single-pass orchestrator studied here, and they do not show that multi-agent coding cannot pay in other settings. For "
+        "where splitting pays than simple size rules give, so the rule’s added predictive value remains unestablished, and the coupling that a class diagram records did not capture the cost of coordinating agents. These conclusions are limited to the Python benchmarks, the four models, designs of up to 95 duties, and the single-pass orchestrator studied here, and they do not show that multi-agent coding cannot pay in other settings. For "
         "practitioners, the evidence supports one agent as the default for designs of this size, with a team considered only "
         "when one agent demonstrably runs out of capacity. For researchers, any method that sizes agent teams should be compared "
-        "with a single agent and with the policy of always using one, and the released pre-registrations, cached responses and "
+        "with a single agent and with the policy of always using one, and the released pre-registrations, cached responses, and "
         "failure classifier provide that baseline for future work on coordination-aware sizing, integration repair between "
-        "agents and designs written from requirements.")
+        "agents, and designs written from requirements.")
     XT = json.loads((ROOT / "paper/generated/extensions.json").read_text())
     N5, has7 = XT["exp5_numbers"], bool(XT.get("exp7"))
     REV["abstract"] = (
         "Coding-agent teams built on large language models (LLMs) are usually sized by hand or by search. This "
         "article tests whether a program’s design can decide whether to split the work among "
         "agents and how. ObjectGraph-Agent reads a Unified Modeling Language (UML) class diagram, builds a graph of the "
-        "design’s duties and cuts it at the size that maximizes modularization quality, possibly one agent, without any "
+        "design’s duties, and cuts it at the size that maximizes modularization quality, possibly one agent, without any "
         "model call. On the DevBench designs it splits, its teams had 52–97% less cross-agent "
         "dependency than random teams of equal sizes and never split a class. In " + ("eight" if has7 else "seven") +
         " pre-registered experiments with four LLMs, where the rule chose one agent, that agent passed more "

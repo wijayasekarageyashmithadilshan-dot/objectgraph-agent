@@ -119,7 +119,7 @@ def main() -> None:
     uns = {r["project"]: r["unsplit"] for r in hrows}
     per = "; ".join(f"{p.split('/')[1]} {uns[p]}/{uns[p]}" for p in projs)
     A["verification"] = (
-        "{bi:Pipeline verification without model calls:} To check that splitting, merging and scoring do not "
+        "{bi:Pipeline verification without model calls:} To check that splitting, merging, and scoring do not "
         "themselves change the outcome, DevBench’s reference implementation is cut into the fragments that each "
         "agent of each condition would own, merged by the same deterministic merge step as agent output, and "
         f"scored. Every condition must reach the score of the unsplit reference code, and every condition does "
@@ -374,10 +374,10 @@ def main() -> None:
     A["k1_compare"] = (
         f"This is where the criterion differs most from graph partitioners: of the {len(k1m)} projects with more "
         f"than one class for which it recommends a single agent, one agent per class splits all {len(k1m)}, "
-        f"Louvain splits {len(lou)} and Infomap, the partitioner used by Co-Coder, splits {len(inf)} "
+        f"Louvain splits {len(lou)}, and Infomap, the partitioner used by Co-Coder, splits {len(inf)} "
         f"({' and '.join(inf)}), in both cases into the same teams as one agent per class. Experiment 1b runs "
         f"exactly these {len(inf)} projects, so the single agent is compared with the teams that Infomap, "
-        "one-agent-per-class and random splitting would use.")
+        "one-agent-per-class, and random splitting would use.")
     A["contribution4"] = ("A pre-registered agent study with four hypotheses, controlled conditions and an equal token "
                           "budget per run, a zero-cost verification of the agent harness, and a pilot reported in full, "
                           "including its go/no-go outcome (Section VI).")
