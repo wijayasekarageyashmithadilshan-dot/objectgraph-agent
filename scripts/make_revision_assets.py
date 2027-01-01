@@ -475,24 +475,24 @@ def main() -> None:
     XT = json.loads((ROOT / "paper/generated/extensions.json").read_text())
     N5, has7 = XT["exp5_numbers"], bool(XT.get("exp7"))
     REV["abstract"] = (
-        "Coding-agent teams built on large language models (LLMs) are sized by hand or by costly search. This "
+        "Coding-agent teams built on large language models (LLMs) are usually sized by hand or by search. This "
         "article tests whether a program’s design can decide whether to split the work among "
         "agents and how. ObjectGraph-Agent reads a Unified Modeling Language (UML) class diagram, builds a graph of the "
         "design’s duties and cuts it at the size that maximizes modularization quality, possibly one agent, without any "
         "model call. On the DevBench designs it splits, its teams had 52–97% less cross-agent "
         "dependency than random teams of equal sizes and never split a class. In " + ("eight" if has7 else "seven") +
-        " pre-registered experiments with four LLMs, when the rule chose one agent, one agent passed more "
+        " pre-registered experiments with four LLMs, where the rule chose one agent, that agent passed more "
         f"tests than a two-agent split on {q4['wins']} of {nS} fresh projects (Holm p = 0.024)"
         + ((", and again with a second model" if XT["exp7_numbers"]["r1"]["replicated_p_lt_0_05"]
             else ", though not significantly with a second model") if has7 else "") + ". "
         f"One agent also passed {100 * N5['g2']:.0f}% of the tests against {100 * N5['mg']:.0f}% for a published "
-        f"multi-agent system, MetaGPT, which used {N5['ratio']:.0f} times the tokens. But where the rule chose a team, no "
-        "team reliably beat one agent, the teams used a median "
-        f"{pl['median_token_ratio']:.1f} times as many tokens ({pl['projects']} gpt-6-luna projects), and the rule predicted "
-        "where splitting pays no better than simple size rules. Most large-team failures were integration failures that a "
-        "shared interface did not prevent. For Python projects of up to 95 duties and a single-pass orchestrator, the findings "
-        "support the design graph as a structural tool and a signal for when not to split, and one agent as the default, "
-        "but not design-based teams as a route to better correctness.")
+        f"multi-agent system, MetaGPT, which used {N5['ratio']:.0f} times the tokens. Where the rule chose a team, no "
+        "team reliably beat one agent, teams used a median "
+        f"{pl['median_token_ratio']:.1f} times the tokens ({pl['projects']} gpt-6-luna projects), and the rule predicted "
+        "where splitting pays no better than size rules. Most large-team failures were integration failures that a "
+        "shared interface did not prevent. Within this scope (Python, up to 95 duties, a single-pass orchestrator), the "
+        "findings support the design graph as a structural tool and a signal for when not to split, and one agent as the "
+        "default, but not design-based teams as a route to better correctness.")
     REV["abstract"] = REV["abstract"].replace("(mean -", "(mean −").replace("interval -", "interval −")
     REV["exp4"] = [t.replace("change -", "change −") for t in REV["exp4"]]
     (ROOT / "paper/generated/revision.json").write_text(json.dumps(REV, indent=1, ensure_ascii=False))

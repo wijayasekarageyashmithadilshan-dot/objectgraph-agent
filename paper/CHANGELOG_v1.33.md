@@ -46,3 +46,16 @@ Build: paper 20 pages; abstract 249 words; layout check clean (page 5 has a full
 - **Robustness table (Table IX):** new exploratory row, "each run on its own". One agent minus the split is +0.15, +0.09 and +0.17 in runs 1–3: positive in all three, with the 90% interval above 0 in two of three (run 2 reaches −0.003).
 - **Unchanged:** no registered result or label. The negative results and the failed Experiment 7 replication are still stated as such.
 - **Layout:** check clean, 20 pages.
+
+## v1.36: final reviewer check, issues 3–8
+
+| # | Issue | Location | Fix | Status |
+|---|---|---|---|---|
+| 3 | Claim that every agent table can be rebuilt from released caches | Contribution 4 (Sec. I), Sec. VI settings, Sec. XIII, Datasets and Code | Now states exactly what is released: per-run result files for every experiment, plus prompts and responses for the DevBench runs. RealBench prompts and responses are not redistributed, because they contain RealBench project text | Resolved |
+| 4 | Table VIII cited inside Table V, before Tables VI and VII | Table V, H1 row | "(Table VIII)" changed to "(Section VIII)"; tables are now first cited in order | Resolved |
+| 5 | Abstract at the 250-word limit; clumsy sentence; "are sized" too absolute | Abstract | Now 245 words; "where the rule chose one agent, that agent passed…"; "are usually sized" | Resolved |
+| 6 | "one overall agent"; "solves it" | Table V; contribution 1 | "One overall agent" was a PDF text-extraction artefact: the words "overall" and "one agent" sit in neighbouring cells, so no text change was needed. "Solves it" changed to "computes it" | Resolved |
+| 7 | Incomplete references | [26], [42] | [26] vol. 40, no. 28, pp. 23142–23150 (OpenAlex record of the DOI). [42] pp. 1735–1756 (as cited in the literature, consistent with its 22 pages; please confirm on the ACM page) | Resolved (confirm [42]) |
+| 8 | 7 pt text in dense tables | Tables II and XIII | Raised to 8 pt | Resolved |
+
+Layout check: clean, 20 pages. **Still open (authors):** issue 1 (similarity check), issue 2 (new release, new Zenodo DOI, update [44] and the tag), issue 9 (confirm the current IEEE Access template), issue 10 (confirm the DevBench licence for the pilot files in the repository).
