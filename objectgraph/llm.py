@@ -34,6 +34,7 @@ OPENAI_COMPATIBLE = {
     "deepseek": ("https://api.deepseek.com", "DEEPSEEK_API_KEY"),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY"),
     "nvidia": ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY"),   # NVIDIA API catalog (build.nvidia.com)
+    "tokenrouter": ("https://api.tokenrouter.com/v1", "TOKENROUTER_API_KEY"),   # tokenrouter.com gateway
     "ollama": ("http://localhost:11434/v1", None),
     # Azure OpenAI v1 endpoint, e.g. https://<resource>.openai.azure.com/openai/v1/ (secret AZURE_OPENAI_ENDPOINT)
     "azure": (None, "AZURE_OPENAI_API_KEY"),
@@ -198,7 +199,7 @@ class LLM:
                     raise RuntimeError("Set AZURE_OPENAI_ENDPOINT (https://<resource>.openai.azure.com/openai/v1/).")
                 # free models count every attempt against a daily quota, so no silent SDK retries
                 self._client = OpenAI(api_key=key, base_url=base or base_default,
-                                      max_retries=0 if self.model.endswith(":free") else 5)
+                                      max_retries=0 if self.model.endswith((":free", "-free")) else 5)
             import time
             import openai as _oa
             last = None

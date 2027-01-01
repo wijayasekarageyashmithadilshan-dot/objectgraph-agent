@@ -1,0 +1,60 @@
+# Free check of the TokenRouter key: lists the model IDs the key can use and makes one tiny test call.
+# The key is read from the repository secret TOKENROUTER_API_KEY and is never printed.
+name: TokenRouter - list models and test one call (free)
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_model:
+        description: "model ID for one short test call (leave empty to only list models)"
+        required: false
+        default: "deepseek/deepseek-v4.1-flash-1214-free"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q openai
+      - name: List models and test
+        env:
+          TOKENROUTER_API_KEY: ${{ secrets.TOKENROUTER_API_KEY }}
+          TEST_MODEL: ${{ inputs.test_model }}
+        run: |
+          python - <<'PY'
+          import os, time
+          from openai import OpenAI
+          key = os.environ.get("TOKENROUTER_API_KEY", "")
+          if not key:
+              raise SystemExit("The secret TOKENROUTER_API_KEY is missing or empty.")
+          c = OpenAI(api_key=key, base_url="https://api.tokenrouter.com/v1", max_retries=0)
+          try:
+              ids = sorted(m.id for m in c.models.list())
+          except Exception as e:
+              raise SystemExit(f"Listing models failed: {type(e).__name__}: {str(e)[:300]}")
+          free = [i for i in ids if "free" in i.lower()]
+          print(f"Models available to this key: {len(ids)}")
+          print("FREE (name contains 'free'):")
+          for i in free: print("  ", i)
+          print("ALL:")
+          for i in ids: print("  ", i)
+          m = os.environ.get("TEST_MODEL", "").strip()
+          if m:
+              t = time.time()
+              try:
+                  r = c.chat.completions.create(model=m, max_tokens=400, temperature=0,
+                      messages=[{"role": "user", "content": "Write a Python function add(a, b) that returns a + b. Reply with code only."}])
+                  u = r.usage
+                  print(f"\nTEST OK: model asked={m} model returned={r.model} "
+                        f"tokens in={getattr(u,'prompt_tokens',None)} out={getattr(u,'completion_tokens',None)} {time.time()-t:.1f}s")
+                  print((r.choices[0].message.content or "")[:300])
+              except Exception as e:
+                  print(f"\nTEST FAILED for {m}: {type(e).__name__}: {str(e)[:400]}")
+                  raise SystemExit(1)
+          PY
