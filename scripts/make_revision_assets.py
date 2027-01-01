@@ -458,7 +458,7 @@ def main() -> None:
     REV["conclusion"] = (
         "Before coordinating LLM coding agents, a developer must decide whether to split the work at all. This article tested "
         "whether a UML class diagram can make that decision. A deterministic rule on the design’s duty graph, which needs no "
-        "model call, was right when it said one agent. Splitting such designs cost both correctness and tokens. But one agent was "
+        "model call, was right when it said one agent. Splitting such designs cost correctness with one model, gained nothing with a second and cost tokens with both. But one agent was "
         "also as good where it recommended a team, and the teams it recommended never reliably beat one agent with any of four "
         "models, so as a policy it was no better than always using one agent. A published role-based system, MetaGPT, did much worse than one agent at far higher cost. A post hoc check found no better prediction of "
         "where splitting pays than simple size rules give, so the rule’s added predictive value remains unestablished, and the coupling that a class diagram records did not capture the cost of coordinating agents. For "
@@ -477,7 +477,8 @@ def main() -> None:
         "model call. In " + ("eight" if has7 else "seven") + " pre-registered experiments with four LLMs on public benchmarks, "
         "one agent was as good as or better than every team. When the rule chose one agent, one agent passed more tests "
         f"than a two-agent split on {q4['wins']} of {nS} fresh projects"
-        + (", and this held with a second model" if has7 and XT["exp7_numbers"]["r1"]["replicated_p_lt_0_05"] else "") + ". "
+        + ((", and this held with a second model" if XT["exp7_numbers"]["r1"]["replicated_p_lt_0_05"]
+            else ", and tied with it with a second model") if has7 else "") + ". "
         "When it chose a team, the team never reliably beat one agent and used about "
         f"{pl['median_token_ratio']:.1f} times as many tokens. A published multi-agent system, MetaGPT, passed "
         f"{100 * N5['mg']:.0f}% of the tests against {100 * N5['g2']:.0f}% for one agent, at {N5['ratio']:.0f} times the "

@@ -50,7 +50,7 @@ def main() -> None:
         f"This section reports {'three' if (R / 'experiment_7/summary.json').exists() else 'two'} registered extensions that answer the external reviews. Each was registered, with "
         "its analysis script, before any of its model calls. {b:Key result:} a published multi-agent system passed far "
         "fewer tests than one agent, and one agent also beat the two-agent cut on the large team projects"
-        + (". Experiment 7 repeats the main comparison with a second model from another developer."
+        + (". With a second model from another developer, one agent tied with the two-agent split."
            if (R / "experiment_7/summary.json").exists() else "."))
     X["exp5"] = [
         "{i:Why and how.} Reviewers asked how the rule compares with a published multi-agent coding system. MetaGPT "
@@ -137,24 +137,32 @@ def main() -> None:
     if p7.exists():
         S7 = json.loads(p7.read_text())
         r1, r2, r3, r4 = S7["R1_single_G2_minus_Hp"], S7["R2_team"], S7["R3_policy_overall"], S7["R4_cross_model"]
+        LC = json.loads((R / "experiment_7/exploratory_length_cap.json").read_text())["experiment_7_deepseek"]["G2"]
         g7 = r2["G2_vs_G7"]
+        nf = " although one agent stayed within the non-inferiority margin of 0.10." if r1["non_inferior"] else "."
         verdict = ("The registered replication succeeded." if r1["replicated_p_lt_0_05"] else
-                   "The direction was replicated but the registered test was not significant." if r1["direction_replicated"]
-                   else "The registered replication failed.")
+                   "The direction was replicated but the registered test was not significant," + nf if r1["direction_replicated"]
+                   else "The registered replication therefore failed," + nf)
         X["exp7"] = (
             "{i:A second model.} Every result so far with gpt-6-luna might depend on that model. Experiment 7 repeated the "
             "comparisons of Experiment 3, unchanged, on the same 20 projects with DeepSeek V4.1 Flash (snapshot 1214), a "
             "model from another developer, served through the TokenRouter gateway at temperature 0. One agent, the best "
             "two-agent split and, on team projects, the rule's team and its two-agent cut each ran three times. The only "
             "registered test was the Experiment 3 direction in the single-agent stratum. "
-            f"There, one agent passed {mn(r1['mean_pass_diff'])} {iv(r1['pass_diff_ci90'])} more tests than the two-agent "
-            f"split ({r1['wins']} wins, {r1['projects'] - r1['wins'] - r1['losses']} ties, {r1['losses']} losses, one-sided "
+            f"There, one agent minus the two-agent split was {mn(r1['mean_pass_diff'])} {iv(r1['pass_diff_ci90'])} "
+            f"({r1['wins']} wins, {r1['projects'] - r1['wins'] - r1['losses']} ties, {r1['losses']} losses, one-sided "
             f"p = {r1['sign_flip_p_one_sided']:.3f}). {verdict} "
-            + (f"On the {g7['projects']} team projects one agent differed from the rule's team by {mn(g7['mean_pass_diff'])} "
+            + (f"On the {g7['projects']} team projects one agent minus the rule's team was {mn(g7['mean_pass_diff'])} "
                f"{iv(g7['pass_diff_ci90'])}, " if g7 else "")
             + (f"and over all {r3['projects']} projects always using one agent differed from the rule's policy by "
                f"{mn(r3['mean_G2_minus_policy'])} {iv(r3['ci90'])}. " if r3["projects"] else "")
-            + f"The sign of the one-agent advantage agreed with Experiment 3 on {r4['same_sign']} of {r4['projects']} projects.")
+            + f"The sign of the one-agent advantage agreed with Experiment 3 on {r4['same_sign']} of {r4['projects']} projects. "
+            + (f"An exploratory check made after the results (not registered) suggests one reason. With the registered answer "
+               f"limit of 16,000 tokens per call, taken over from Experiment 3, {LC['one_reply_at_cap']} of {LC['runs']} one-agent "
+               f"runs reached the limit before the program was complete and {LC['wrote_no_file']} wrote no file, whereas no "
+               f"one-agent run did so with gpt-6-luna and no split run did so with either model, since each member writes "
+               "only part of the program. With this model, a single reply was often too short for a whole program. Even "
+               "so, one agent stayed within the margin of the split, and splitting did not pay with either model."))
         X["exp7_numbers"] = {"r1": r1, "r3": r3, "r4": {"same_sign": r4["same_sign"], "projects": r4["projects"]},
                              "missing": S7["missing_projects"]}
 
@@ -190,13 +198,13 @@ def main() -> None:
         "the best two-agent split on the 14 single-agent projects, in several ways. The interval stays above zero with a "
         "two-level bootstrap, when any single project is left out and when projects with few reference tests are removed. "
         "The median is smaller because several projects tie at zero. The last rows extend the comparison to the team projects"
-        + (" and to a second model." if X["exp7"] else "."))
+        + (" and to a second model, with which one agent and the split tied (Section X-C)." if X["exp7"] else "."))
 
     # Research questions mapped to experiments
     e7txt = ("; Exp. 7 (DeepSeek): " + mn(X["exp7_numbers"]["r1"]["mean_pass_diff"])) if X["exp7"] else ""
     X["rq_rows"] = [
         ["RQ1: Can the design tell when one agent is enough?", "V, VI, VIII, X-B, X-C, XI-A",
-         "When k* = 1, yes: one agent beat the split (+0.14, p = 0.024" + e7txt + "). But one agent was also enough "
+         "When k* = 1, yes: one agent beat the split (+0.14, p = 0.024" + e7txt + ", a tie). But one agent was also enough "
          "where k* > 1, and the rule predicted no better than size rules."],
         ["RQ2: Do recommended teams beat one agent and random teams?", "VII, VIII, X-A, XI-A",
          "No. Fewer tokens than duty-level random teams, but never reliably more tests than one agent, at about 2.5 "
