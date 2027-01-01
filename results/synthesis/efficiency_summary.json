@@ -1,0 +1,127 @@
+{
+ "note": "exploratory, not registered; wall-clock from GitHub Actions log timestamps (model calls, merging and tests; cached runs left out); cost ratio lies between the input- and output-token ratios for any prices",
+ "runs_timed": {
+  "3": 232,
+  "4": 179,
+  "5": 80,
+  "6": 18,
+  "7": 128
+ },
+ "exp3_team_G7_vs_G2": {
+  "projects": 6,
+  "median_minutes_G7": 1.07,
+  "median_minutes_G2": 0.67,
+  "median_time_ratio": 1.76,
+  "time_ratio_ci95": [
+   1.09,
+   3.12
+  ],
+  "faster_G2": 5,
+  "median_input_token_ratio": 3.9,
+  "median_output_token_ratio": 1.45
+ },
+ "exp3_single_Hp_vs_G2": {
+  "projects": 14,
+  "median_minutes_Hp": 0.57,
+  "median_minutes_G2": 0.56,
+  "median_time_ratio": 1.06,
+  "time_ratio_ci95": [
+   1.0,
+   1.18
+  ],
+  "faster_G2": 10,
+  "median_input_token_ratio": 1.94,
+  "median_output_token_ratio": 1.11
+ },
+ "exp3_all_G8_vs_G2": {
+  "projects": 11,
+  "median_minutes_G8": 0.82,
+  "median_minutes_G2": 0.81,
+  "median_time_ratio": 1.26,
+  "time_ratio_ci95": [
+   0.13,
+   1.8
+  ],
+  "faster_G2": 6,
+  "median_input_token_ratio": 1.59,
+  "median_output_token_ratio": 1.15
+ },
+ "exp4_G7_vs_G2": {
+  "projects": 15,
+  "median_minutes_G7": 1.88,
+  "median_minutes_G2": 0.95,
+  "median_time_ratio": 1.55,
+  "time_ratio_ci95": [
+   1.23,
+   2.61
+  ],
+  "faster_G2": 14,
+  "median_input_token_ratio": 3.78,
+  "median_output_token_ratio": 1.44
+ },
+ "exp4_G7c_vs_G2c": {
+  "projects": 15,
+  "median_minutes_G7c": 1.95,
+  "median_minutes_G2c": 0.87,
+  "median_time_ratio": 1.6,
+  "time_ratio_ci95": [
+   1.17,
+   2.63
+  ],
+  "faster_G2c": 14,
+  "median_input_token_ratio": 3.83,
+  "median_output_token_ratio": 1.42
+ },
+ "exp5_MG_vs_G2": {
+  "projects": 20,
+  "median_minutes_MG": 7.15,
+  "median_minutes_G2": 0.53,
+  "median_time_ratio": 16.76,
+  "time_ratio_ci95": [
+   7.48,
+   19.72
+  ],
+  "faster_G2": 20,
+  "median_input_token_ratio": 89.59,
+  "median_output_token_ratio": 13.64
+ },
+ "exp6_H2_vs_G2": {
+  "projects": 3,
+  "median_minutes_H2": 0.87,
+  "median_minutes_G2": 0.49,
+  "median_time_ratio": 1.78,
+  "time_ratio_ci95": [
+   0.94,
+   1.86
+  ],
+  "faster_G2": 2,
+  "median_input_token_ratio": 1.96,
+  "median_output_token_ratio": 1.11
+ },
+ "exp7_single_Hp_vs_G2": {
+  "projects": 14,
+  "median_minutes_Hp": 2.81,
+  "median_minutes_G2": 2.57,
+  "median_time_ratio": 1.33,
+  "time_ratio_ci95": [
+   0.67,
+   2.4
+  ],
+  "faster_G2": 9,
+  "median_input_token_ratio": 1.93,
+  "median_output_token_ratio": 1.07
+ },
+ "exp7_team_G7_vs_G2": {
+  "projects": 6,
+  "median_minutes_G7": 6.23,
+  "median_minutes_G2": 2.48,
+  "median_time_ratio": 2.59,
+  "time_ratio_ci95": [
+   1.71,
+   4.82
+  ],
+  "faster_G2": 6,
+  "median_input_token_ratio": 3.89,
+  "median_output_token_ratio": 1.97
+ }
+}

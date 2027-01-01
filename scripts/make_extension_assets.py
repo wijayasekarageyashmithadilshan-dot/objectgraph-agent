@@ -212,6 +212,42 @@ def main() -> None:
         ["RQ3: Why do large teams fail, and does a shared interface help?", "VIII-C, IX, X-A, X-B",
          "Mostly integration failures (an observed association): modules written by different agents did not fit together. A shared interface contract did not help."],
     ]
+    # Exploratory efficiency beyond tokens (scripts/efficiency_from_logs.py)
+    EF = json.loads((R / "synthesis/efficiency_summary.json").read_text())
+    t3, t4, sp, mg = EF["exp3_team_G7_vs_G2"], EF["exp4_G7_vs_G2"], EF["exp3_single_Hp_vs_G2"], EF["exp5_MG_vs_G2"]
+
+    def tr(c):
+        return f"{c['median_time_ratio']:.2f} [{c['time_ratio_ci95'][0]:.2f}, {c['time_ratio_ci95'][1]:.2f}]"
+    lo = min(t3["median_output_token_ratio"], t4["median_output_token_ratio"])
+    hi = max(t3["median_input_token_ratio"], t4["median_input_token_ratio"])
+    X["efficiency"] = (
+        "{i:Time and money (exploratory, not registered):} run times and cost bounds were recovered from data already "
+        "recorded, without any model call (scripts/efficiency_from_logs.py). GitHub Actions stamps every log line, so a run's "
+        "wall-clock time, covering its model calls, merging and tests, is the gap between consecutive run lines. With "
+        f"gpt-6-luna, the rule's team took a median {tr(t3)} times as long per run as one agent on the {t3['projects']} team "
+        f"projects of Experiment 3 and {tr(t4)} times as long on the {t4['projects']} projects of Experiment 4, where one agent "
+        f"was faster on {t4['faster_G2']}. The two-agent split of the single-agent stratum took {tr(sp)} times as long, and "
+        f"MetaGPT {mg['median_time_ratio']:.0f} times as long, partly because its client waited out rate limits. Prices differ "
+        "by provider and change, so none is assumed. For any prices, the cost ratio lies between the input-token and the "
+        f"output-token ratio, which puts the rule's team at {lo:.1f} to {hi:.1f} times the cost of one agent and MetaGPT at "
+        f"{mg['median_output_token_ratio']:.0f} to {mg['median_input_token_ratio']:.0f} times. The orchestrator runs agents one "
+        "after another, so a parallel schedule could shorten a team's time but not its token cost. Table @@T:eff@@ in the "
+        "supplementary file gives every comparison. Experiment 7 times include waits for the free tier's rate limits and are "
+        "reported there only.")
+    lab = {"exp3_team_G7_vs_G2": ("3", "Rule's team − one agent, k* > 1"), "exp3_single_Hp_vs_G2": ("3", "Two-agent split − one agent, k* = 1"),
+"exp4_G7_vs_G2": ("4", "Rule's team − one agent"),
+           "exp4_G7c_vs_G2c": ("4", "Both with contract"), "exp5_MG_vs_G2": ("5", "MetaGPT − one agent"),
+           "exp6_H2_vs_G2": ("6", "Two-agent cut − one agent"), "exp7_single_Hp_vs_G2": ("7", "Two-agent split − one agent, k* = 1 (rate-limit waits included)"),
+           "exp7_team_G7_vs_G2": ("7", "Rule's team − one agent, k* > 1 (rate-limit waits included)")}
+    X["eff_rows"] = []
+    for k, (e, name) in lab.items():
+        c = EF[k]
+        if not c:
+            continue
+        mins = [v for kk, v in c.items() if kk.startswith("median_minutes_")]
+        X["eff_rows"].append([e, name.replace(" − ", " vs. "), str(c["projects"]), f"{mins[0]:.2f} / {mins[1]:.2f}",
+                              tr(c) if c["time_ratio_ci95"] and c["projects"] >= 5 else f"{c['median_time_ratio']:.2f}",
+                              f"{c['median_input_token_ratio']:.2f}", f"{c['median_output_token_ratio']:.2f}"])
     (ROOT / "paper/generated/extensions.json").write_text(json.dumps(X, indent=1, ensure_ascii=False))
     print("wrote paper/generated/extensions.json; Experiment 7:", "yes" if X["exp7"] else "not yet")
 

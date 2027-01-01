@@ -632,11 +632,15 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
             ["Level", "Projects here", "One agent here", "Rule’s policy here", "RealBench best", "RealBench mean"],
             REV["rbcmp_rows"], [700, 750, 800, 850, 850, 850], size=14, key="rbcmp",
             notes="Here: gpt-6-luna, Experiments 3 and 4, mean over projects of tests passed divided by tests the reference code passes in the same sandbox. RealBench: holistic generation, best and mean of six LLMs over all 61 repositories, tests passed divided by all tests (Table 5 of " + cite("li2026realbench") + "). The figures are not directly comparable.")
-    d.p(REV["detector"])
+    d.p(X["efficiency"])
+    supp_table(d, "eff", "Run Time and Token Split, Team or System Against One Agent (Exploratory)",
+               ["Exp.", "Comparison", "Projects", "Median minutes per run (A / one agent)", "Time ratio [95% CI]", "Input-token ratio", "Output-token ratio"],
+               X["eff_rows"], notes="From GitHub Actions log timestamps (wall-clock per run, including model calls, merging and tests; runs answered from the cache left out) and the result files. Ratios are medians over projects of A divided by one agent, with a bootstrap interval where there are at least 5 projects. The LLM architect of Experiment 3 is omitted because too few of its runs could be timed. For any token prices, A's cost relative to one agent lies between the input- and output-token ratios. Not registered. Source: results/synthesis/efficiency_summary.json.")
     d.table("Predicting Where a Split Pays: The Graph Rule Against Simple Rules (Post Hoc)",
             ["Rule (one agent if)", "One agent (C)", "Accuracy (C)", "One agent (D)", "Pass − always one (D)"],
             REV["detector_rows"], [1150, 750, 1100, 750, 1250], size=14, key="detector",
             notes="C: the 17 Experiment 3 projects with a two-agent cut; label: one agent at most 0.10 below the cut. D: all 35 gpt-6-luna projects; a split uses the criterion’s team (k* > 1) or the two-agent cut (k* = 1). Thresholds t chosen by leave-one-project-out. Brackets: 90% project-bootstrap intervals. This check was not registered.")
+    d.p(REV["detector"])
     d.h2("Answers to the research questions")
     d.p(REV["exp3_discussion"], first=True)
     d.p(REV["rq2_discussion"])
@@ -712,7 +716,7 @@ def build_content(d: Doc, S: dict, REFT: list) -> dict:
 
     d.h1("Datasets and Code", numbered=False)
     d.p("{i:Code and results of this study:} all code, the pre-registration file with its dated amendments and release tags (prereg-v1 to prereg-v1.21 for the experiments reported here), prompts, cached model responses, generated tables and figures are available at https://github.com/wijayasekarageyashmithadilshan-dot/objectgraph-agent. The version used for this article is archived on Zenodo {cite:dilshan2026zenodo}, and every number in it is produced by the code at repository tag paper-v1.28. Running bash reproduce.sh regenerates every structural result, and the agent tables can be rebuilt offline from the cached model responses.", first=True)
-    d.p("{i:Supplementary material:} the model probe, the pilot results, the per-task results of Experiments 2 and 2b, the per-project results of Experiment 5, the model identifiers and settings of every agent experiment, the DevBench reference-code check, a run ledger of every experiment and four side figures are Tables S1 to S8 and Figs. S1 to S4 in the supplementary file of this article.")
+    d.p("{i:Supplementary material:} the model probe, the pilot results, the per-task results of Experiments 2 and 2b, the per-project results of Experiment 5, the model identifiers and settings of every agent experiment, the DevBench reference-code check, run times and token splits, a run ledger of every experiment and four side figures are Tables S1 to S9 and Figs. S1 to S4 in the supplementary file of this article.")
     d.p("{i:DevBench} {cite:li2024devbench} provides the 22 designs of the structural study and the pilot. It is used at commit {N:DevBenchCommit} of the public repository https://github.com/open-compass/DevBench.")
     d.p("{i:RealBench} {cite:li2026realbench} provides the 61 designs and the projects of Experiments 2, 2b, 3 and 4. Its license does not permit redistribution, so the repository contains only project names, counts and results, together with the script that downloads the benchmark from its authors.")
     d.p("{i:Software:} the analysis uses Python with NumPy, SciPy, NetworkX and Infomap {cite:rosvall2008infomap}, and Louvain {cite:blondel2008louvain} for the comparison policies. Versions are pinned in the repository.")

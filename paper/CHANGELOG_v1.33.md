@@ -1,4 +1,4 @@
-# ObjectGraph-Agent, change log for v1.33 (editorial review of v1.28)
+# ObjectGraph-Agent, change log for v1.33 and v1.34 (editorial review of v1.28)
 
 The review was written against v1.28. Several items had already been fixed in v1.29 to v1.32; they are marked below. No experiment was run, no model was called and no result changed in v1.33.
 
@@ -15,8 +15,21 @@ The review was written against v1.28. Several items had already been fixed in v1
 | 9 | Abbreviations | Sections I, II, IV, Table III | Defined at first use: artificial intelligence (AI), class-responsibility-collaborator (CRC), chief technology officer (CTO), quality-assurance (QA); Py and JS in Table III's note; "CPU core" changed to "processor core". An automated scan found no other undefined abbreviation (LLM, UML, MQ, ARI, DB and RB were already defined) | Resolved |
 | 10 | Figures and tables | Figure 3; Fig. S2 | Figure 3 redrawn at 600 dpi (was 220) with larger labels (8 pt axes, 7 pt cell values). All main figures are now 300 dpi or more at print width, and the pilot figure (Fig. S2) was redrawn at 300 dpi. Vector PDFs of the figures are in paper/figures and the submission pack. Fig. S3 (team cohesion on stocktrends) stays at 240 dpi, because redrawing it needs the DevBench data, which is not redistributed | Resolved (main text); S3 unchanged |
 | 11 | References | Reference list (44 entries) | Verified against publisher records in v1.27. Entries added since were checked now: Kamola 2019 and Borowski et al. 2024 (IEEE Access, DOIs checked), and DevBench (COLING 2025, pp. 7511–7531). Automated checks: 44 cited, 44 listed, none uncited, numbered in order of first citation, every entry has a year; 11 are arXiv preprints with no published version found | Resolved |
-| 12 | Reproducibility information | Section XIII; new Table S6 | New Table S6 lists each experiment's model identifier, provider, temperature, output cap, runs per condition and dates, taken from prereg/plan.yaml, the relay code and commit dates. Where runs happened (Colab for the pilot, GitHub ubuntu-24.04 runners for 2b–7) is stated, and the table says plainly that hardware beyond the runner type was not recorded. Section XIII now names the Experiment 5–7 scripts | Resolved |
+| 12 | Reproducibility information | Section XIII; new Table S7 (S6 in v1.33) | New Table S7 (numbered S6 in v1.33) lists each experiment's model identifier, provider, temperature, output cap, runs per condition and dates, taken from prereg/plan.yaml, the relay code and commit dates. Where runs happened (Colab for the pilot, GitHub ubuntu-24.04 runners for 2b–7) is stated, and the table says plainly that hardware beyond the runner type was not recorded. Section XIII now names the Experiment 5–7 scripts | Resolved |
 | 13 | Submission package | Repository, supplement, back matter | Repository is public. Tags paper-v1.28 and prereg-v1.2 to v1.21 exist. Every supplementary table and figure the paper cites exists (S1–S8, Figs. S1–S4). Funding, conflict of interest, ethics, AI use and biographies are present. ORCIDs go in the submission portal. **Still for the authors:** a new release (paper-v1.33) for a new Zenodo DOI, and a similarity check (iThenticate/Turnitin), which cannot be run from here | Partly resolved (author steps left) |
-| 14 | Consistency audit | Whole paper | All numbers in the text come from result files through the build scripts. A manual check matched the abstract figures (9 of 14; a median 2.5× over 21 projects; MetaGPT 2% and 35% at 55×; eight experiments; four models; up to 95 duties) with Tables IX–XI, XIII and S6. No placeholders ("@@", "TODO", "XXX", "??") remain. Layout check: no heading at a column foot and no 1–2-word last line in body text | Resolved |
+| 14 | Consistency audit | Whole paper | All numbers in the text come from result files through the build scripts. A manual check matched the abstract figures (9 of 14; a median 2.5× over 21 projects; MetaGPT 2% and 35% at 55×; eight experiments; four models; up to 95 duties) with Tables IX–XI, XIII and S7. No placeholders ("@@", "TODO", "XXX", "??") remain. Layout check: no heading at a column foot and no 1–2-word last line in body text | Resolved |
 
 Build: paper 20 pages; abstract 249 words; layout check clean (page 5 has a full-width table; page 20 is the last page).
+
+## v1.34: efficiency beyond tokens (review list 2, item 7; exploratory, no model calls)
+
+- **Where:** Section XI-A (new paragraph "Time and money") and new Table S6.
+- **Source:** run times come from GitHub Actions log timestamps (scripts/efficiency_from_logs.py, results/synthesis/wallclock_runs.csv). Runs answered from the cache are left out.
+- **Results, gpt-6-luna:**
+  - The rule's team took a median 1.76× [1.09, 3.12] as long per run as one agent (Experiment 3, 6 team projects), and 1.55× [1.23, 2.61] in Experiment 4, where one agent was faster on 14 of 15 projects.
+  - The two-agent split took 1.06× [1.00, 1.18] as long.
+  - MetaGPT took about 17× as long, partly because its client waited out rate limits.
+- **Cost:** no price is assumed. For any prices, the cost ratio lies between the input- and output-token ratios: 1.4–3.9× for the rule's team and 14–90× for MetaGPT.
+- **Left out of the main text:** Experiment 7 times include waits for the free tier's rate limits, so they are reported in Table S6 only. The LLM architect row is omitted because too few of its runs could be timed.
+- **Not measured:** the orchestrator runs agents one after another, so no parallel speedup was measured. The text says so.
+- **Layout:** check clean, 20 pages.
