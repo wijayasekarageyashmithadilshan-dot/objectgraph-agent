@@ -1,0 +1,484 @@
+{
+  "plan": "v1.21",
+  "model": "deepseek/deepseek-v4.1-flash-1214-free",
+  "missing_projects": [],
+  "R1_single_G2_minus_Hp": {
+    "projects": 14,
+    "wins": 3,
+    "losses": 3,
+    "mean_pass_diff": -0.0197,
+    "pass_diff_ci90": [
+      -0.0965,
+      0.0595
+    ],
+    "non_inferior": true,
+    "superior_ci": false,
+    "sign_flip_p_one_sided": 0.5469,
+    "median_token_ratio": 0.8236,
+    "token_ratio_ci95": [
+      0.7682,
+      0.8906
+    ],
+    "meaningful_saving": true,
+    "per_project": [
+      {
+        "task": "level1/maximalmaxx_clipboardy",
+        "G2_pass": 0.3333,
+        "Hp_pass": 0.6667,
+        "G2_tokens": 16310,
+        "Hp_tokens": 16065
+      },
+      {
+        "task": "level3/dbfriend",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.0,
+        "G2_tokens": 18337,
+        "Hp_tokens": 23636
+      },
+      {
+        "task": "level2/cbornet_blockbuster",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.0,
+        "G2_tokens": 18141,
+        "Hp_tokens": 20370
+      },
+      {
+        "task": "level3/langchain_mcp_tools",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.0,
+        "G2_tokens": 20074,
+        "Hp_tokens": 21676
+      },
+      {
+        "task": "level1/joseph-crowley_directory-to-markdown",
+        "G2_pass": 0.4,
+        "Hp_pass": 0.0,
+        "G2_tokens": 4542,
+        "Hp_tokens": 10838
+      },
+      {
+        "task": "level2/AlienMajik_SnoopR",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.3667,
+        "G2_tokens": 17220,
+        "Hp_tokens": 19547
+      },
+      {
+        "task": "level3/gpubench",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.0,
+        "G2_tokens": 21110,
+        "Hp_tokens": 26908
+      },
+      {
+        "task": "level2/The-Swarm-Corporation_swarm-shield",
+        "G2_pass": 0.1818,
+        "Hp_pass": 0.1515,
+        "G2_tokens": 15805,
+        "Hp_tokens": 17755
+      },
+      {
+        "task": "level3/muhammadibrahim",
+        "G2_pass": 0.4902,
+        "Hp_pass": 0.4706,
+        "G2_tokens": 9777,
+        "Hp_tokens": 9202
+      },
+      {
+        "task": "level1/avict18_speedtester",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.0,
+        "G2_tokens": 4096,
+        "Hp_tokens": 4900
+      },
+      {
+        "task": "level2/semgrep_mcp",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.0,
+        "G2_tokens": 18511,
+        "Hp_tokens": 22820
+      },
+      {
+        "task": "level3/geeknik_jwt-scanner",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.0,
+        "G2_tokens": 22061,
+        "Hp_tokens": 37770
+      },
+      {
+        "task": "level1/leronru_InfiNet",
+        "G2_pass": 0.0769,
+        "Hp_pass": 0.1025,
+        "G2_tokens": 10286,
+        "Hp_tokens": 13391
+      },
+      {
+        "task": "level3/nsm_port_scanner",
+        "G2_pass": 0.0,
+        "Hp_pass": 0.0,
+        "G2_tokens": 18229,
+        "Hp_tokens": 24755
+      }
+    ],
+    "replicated_p_lt_0_05": false,
+    "direction_replicated": false,
+    "split_beats_one_agent": false,
+    "without_floor_projects": {
+      "projects": 6,
+      "wins": 3,
+      "losses": 3,
+      "mean_pass_diff": -0.046,
+      "pass_diff_ci90": [
+        -0.225,
+        0.1397
+      ],
+      "non_inferior": false,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.5469,
+      "median_token_ratio": 0.8856,
+      "token_ratio_ci95": [
+        0.5936,
+        1.0389
+      ],
+      "meaningful_saving": false,
+      "per_project": [
+        {
+          "task": "level1/maximalmaxx_clipboardy",
+          "G2_pass": 0.3333,
+          "Hp_pass": 0.6667,
+          "G2_tokens": 16310,
+          "Hp_tokens": 16065
+        },
+        {
+          "task": "level1/joseph-crowley_directory-to-markdown",
+          "G2_pass": 0.4,
+          "Hp_pass": 0.0,
+          "G2_tokens": 4542,
+          "Hp_tokens": 10838
+        },
+        {
+          "task": "level2/AlienMajik_SnoopR",
+          "G2_pass": 0.0,
+          "Hp_pass": 0.3667,
+          "G2_tokens": 17220,
+          "Hp_tokens": 19547
+        },
+        {
+          "task": "level2/The-Swarm-Corporation_swarm-shield",
+          "G2_pass": 0.1818,
+          "Hp_pass": 0.1515,
+          "G2_tokens": 15805,
+          "Hp_tokens": 17755
+        },
+        {
+          "task": "level3/muhammadibrahim",
+          "G2_pass": 0.4902,
+          "Hp_pass": 0.4706,
+          "G2_tokens": 9777,
+          "Hp_tokens": 9202
+        },
+        {
+          "task": "level1/leronru_InfiNet",
+          "G2_pass": 0.0769,
+          "Hp_pass": 0.1025,
+          "G2_tokens": 10286,
+          "Hp_tokens": 13391
+        }
+      ]
+    },
+    "floor_projects": [
+      "level3/dbfriend",
+      "level2/cbornet_blockbuster",
+      "level3/langchain_mcp_tools",
+      "level3/gpubench",
+      "level1/avict18_speedtester",
+      "level2/semgrep_mcp",
+      "level3/geeknik_jwt-scanner",
+      "level3/nsm_port_scanner"
+    ]
+  },
+  "R2_team": {
+    "G2_vs_G7": {
+      "projects": 6,
+      "wins": 2,
+      "losses": 2,
+      "mean_pass_diff": 0.0777,
+      "pass_diff_ci90": [
+        -0.0992,
+        0.2595
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.375,
+      "median_token_ratio": 0.3994,
+      "token_ratio_ci95": [
+        0.1946,
+        0.7608
+      ],
+      "meaningful_saving": true,
+      "per_project": [
+        {
+          "task": "level3/xqtr_feedln",
+          "G2_pass": 0.6667,
+          "G7_pass": 0.4444,
+          "G2_tokens": 7594,
+          "G7_tokens": 9266
+        },
+        {
+          "task": "level1/KOSASIH_celestrion-nexus-core",
+          "G2_pass": 0.1788,
+          "G7_pass": 0.187,
+          "G2_tokens": 10008,
+          "G7_tokens": 34039
+        },
+        {
+          "task": "level3/ArborParser",
+          "G2_pass": 0.0,
+          "G7_pass": 0.2934,
+          "G2_tokens": 21324,
+          "G7_tokens": 107437
+        },
+        {
+          "task": "level3/Sikerdebaard_ducopy",
+          "G2_pass": 0.0,
+          "G7_pass": 0.0,
+          "G2_tokens": 23603,
+          "G7_tokens": 123778
+        },
+        {
+          "task": "level1/tsensei_Semantic-Markdown-Parser",
+          "G2_pass": 0.5455,
+          "G7_pass": 0.0,
+          "G2_tokens": 15530,
+          "G7_tokens": 22122
+        },
+        {
+          "task": "level3/symeval",
+          "G2_pass": 0.0,
+          "G7_pass": 0.0,
+          "G2_tokens": 27063,
+          "G7_tokens": 53620
+        }
+      ]
+    },
+    "G2_vs_H2": {
+      "projects": 6,
+      "wins": 2,
+      "losses": 1,
+      "mean_pass_diff": 0.1076,
+      "pass_diff_ci90": [
+        -0.024,
+        0.2727
+      ],
+      "non_inferior": true,
+      "superior_ci": false,
+      "sign_flip_p_one_sided": 0.25,
+      "median_token_ratio": 0.6782,
+      "token_ratio_ci95": [
+        0.544,
+        0.7797
+      ],
+      "meaningful_saving": true,
+      "per_project": [
+        {
+          "task": "level3/xqtr_feedln",
+          "G2_pass": 0.6667,
+          "H2_pass": 0.4444,
+          "G2_tokens": 7594,
+          "H2_tokens": 9266
+        },
+        {
+          "task": "level1/KOSASIH_celestrion-nexus-core",
+          "G2_pass": 0.1788,
+          "H2_pass": 0.3008,
+          "G2_tokens": 10008,
+          "H2_tokens": 17157
+        },
+        {
+          "task": "level3/ArborParser",
+          "G2_pass": 0.0,
+          "H2_pass": 0.0,
+          "G2_tokens": 21324,
+          "H2_tokens": 32589
+        },
+        {
+          "task": "level3/Sikerdebaard_ducopy",
+          "G2_pass": 0.0,
+          "H2_pass": 0.0,
+          "G2_tokens": 23603,
+          "H2_tokens": 31903
+        },
+        {
+          "task": "level1/tsensei_Semantic-Markdown-Parser",
+          "G2_pass": 0.5455,
+          "H2_pass": 0.0,
+          "G2_tokens": 15530,
+          "H2_tokens": 22122
+        },
+        {
+          "task": "level3/symeval",
+          "G2_pass": 0.0,
+          "H2_pass": 0.0,
+          "G2_tokens": 27063,
+          "H2_tokens": 53620
+        }
+      ]
+    }
+  },
+  "R3_policy_overall": {
+    "projects": 20,
+    "mean_G2_minus_policy": 0.0233,
+    "ci90": [
+      -0.0293,
+      0.081
+    ],
+    "one_agent_more_tests": 2,
+    "ties": 16
+  },
+  "R4_cross_model": {
+    "projects": 20,
+    "same_sign": 4,
+    "per_project": [
+      {
+        "task": "level1/maximalmaxx_clipboardy",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0952,
+        "exp7_deepseek": -0.3333,
+        "same_sign": false
+      },
+      {
+        "task": "level3/dbfriend",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0317,
+        "exp7_deepseek": 0.0,
+        "same_sign": false
+      },
+      {
+        "task": "level2/cbornet_blockbuster",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0117,
+        "exp7_deepseek": 0.0,
+        "same_sign": false
+      },
+      {
+        "task": "level3/langchain_mcp_tools",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.8667,
+        "exp7_deepseek": 0.0,
+        "same_sign": false
+      },
+      {
+        "task": "level1/joseph-crowley_directory-to-markdown",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0,
+        "exp7_deepseek": 0.4,
+        "same_sign": false
+      },
+      {
+        "task": "level2/AlienMajik_SnoopR",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.1667,
+        "exp7_deepseek": -0.3667,
+        "same_sign": false
+      },
+      {
+        "task": "level3/gpubench",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.2157,
+        "exp7_deepseek": 0.0,
+        "same_sign": false
+      },
+      {
+        "task": "level2/The-Swarm-Corporation_swarm-shield",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0303,
+        "exp7_deepseek": 0.0303,
+        "same_sign": true
+      },
+      {
+        "task": "level3/muhammadibrahim",
+        "split": "Hp",
+        "exp3_gpt6luna": -0.0392,
+        "exp7_deepseek": 0.0196,
+        "same_sign": false
+      },
+      {
+        "task": "level1/avict18_speedtester",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0,
+        "exp7_deepseek": 0.0,
+        "same_sign": true
+      },
+      {
+        "task": "level2/semgrep_mcp",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0312,
+        "exp7_deepseek": 0.0,
+        "same_sign": false
+      },
+      {
+        "task": "level3/geeknik_jwt-scanner",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.5,
+        "exp7_deepseek": 0.0,
+        "same_sign": false
+      },
+      {
+        "task": "level1/leronru_InfiNet",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0,
+        "exp7_deepseek": -0.0256,
+        "same_sign": false
+      },
+      {
+        "task": "level3/nsm_port_scanner",
+        "split": "Hp",
+        "exp3_gpt6luna": 0.0,
+        "exp7_deepseek": 0.0,
+        "same_sign": true
+      },
+      {
+        "task": "level3/xqtr_feedln",
+        "split": "G7",
+        "exp3_gpt6luna": 0.0,
+        "exp7_deepseek": 0.2223,
+        "same_sign": false
+      },
+      {
+        "task": "level1/KOSASIH_celestrion-nexus-core",
+        "split": "G7",
+        "exp3_gpt6luna": -0.0635,
+        "exp7_deepseek": -0.0082,
+        "same_sign": true
+      },
+      {
+        "task": "level3/ArborParser",
+        "split": "G7",
+        "exp3_gpt6luna": 0.2877,
+        "exp7_deepseek": -0.2934,
+        "same_sign": false
+      },
+      {
+        "task": "level3/Sikerdebaard_ducopy",
+        "split": "G7",
+        "exp3_gpt6luna": 0.4074,
+        "exp7_deepseek": 0.0,
+        "same_sign": false
+      },
+      {
+        "task": "level1/tsensei_Semantic-Markdown-Parser",
+        "split": "G7",
+        "exp3_gpt6luna": -0.1212,
+        "exp7_deepseek": 0.5455,
+        "same_sign": false
+      },
+      {
+        "task": "level3/symeval",
+        "split": "G7",
+        "exp3_gpt6luna": 0.2748,
+        "exp7_deepseek": 0.0,
+        "same_sign": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "task": "level1/maximalmaxx_clipboardy",
+  "model": "deepseek/deepseek-v4.1-flash-1214-free",
+  "provider": "tokenrouter",
+  "plan_tag": "prereg-v1.21",
+  "git": {
+    "commit": "15f8a0a353b1e7609fd6d7ed6553bd55c5d8f757",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 7,
+  "rows": [
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 17427,
+      "architect_tokens": 0,
+      "input_tokens": 2134,
+      "output_tokens": 15293,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 13369,
+      "architect_tokens": 0,
+      "input_tokens": 2134,
+      "output_tokens": 11235,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 2,
+      "reference_passed": 7,
+      "pass_rate": 0.2857,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 18134,
+      "architect_tokens": 0,
+      "input_tokens": 2134,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 7,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 23.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 16375,
+      "architect_tokens": 0,
+      "input_tokens": 4015,
+      "output_tokens": 12360,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 23.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 16813,
+      "architect_tokens": 0,
+      "input_tokens": 4015,
+      "output_tokens": 12798,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 5,
+      "reference_passed": 7,
+      "pass_rate": 0.7143,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    },
+    {
+      "project": "level1/maximalmaxx_clipboardy",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 24,
+      "cut": 23.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 15008,
+      "architect_tokens": 0,
+      "input_tokens": 4015,
+      "output_tokens": 10993,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 4,
+      "reference_passed": 7,
+      "pass_rate": 0.5714,
+      "files_written": [
+        "src/clipboardy.py"
+      ],
+      "source_files_expected": [
+        "src/clipboardy.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

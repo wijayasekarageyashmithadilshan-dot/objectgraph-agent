@@ -1,0 +1,183 @@
+{
+  "task": "level3/nsm_port_scanner",
+  "model": "deepseek/deepseek-v4.1-flash-1214-free",
+  "provider": "tokenrouter",
+  "plan_tag": "prereg-v1.21",
+  "git": {
+    "commit": "15f8a0a353b1e7609fd6d7ed6553bd55c5d8f757",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 23,
+  "rows": [
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 18229,
+      "architect_tokens": 0,
+      "input_tokens": 2229,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 18229,
+      "architect_tokens": 0,
+      "input_tokens": 2229,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 18229,
+      "architect_tokens": 0,
+      "input_tokens": 2229,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 18.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 23234,
+      "architect_tokens": 0,
+      "input_tokens": 4294,
+      "output_tokens": 18940,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0526,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [
+        "nsm_port_scanner.py"
+      ],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 18.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 25910,
+      "architect_tokens": 0,
+      "input_tokens": 4294,
+      "output_tokens": 21616,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0526,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [
+        "nsm_port_scanner.py"
+      ],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/nsm_port_scanner",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 19,
+      "cut": 18.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 25122,
+      "architect_tokens": 0,
+      "input_tokens": 4294,
+      "output_tokens": 20828,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0526,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 23,
+      "pass_rate": 0.0,
+      "files_written": [
+        "nsm_port_scanner.py"
+      ],
+      "source_files_expected": [
+        "nsm_port_scanner.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

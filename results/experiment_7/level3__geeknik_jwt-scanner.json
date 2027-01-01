@@ -1,0 +1,183 @@
+{
+  "task": "level3/geeknik_jwt-scanner",
+  "model": "deepseek/deepseek-v4.1-flash-1214-free",
+  "provider": "tokenrouter",
+  "plan_tag": "prereg-v1.21",
+  "git": {
+    "commit": "15f8a0a353b1e7609fd6d7ed6553bd55c5d8f757",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 24,
+  "rows": [
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 22061,
+      "architect_tokens": 0,
+      "input_tokens": 6061,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 22061,
+      "architect_tokens": 0,
+      "input_tokens": 6061,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 22061,
+      "architect_tokens": 0,
+      "input_tokens": 6061,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 36090,
+      "architect_tokens": 0,
+      "input_tokens": 11838,
+      "output_tokens": 24252,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.037,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 36482,
+      "architect_tokens": 0,
+      "input_tokens": 11838,
+      "output_tokens": 24644,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.037,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    },
+    {
+      "project": "level3/geeknik_jwt-scanner",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 27,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 40738,
+      "architect_tokens": 0,
+      "input_tokens": 11838,
+      "output_tokens": 28900,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.037,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 24,
+      "pass_rate": 0.0,
+      "files_written": [
+        "jwt_scanner.py"
+      ],
+      "source_files_expected": [
+        "jwt_scanner.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

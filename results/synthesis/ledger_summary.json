@@ -140,5 +140,23 @@
     "failed_runs": 0,
     "budget_stops": 0,
     "note": "descriptive"
+  },
+  {
+    "experiment": "7",
+    "registered": 20,
+    "analysed": 20,
+    "excluded": 0,
+    "development_only": 0,
+    "exclusion_reasons": {},
+    "plan_tags": [
+      "prereg-v1.21"
+    ],
+    "model": "deepseek/deepseek-v4.1-flash-1214-free",
+    "provider": "tokenrouter",
+    "settings": "temperature 0.0, 16,000 output tokens per call",
+    "runs": 137,
+    "failed_runs": 1,
+    "budget_stops": 0,
+    "note": ""
   }
 ]

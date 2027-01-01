@@ -1,0 +1,312 @@
+{
+  "task": "level1/KOSASIH_celestrion-nexus-core",
+  "model": "deepseek/deepseek-v4.1-flash-1214-free",
+  "provider": "tokenrouter",
+  "plan_tag": "prereg-v1.21",
+  "git": {
+    "commit": "15f8a0a353b1e7609fd6d7ed6553bd55c5d8f757",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 41,
+  "rows": [
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 11256,
+      "architect_tokens": 0,
+      "input_tokens": 3764,
+      "output_tokens": 7492,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 16,
+      "reference_passed": 41,
+      "pass_rate": 0.3902,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 10933,
+      "architect_tokens": 0,
+      "input_tokens": 3764,
+      "output_tokens": 7169,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 6,
+      "reference_passed": 41,
+      "pass_rate": 0.1463,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 7834,
+      "architect_tokens": 0,
+      "input_tokens": 3764,
+      "output_tokens": 4070,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 41,
+      "pass_rate": 0.0,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G7",
+      "description": "criterion team (ours)",
+      "run_id": 0,
+      "k": 6,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 33081,
+      "architect_tokens": 0,
+      "input_tokens": 21918,
+      "output_tokens": 11163,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 13,
+      "reference_passed": 41,
+      "pass_rate": 0.3171,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G7",
+      "description": "criterion team (ours)",
+      "run_id": 1,
+      "k": 6,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 35788,
+      "architect_tokens": 0,
+      "input_tokens": 21918,
+      "output_tokens": 13870,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 41,
+      "pass_rate": 0.0,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "G7",
+      "description": "criterion team (ours)",
+      "run_id": 2,
+      "k": 6,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 33249,
+      "architect_tokens": 0,
+      "input_tokens": 21918,
+      "output_tokens": 11331,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 10,
+      "reference_passed": 41,
+      "pass_rate": 0.2439,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "H2",
+      "description": "criterion hierarchy cut at 2 agents",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 16518,
+      "architect_tokens": 0,
+      "input_tokens": 7378,
+      "output_tokens": 9140,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 12,
+      "reference_passed": 41,
+      "pass_rate": 0.2927,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "H2",
+      "description": "criterion hierarchy cut at 2 agents",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 16695,
+      "architect_tokens": 0,
+      "input_tokens": 7378,
+      "output_tokens": 9317,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 12,
+      "reference_passed": 41,
+      "pass_rate": 0.2927,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    },
+    {
+      "project": "level1/KOSASIH_celestrion-nexus-core",
+      "condition": "H2",
+      "description": "criterion hierarchy cut at 2 agents",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 6,
+      "duties": 23,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 18259,
+      "architect_tokens": 0,
+      "input_tokens": 7378,
+      "output_tokens": 10881,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 13,
+      "reference_passed": 41,
+      "pass_rate": 0.3171,
+      "files_written": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ],
+      "source_files_expected": [
+        "src/communication/entanglement_manager.py",
+        "src/communication/message_protocol.py",
+        "src/communication/quantum_comm.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

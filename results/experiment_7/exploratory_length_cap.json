@@ -1,0 +1,49 @@
+{
+  "note": "exploratory, not registered; answer limit 16,000 output tokens per call in both experiments",
+  "experiment_7_deepseek": {
+    "G2": {
+      "runs": 60,
+      "one_reply_at_cap": 36,
+      "wrote_no_file": 35,
+      "passed_none": 41
+    },
+    "G7": {
+      "runs": 17,
+      "one_reply_at_cap": 0,
+      "wrote_no_file": 3,
+      "passed_none": 11
+    },
+    "H2": {
+      "runs": 18,
+      "one_reply_at_cap": 0,
+      "wrote_no_file": 3,
+      "passed_none": 12
+    },
+    "Hp": {
+      "runs": 42,
+      "one_reply_at_cap": 0,
+      "wrote_no_file": 0,
+      "passed_none": 28
+    }
+  },
+  "experiment_3_gpt6luna": {
+    "G2": {
+      "runs": 60,
+      "one_reply_at_cap": 0,
+      "wrote_no_file": 0,
+      "passed_none": 20
+    },
+    "G7": {
+      "runs": 18,
+      "one_reply_at_cap": 0,
+      "wrote_no_file": 0,
+      "passed_none": 7
+    },
+    "Hp": {
+      "runs": 60,
+      "one_reply_at_cap": 0,
+      "wrote_no_file": 0,
+      "passed_none": 33
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "task": "level2/AlienMajik_SnoopR",
+  "model": "deepseek/deepseek-v4.1-flash-1214-free",
+  "provider": "tokenrouter",
+  "plan_tag": "prereg-v1.21",
+  "git": {
+    "commit": "15f8a0a353b1e7609fd6d7ed6553bd55c5d8f757",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 10,
+  "rows": [
+    {
+      "project": "level2/AlienMajik_SnoopR",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 11,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 17220,
+      "architect_tokens": 0,
+      "input_tokens": 1220,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 10,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "SnoopR.py"
+      ]
+    },
+    {
+      "project": "level2/AlienMajik_SnoopR",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 11,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 17220,
+      "architect_tokens": 0,
+      "input_tokens": 1220,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 10,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "SnoopR.py"
+      ]
+    },
+    {
+      "project": "level2/AlienMajik_SnoopR",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 11,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 17220,
+      "architect_tokens": 0,
+      "input_tokens": 1220,
+      "output_tokens": 16000,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.0,
+      "stopped_by_budget": false,
+      "passed": 0,
+      "reference_passed": 10,
+      "pass_rate": 0.0,
+      "files_written": [],
+      "source_files_expected": [
+        "SnoopR.py"
+      ]
+    },
+    {
+      "project": "level2/AlienMajik_SnoopR",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 11,
+      "cut": 10.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 18803,
+      "architect_tokens": 0,
+      "input_tokens": 2345,
+      "output_tokens": 16458,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 3,
+      "reference_passed": 10,
+      "pass_rate": 0.3,
+      "files_written": [
+        "SnoopR.py"
+      ],
+      "source_files_expected": [
+        "SnoopR.py"
+      ]
+    },
+    {
+      "project": "level2/AlienMajik_SnoopR",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 11,
+      "cut": 10.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 18059,
+      "architect_tokens": 0,
+      "input_tokens": 2345,
+      "output_tokens": 15714,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 4,
+      "reference_passed": 10,
+      "pass_rate": 0.4,
+      "files_written": [
+        "SnoopR.py"
+      ],
+      "source_files_expected": [
+        "SnoopR.py"
+      ]
+    },
+    {
+      "project": "level2/AlienMajik_SnoopR",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 11,
+      "cut": 10.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 21780,
+      "architect_tokens": 0,
+      "input_tokens": 2345,
+      "output_tokens": 19435,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 0.9091,
+      "stopped_by_budget": false,
+      "passed": 4,
+      "reference_passed": 10,
+      "pass_rate": 0.4,
+      "files_written": [
+        "SnoopR.py"
+      ],
+      "source_files_expected": [
+        "SnoopR.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

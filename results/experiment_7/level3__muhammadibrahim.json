@@ -1,0 +1,201 @@
+{
+  "task": "level3/muhammadibrahim",
+  "model": "deepseek/deepseek-v4.1-flash-1214-free",
+  "provider": "tokenrouter",
+  "plan_tag": "prereg-v1.21",
+  "git": {
+    "commit": "15f8a0a353b1e7609fd6d7ed6553bd55c5d8f757",
+    "tag": null,
+    "prereg_modified_since_commit": false
+  },
+  "reference_passed": 17,
+  "rows": [
+    {
+      "project": "level3/muhammadibrahim",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 0,
+      "k": 1,
+      "k_star": 1,
+      "duties": 8,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 9027,
+      "architect_tokens": 0,
+      "input_tokens": 2476,
+      "output_tokens": 6551,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 9,
+      "reference_passed": 17,
+      "pass_rate": 0.5294,
+      "files_written": [
+        "Landing.py",
+        "utils.py"
+      ],
+      "source_files_expected": [
+        "Landing.py",
+        "utils.py"
+      ]
+    },
+    {
+      "project": "level3/muhammadibrahim",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 1,
+      "k": 1,
+      "k_star": 1,
+      "duties": 8,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 10046,
+      "architect_tokens": 0,
+      "input_tokens": 2476,
+      "output_tokens": 7570,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 8,
+      "reference_passed": 17,
+      "pass_rate": 0.4706,
+      "files_written": [
+        "Landing.py",
+        "utils.py"
+      ],
+      "source_files_expected": [
+        "Landing.py",
+        "utils.py"
+      ]
+    },
+    {
+      "project": "level3/muhammadibrahim",
+      "condition": "G2",
+      "description": "single agent",
+      "run_id": 2,
+      "k": 1,
+      "k_star": 1,
+      "duties": 8,
+      "cut": 0.0,
+      "same_as": null,
+      "design_vs_gold": null,
+      "tokens": 10258,
+      "architect_tokens": 0,
+      "input_tokens": 2476,
+      "output_tokens": 7782,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 8,
+      "reference_passed": 17,
+      "pass_rate": 0.4706,
+      "files_written": [
+        "Landing.py",
+        "utils.py"
+      ],
+      "source_files_expected": [
+        "Landing.py",
+        "utils.py"
+      ]
+    },
+    {
+      "project": "level3/muhammadibrahim",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 0,
+      "k": 2,
+      "k_star": 1,
+      "duties": 8,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 10616,
+      "architect_tokens": 0,
+      "input_tokens": 4915,
+      "output_tokens": 5701,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 8,
+      "reference_passed": 17,
+      "pass_rate": 0.4706,
+      "files_written": [
+        "Landing.py",
+        "utils.py"
+      ],
+      "source_files_expected": [
+        "Landing.py",
+        "utils.py"
+      ]
+    },
+    {
+      "project": "level3/muhammadibrahim",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 1,
+      "k": 2,
+      "k_star": 1,
+      "duties": 8,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 8166,
+      "architect_tokens": 0,
+      "input_tokens": 4915,
+      "output_tokens": 3251,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 8,
+      "reference_passed": 17,
+      "pass_rate": 0.4706,
+      "files_written": [
+        "Landing.py",
+        "utils.py"
+      ],
+      "source_files_expected": [
+        "Landing.py",
+        "utils.py"
+      ]
+    },
+    {
+      "project": "level3/muhammadibrahim",
+      "condition": "Hp",
+      "description": "criterion hierarchy at k* + 1",
+      "run_id": 2,
+      "k": 2,
+      "k_star": 1,
+      "duties": 8,
+      "cut": 0.0,
+      "same_as": "GC",
+      "design_vs_gold": null,
+      "tokens": 8823,
+      "architect_tokens": 0,
+      "input_tokens": 4915,
+      "output_tokens": 3908,
+      "messages": 0,
+      "message_tokens": 0,
+      "traceability": 1.0,
+      "stopped_by_budget": false,
+      "passed": 8,
+      "reference_passed": 17,
+      "pass_rate": 0.4706,
+      "files_written": [
+        "Landing.py",
+        "utils.py"
+      ],
+      "source_files_expected": [
+        "Landing.py",
+        "utils.py"
+      ]
+    }
+  ],
+  "failed_runs": []
+}

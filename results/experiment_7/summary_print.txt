@@ -1,0 +1,6 @@
+Experiment 7 (plan v1.21), model deepseek/deepseek-v4.1-flash-1214-free
+- R1 single stratum (14 projects): G2 - Hp = -0.020 90% CI [-0.0965, 0.0595], 3 wins / 8 ties / 3 losses, sign-flip p (one-sided) = 0.5469; replicated: False; one agent non-inferior: True; median token ratio G2/Hp = 0.8236
+- R2 team G2_vs_G7 (6 projects): +0.078 90% CI [-0.0992, 0.2595], 2/2/2
+- R2 team G2_vs_H2 (6 projects): +0.108 90% CI [-0.024, 0.2727], 2/3/1
+- R3 G2 - policy (20 projects): +0.023 90% CI [-0.0293, 0.081]
+- R4 same sign as Experiment 3 on 4 of 20 projects

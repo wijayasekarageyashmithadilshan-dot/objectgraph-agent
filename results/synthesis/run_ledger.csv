@@ -107,3 +107,23 @@ experiment,project,status,reason,plan_tag,model,provider,runs,conditions,failed_
 6,level1/KOSASIH_celestrion-nexus-core,analysed,,prereg-v1.20,gpt-6-luna,azure,6,G2x3 H2x3,0,0
 6,level3/ArborParser,analysed,,prereg-v1.20,gpt-6-luna,azure,6,G2x3 H2x3,0,0
 6,level3/Sikerdebaard_ducopy,analysed,,prereg-v1.20,gpt-6-luna,azure,6,G2x3 H2x3,0,0
+7,level1/maximalmaxx_clipboardy,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level3/dbfriend,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level2/cbornet_blockbuster,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level3/langchain_mcp_tools,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level1/joseph-crowley_directory-to-markdown,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level2/AlienMajik_SnoopR,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level3/gpubench,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level2/The-Swarm-Corporation_swarm-shield,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level3/muhammadibrahim,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level1/avict18_speedtester,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level2/semgrep_mcp,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level3/geeknik_jwt-scanner,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level1/leronru_InfiNet,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level3/nsm_port_scanner,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,6,G2x3 Hpx3,0,0
+7,level3/xqtr_feedln,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,9,G2x3 G7x3 H2x3,0,0
+7,level1/KOSASIH_celestrion-nexus-core,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,9,G2x3 G7x3 H2x3,0,0
+7,level3/ArborParser,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,9,G2x3 G7x3 H2x3,0,0
+7,level3/Sikerdebaard_ducopy,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,8,G2x3 G7x2 H2x3,1,0
+7,level1/tsensei_Semantic-Markdown-Parser,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,9,G2x3 G7x3 H2x3,0,0
+7,level3/symeval,analysed,,prereg-v1.21,deepseek/deepseek-v4.1-flash-1214-free,tokenrouter,9,G2x3 G7x3 H2x3,0,0
