@@ -235,20 +235,21 @@ def main() -> None:
         f"were all-or-nothing. Of {BIG['runs']} runs with seven to nine agents, whether formed by the criterion, at random or class "
         f"by class, {BIG['zero']} passed no test, while the {BIG['runs'] - BIG['zero']} whose modules fitted together passed "
         f"{BIG['lo']:.0%}–{BIG['hi']:.0%} of the reference tests; the architect’s teams of three to six agents passed 74–86% and "
-        "one agent 29% and 64%. The failure is therefore one of coordination rather than capability: the design graph measures "
-        "coupling in the design, not the cost of agreeing on interfaces, which grows with every additional owner. The same "
+        "one agent 29% and 64%. This pattern suggests that the failures reflect coordination between agents rather than the "
+        "model’s ability to write each module, although the analysis is observational and does not establish a cause. The design "
+        "graph measures coupling in the design, not the cost of agreeing on interfaces, which grows with every additional owner. The same "
         f"all-or-nothing pattern explains the run-to-run variation. In {RV['conditions_with_zero_and_nonzero_runs']} of "
         f"{RV['conditions_with_repeats']} conditions with distinct repeated runs, one run passed no test and another passed some. "
         f"The optional per-agent penalty would "
         "not have avoided these teams. In the λ curves computed before Experiment 3 (Section V), k* stays at 8 for both large "
         f"designs up to λ = 0.3, and for ducopy up to λ = 1. A penalty on head count is therefore not a substitute for a model of "
-        "interface coordination.")
+        "interface coordination between agents.")
     OC = json.loads((ROOT / "results/experiment_3/oracle_coupling.json").read_text())
     cb, cc = OC["criterion_size_is_best_tested"], OC["coupling_vs_integration"]
     g2 = [statistics.mean(r["pass_rate"] for r in json.loads(f.read_text())["rows"] if r["condition"] == "G2")
           for f in sorted((ROOT / "results/experiment_3").glob("level*.json"))]
     REV["exp3_extra"] = (
-        "Two further exploratory checks answer questions raised by external readers (scripts/exp3_oracle_coupling.py). "
+        "Two further exploratory checks address two natural questions (scripts/exp3_oracle_coupling.py). "
         "{i:Best tested size:} among the sizes run along the criterion’s own hierarchy (one agent, k* − 1, k* and k* + 1), the "
         f"criterion’s size was the best or tied on {cb['single']} of {cb['n_single']} single-agent projects with any passing "
         f"test (mean shortfall {OC['mean_shortfall']['single']:.3f}) but on only {cb['team']} of {cb['n_team']} team projects "
@@ -305,7 +306,7 @@ def main() -> None:
         f"for teams ({iv(b1)}) and for the single agent ({iv(b2c)}), so its extra rules appear to cost more than they save. "
         f"Mean pass rates were {MP['G2']:.2f} for one agent, {MP['G2c']:.2f} for one agent with the contract, {MP['G7']:.2f} for the "
         f"team and {MP['G7c']:.2f} for the team with the contract. "
-        f"Without the contract, the criterion’s team again tied one agent over the {n4} projects (mean difference {iv(t2all)}, "
+        f"Without the contract, the criterion’s team again did not differ significantly from one agent over the {n4} projects (mean difference {iv(t2all)}, "
         f"inside the margin of ±0.10) at a "
         f"median {t2all['median_token_ratio']:.1f} times the tokens, and on the large fresh designs of pool A at "
         f"{t2A['median_token_ratio']:.1f} times the tokens ({iv(t2A)}, descriptive, not a registered test). Large teams failed less "
@@ -345,8 +346,8 @@ def main() -> None:
         f"tokens, with Nemotron 3 Ultra {ivs(e2b)} at {e2b['median_token_ratio']:.1f} times, and with gpt-6-luna {ivs(e3t)} on "
         f"the {e3t['projects']} team projects of Experiment 3 and {ivs(e4t)} on the {e4t['projects']} projects of Experiment 4. "
         f"Pooling the {pl['projects']} distinct projects run with gpt-6-luna gives {mn(pl['mean'], 3, True)} (90% interval "
-        f"{mn(pl['ci90'][0], 3)} to {mn(pl['ci90'][1], 3)}) at a median {pl['median_token_ratio']:.1f} times the tokens, so the team and "
-        "one agent are equivalent within the pre-registered margin of 0.10 and the team is never cheaper. Over all "
+        f"{mn(pl['ci90'][0], 3)} to {mn(pl['ci90'][1], 3)}) at a median {pl['median_token_ratio']:.1f} times the tokens, so the 90% "
+        "interval lies within ±0.10 (a descriptive check, not a registered equivalence test) and the team is never cheaper. Over all "
         f"{SZ['projects_all']} gpt-6-luna projects, following the rule instead of always using one agent changed the pass rate by "
         f"{ivs(PO)} at a median {PO['median_token_ratio']:.1f} times the tokens. Design size did not modulate the effect. Across "
         f"the {SZ['projects']} team projects ({SZ['duties_range'][0]} to {SZ['duties_range'][1]} duties) the team’s difference "
@@ -369,8 +370,8 @@ def main() -> None:
         f"agent passed {RL['all']['one_agent']:.1f}% of the tests on average and the rule’s policy {RL['all']['policy']:.1f}%. "
         "The single agent was above the mean of the published systems on every level, and below their best model only on "
         "levels 1 and 4 (level 4 has two projects). The "
-        "single agent here is therefore at least as strong as published ones, so the lack of a team benefit does not come "
-        "from an unusually weak single agent. The figures are not directly comparable: the models "
+        "single agent here is therefore not unusually weak, so the lack of a team benefit is unlikely to come from a weak "
+        "baseline. No superiority over the published systems is claimed, because the figures are not directly comparable: the models "
         "differ, this study used only the projects whose reference code passed its tests here, and its pass rate divides by "
         "the tests the reference code passes rather than by all tests.")
     DB = json.loads((ROOT / "results/synthesis/detector_baselines.json").read_text())
@@ -392,7 +393,7 @@ def main() -> None:
     sg, tm, ct = BM["single (k* = 1)"], BM["team, k* = 2"], BM["contrast_single_minus_team"]
     acc = CL["rules"]
     REV["detector"] = (
-        "{i:Does the rule add anything over simple size rules?} An external pre-submission review asked whether the rule "
+        "{i:Does the rule add anything over simple size rules?} A natural question is whether the rule "
         "separates projects that need a team from projects that do not, beyond what design size or the default of one agent "
         "already gives. This check was not registered and uses only saved results (scripts/detector_baselines.py, with one row per "
         "project in results/synthesis/project_table.csv). It compares one agent with the same comparator, the two-agent cut "
@@ -417,12 +418,14 @@ def main() -> None:
         "gpt-6-luna projects. Dashed lines mark the pre-registered margin of ±0.10, and the right column gives the median "
         "token ratio of the team to one agent. Exploratory.")
     REV["exp3_discussion"] = (
-        "{i:RQ1, when one agent is enough.} In this study, always. When the rule says one agent, the registered test confirms "
-        "it, and the result holds when any single project is left out. But one agent was also at least as good where the rule "
-        "recommends a team, so the registered comparison of the rule’s policy with always using one agent was not supported "
+        "{i:RQ1, when one agent is enough.} By the registered margin of 0.10, one agent was enough in 16 of the 17 projects with "
+        "a two-agent comparison (Table @@T:detector@@). When the rule says one agent, the registered test with gpt-6-luna confirms "
+        "it, and the result holds when any single project is left out. But no team that the rule recommended reliably passed more "
+        "tests than one agent either, so the registered comparison of the rule’s policy with always using one agent was not supported "
         "(Section VIII-B), design size did not modulate the effect, and neither the rule nor simple size rules predicted where "
         "a split pays better than the default of one agent (Section XI-A, Table @@T:detector@@). The class diagram therefore did not "
-        "separate projects that need a team from projects that do not, and within the designs studied none needed one. This "
+        "separate projects that need a team from projects that do not, and within the designs studied only one of the 17 "
+        "projects needed a split by that margin. This "
         "agrees with peer-reviewed reports that generated multi-agent systems often trail a single agent at higher cost "
         "{cite:jwalapuram2026illusion} and that many efficiency gains appear where a single agent already does well "
         "{cite:zhang2026rethinking}, and it extends them to design-based splitting of coding work with registered tests.")
@@ -433,12 +436,13 @@ def main() -> None:
         "grouping is principled, since it never splits a class, but in these data its choice of size added nothing to the "
         "default of one agent, and a penalty on head count barely moves k* on these designs.")
     REV["exp4_discussion"] = (
-        "{i:RQ3, why large teams fail.} Mainly at integration: separately written modules did not fit together, the kind of "
+        "{i:RQ3, why large teams fail.} Most observed failures were at integration: separately written modules did not fit together, the kind of "
         "inter-agent misalignment that Cemri et al. {cite:cemri2025why} identify as a major cause of multi-agent failure. A "
         "shared interface contract written before the agents start did not reduce these failures and, on small designs, "
-        "lowered pass rates. Coordination therefore fails for reasons that a static list of names and signatures does not "
-        "reach, such as differing assumptions about behavior, data formats and control flow. Splitting by the design thus "
-        "fails at the interfaces between agents, and neither a better partition nor a shared list of names repairs it.")
+        "lowered pass rates. This suggests that coordination fails for reasons that a static list of names and signatures does "
+        "not reach, such as differing assumptions about behavior, data formats and control flow. In these data, splitting by the "
+        "design failed mostly at the interfaces between agents, and neither a better partition nor a shared list of names "
+        "repaired it. These are observed associations in one orchestrator without test-driven repair, not an established cause.")
     REV["mde_note"] = (
         f"With 80% power at a one-sided level of 0.05, the team stratum of Experiment 3 could detect only differences of about "
         f"{MD['Exp3: G7 - G2 (team stratum)']['mde']:.2f} or more, Experiment 4 about "
@@ -458,10 +462,11 @@ def main() -> None:
     REV["conclusion"] = (
         "Before coordinating LLM coding agents, a developer must decide whether to split the work at all. This article tested "
         "whether a UML class diagram can make that decision. A deterministic rule on the design’s duty graph, which needs no "
-        "model call, was right when it said one agent. Splitting such designs cost correctness with one model, gained nothing with a second and cost tokens with both. But one agent was "
-        "also as good where it recommended a team, and the teams it recommended never reliably beat one agent with any of four "
+        "model call, was supported by the registered test when it said one agent. Splitting such designs cost correctness with one model, made no significant difference with a second and cost tokens with both. "
+        "Where it recommended a team, the teams "
+        "never reliably beat one agent with any of four "
         "models, so as a policy it was no better than always using one agent. A published role-based system, MetaGPT, did much worse than one agent at far higher cost. A post hoc check found no better prediction of "
-        "where splitting pays than simple size rules give, so the rule’s added predictive value remains unestablished, and the coupling that a class diagram records did not capture the cost of coordinating agents. For "
+        "where splitting pays than simple size rules give, so the rule’s added predictive value remains unestablished, and the coupling that a class diagram records did not capture the cost of coordinating agents. These conclusions are limited to the Python benchmarks, the four models, designs of up to 95 duties and the single-pass orchestrator studied here, and they do not show that multi-agent coding cannot pay in other settings. For "
         "practitioners, the evidence supports one agent as the default for designs of this size, with a team considered only "
         "when one agent demonstrably runs out of capacity. For researchers, any method that sizes agent teams should be compared "
         "with a single agent and with the policy of always using one, and the released pre-registrations, cached responses and "
@@ -475,17 +480,17 @@ def main() -> None:
         "agents and how. ObjectGraph-Agent reads a Unified Modeling Language (UML) class diagram, builds a graph of the "
         "design’s duties and cuts it at the size that maximizes modularization quality, which may be one agent, without any "
         "model call. In " + ("eight" if has7 else "seven") + " pre-registered experiments with four LLMs on public benchmarks, "
-        "one agent was as good as or better than every team. When the rule chose one agent, one agent passed more tests "
+        "no team reliably passed more tests than one agent given the whole design. When the rule chose one agent, one agent passed more tests "
         f"than a two-agent split on {q4['wins']} of {nS} fresh projects"
         + ((", and this held with a second model" if XT["exp7_numbers"]["r1"]["replicated_p_lt_0_05"]
-            else ", and tied with it with a second model") if has7 else "") + ". "
-        "When it chose a team, the team never reliably beat one agent and used about "
-        f"{pl['median_token_ratio']:.1f} times as many tokens. A published multi-agent system, MetaGPT, passed "
+            else ", but not significantly with a second model") if has7 else "") + ". "
+        "When it chose a team, the team never reliably beat one agent and used a median "
+        f"{pl['median_token_ratio']:.1f} times as many tokens ({pl['projects']} gpt-6-luna projects). A published multi-agent system, MetaGPT, passed "
         f"{100 * N5['mg']:.0f}% of the tests against {100 * N5['g2']:.0f}% for one agent, at {N5['ratio']:.0f} times the "
         "tokens. As a policy, the rule was no better than always using one agent, and it predicted where splitting pays no "
-        "better than simple size rules. Large teams failed mainly because modules written by different agents did not fit "
-        "together, and a shared interface did not fix this. The contribution is this pre-registered evidence, with the open "
-        "harness, data and failure analysis behind it. Developers should start with one agent and test any team-sizing "
+        "better than simple size rules. Most large-team failures were integration failures, in which modules written by "
+        "different agents did not fit together, and a shared interface did not reduce them. For Python projects of up to 95 "
+        "duties and a single-pass orchestrator, developers should therefore start with one agent and test any team-sizing "
         "method against that default.")
     REV["abstract"] = REV["abstract"].replace("(mean -", "(mean −").replace("interval -", "interval −")
     REV["exp4"] = [t.replace("change -", "change −") for t in REV["exp4"]]

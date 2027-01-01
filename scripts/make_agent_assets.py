@@ -358,7 +358,7 @@ def main() -> None:
         fig.tight_layout(rect=(0, 0.1, 1, 1))
         (ROOT / "paper" / "figures").mkdir(exist_ok=True)
         fig.savefig(ROOT / "paper" / "figures" / "pilot.pdf")
-        fig.savefig(ROOT / "paper" / "figures_docx" / "fig_pilot.png", dpi=220)
+        fig.savefig(ROOT / "paper" / "figures_docx" / "fig_pilot.png", dpi=300)
         plt.close(fig)
     else:
         A["pilot_rows"] = None

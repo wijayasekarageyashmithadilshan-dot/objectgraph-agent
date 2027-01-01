@@ -1,5 +1,5 @@
 {
- "exp5_intro": "This section reports three registered extensions that answer the external reviews. Each was registered, with its analysis script, before any of its model calls. {b:Key result:} a published multi-agent system passed far fewer tests than one agent, and one agent also beat the two-agent cut on the large team projects. With a second model from another developer, one agent tied with the two-agent split.",
+ "exp5_intro": "This section reports three registered extensions that answer the external reviews. Each was registered, with its analysis script, before any of its model calls. {b:Key result:} a published multi-agent system passed far fewer tests than one agent, and one agent also beat the two-agent cut on the large team projects. With a second model from another developer, one agent and the two-agent split did not differ significantly.",
  "exp5": [
   "{i:Why and how.} Reviewers asked how the rule compares with a published multi-agent coding system. MetaGPT {cite:hong2024metagpt} is the most cited open-source system that writes multi-file programs with fixed roles (product manager, architect, project manager and engineer). Version 0.8.1 was run as published, with its default settings and nothing changed, on the 20 projects of Experiment 3 with the same model (gpt-6-luna), the same three inputs joined into its requirement text, the same per-project test environments and the same scorer. MetaGPT chooses its own file names, so its Python files were mapped onto each project's required files by a rule fixed in advance (same path, then same file name). A local relay passed its calls to the model, counted tokens and stopped a run at its cap. One agent (G2) was re-run at the same time to remove drift over time. A development run on a task seen before fixed one MetaGPT run per project with a cap of 600,000 tokens, against three runs for one agent.",
   "{i:Results.} MetaGPT passed 2.4% of the reference tests on average, one agent 34.7% and the rule's policy from Experiment 3 30.6% (Table @@T:exp5@@). MetaGPT passed more tests than one agent on no project (3 ties, 17 losses), the difference was −0.32 [−0.44, −0.22], and it used a median 55 times as many tokens. Against the rule's policy the difference was −0.28 [−0.39, −0.18], and against the rule's team on the 6 team projects −0.37 [−0.56, −0.17]. One agent re-run at the same time matched its Experiment 3 results (+0.002 [−0.026, +0.029]), so the model had not drifted. MetaGPT passed no test in 19 of its 20 runs, and 5 runs reached the token cap.",
@@ -528,22 +528,22 @@
    "6 projects, descriptive"
   ]
  ],
- "robust": "Table @@T:robust@@ checks the one significant registered result, one agent against the best two-agent split on the 14 single-agent projects, in several ways. The interval stays above zero with a two-level bootstrap, when any single project is left out and when projects with few reference tests are removed. The median is smaller because several projects tie at zero. The last rows extend the comparison to the team projects and to a second model, with which one agent and the split tied (Section X-C).",
+ "robust": "Table @@T:robust@@ checks the one significant registered result, one agent against the best two-agent split on the 14 single-agent projects, in several ways. The interval stays above zero with a two-level bootstrap, when any single project is left out and when projects with few reference tests are removed. The median is smaller because several projects tie at zero. The last rows extend the comparison to the team projects and to a second model, with which the difference was not significant (Section X-C).",
  "rq_rows": [
   [
    "RQ1: Can the design tell when one agent is enough?",
    "V, VI, VIII, X-B, X-C, XI-A",
-   "When k* = 1, yes: one agent beat the split (+0.14, p = 0.024; Exp. 7 (DeepSeek): −0.02, a tie). But one agent was also enough where k* > 1, and the rule predicted no better than size rules."
+   "When k* = 1, mostly: one agent beat the split with gpt-6-luna (+0.14, p = 0.024; Exp. 7 (DeepSeek): −0.02, not significant). But one agent was also enough where k* > 1, and the rule predicted no better than size rules."
   ],
   [
    "RQ2: Do recommended teams beat one agent and random teams?",
    "VII, VIII, X-A, XI-A",
-   "No. Fewer tokens than duty-level random teams, but never reliably more tests than one agent, at about 2.5 times the tokens. MetaGPT did worse still."
+   "No. Fewer tokens than duty-level random teams, but never reliably more tests than one agent, at a median 2.5 times the tokens (21 gpt-6-luna team projects). MetaGPT did worse still."
   ],
   [
    "RQ3: Why do large teams fail, and does a shared interface help?",
    "VIII-C, IX, X-A, X-B",
-   "Modules written by different agents did not fit together. A shared interface contract did not help."
+   "Mostly integration failures (an observed association): modules written by different agents did not fit together. A shared interface contract did not help."
   ]
  ]
 }

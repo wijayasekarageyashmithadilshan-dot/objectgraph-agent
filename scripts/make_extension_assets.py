@@ -50,7 +50,7 @@ def main() -> None:
         f"This section reports {'three' if (R / 'experiment_7/summary.json').exists() else 'two'} registered extensions that answer the external reviews. Each was registered, with "
         "its analysis script, before any of its model calls. {b:Key result:} a published multi-agent system passed far "
         "fewer tests than one agent, and one agent also beat the two-agent cut on the large team projects"
-        + (". With a second model from another developer, one agent tied with the two-agent split."
+        + (". With a second model from another developer, one agent and the two-agent split did not differ significantly."
            if (R / "experiment_7/summary.json").exists() else "."))
     X["exp5"] = [
         "{i:Why and how.} Reviewers asked how the rule compares with a published multi-agent coding system. MetaGPT "
@@ -198,19 +198,19 @@ def main() -> None:
         "the best two-agent split on the 14 single-agent projects, in several ways. The interval stays above zero with a "
         "two-level bootstrap, when any single project is left out and when projects with few reference tests are removed. "
         "The median is smaller because several projects tie at zero. The last rows extend the comparison to the team projects"
-        + (" and to a second model, with which one agent and the split tied (Section X-C)." if X["exp7"] else "."))
+        + (" and to a second model, with which the difference was not significant (Section X-C)." if X["exp7"] else "."))
 
     # Research questions mapped to experiments
     e7txt = ("; Exp. 7 (DeepSeek): " + mn(X["exp7_numbers"]["r1"]["mean_pass_diff"])) if X["exp7"] else ""
     X["rq_rows"] = [
         ["RQ1: Can the design tell when one agent is enough?", "V, VI, VIII, X-B, X-C, XI-A",
-         "When k* = 1, yes: one agent beat the split (+0.14, p = 0.024" + e7txt + ", a tie). But one agent was also enough "
+         "When k* = 1, mostly: one agent beat the split with gpt-6-luna (+0.14, p = 0.024" + e7txt + ", not significant). But one agent was also enough "
          "where k* > 1, and the rule predicted no better than size rules."],
         ["RQ2: Do recommended teams beat one agent and random teams?", "VII, VIII, X-A, XI-A",
-         "No. Fewer tokens than duty-level random teams, but never reliably more tests than one agent, at about 2.5 "
-         "times the tokens. MetaGPT did worse still."],
+         "No. Fewer tokens than duty-level random teams, but never reliably more tests than one agent, at a median 2.5 "
+         "times the tokens (21 gpt-6-luna team projects). MetaGPT did worse still."],
         ["RQ3: Why do large teams fail, and does a shared interface help?", "VIII-C, IX, X-A, X-B",
-         "Modules written by different agents did not fit together. A shared interface contract did not help."],
+         "Mostly integration failures (an observed association): modules written by different agents did not fit together. A shared interface contract did not help."],
     ]
     (ROOT / "paper/generated/extensions.json").write_text(json.dumps(X, indent=1, ensure_ascii=False))
     print("wrote paper/generated/extensions.json; Experiment 7:", "yes" if X["exp7"] else "not yet")

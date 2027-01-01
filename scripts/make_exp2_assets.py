@@ -120,24 +120,24 @@ def main() -> None:
     fig, ax = plt.subplots(2, 1, figsize=(3.45, 4.2), gridspec_kw={"height_ratios": [2.2, 1]})
     M = np.array([[T[t][c]["pass"] for c in CONDS] for t in tasks])
     im = ax[0].imshow(M, cmap="Blues", vmin=0, vmax=0.8, aspect="auto")
-    ax[0].set_xticks(range(len(CONDS)), CONDS, fontsize=7)
-    ax[0].set_yticks(range(len(tasks)), [SHORT[t.split("/", 1)[1]] for t in tasks], fontsize=7)
+    ax[0].set_xticks(range(len(CONDS)), CONDS, fontsize=8)
+    ax[0].set_yticks(range(len(tasks)), [SHORT[t.split("/", 1)[1]] for t in tasks], fontsize=8)
     for i in range(M.shape[0]):
         for j in range(M.shape[1]):
-            ax[0].text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=6,
+            ax[0].text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=7,
                        color="white" if M[i, j] > 0.45 else "#222222")
-    ax[0].set_title("Pass rate (share of reference tests)", fontsize=8)
+    ax[0].set_title("Pass rate (share of reference tests)", fontsize=8.5)
     ax[0].tick_params(length=0)
     vals = [tok[c] / 1000 for c in CONDS]
     bars = ax[1].bar(CONDS, vals, color=["#9aa5b1", "#9aa5b1", "#9aa5b1", "#9aa5b1", "#2a78d6"], width=0.6)
     for b, v in zip(bars, vals):
-        ax[1].text(b.get_x() + b.get_width() / 2, v + 0.6, f"{v:.0f}k", ha="center", fontsize=6.5)
-    ax[1].set_ylabel("Median tokens\nper run (k)", fontsize=7)
-    ax[1].tick_params(labelsize=7)
+        ax[1].text(b.get_x() + b.get_width() / 2, v + 0.6, f"{v:.0f}k", ha="center", fontsize=7.5)
+    ax[1].set_ylabel("Median tokens\nper run (k)", fontsize=8)
+    ax[1].tick_params(labelsize=8)
     ax[1].spines[["top", "right"]].set_visible(False)
     ax[1].set_ylim(0, max(vals) * 1.25)
     fig.tight_layout()
-    fig.savefig(ROOT / "paper/figures_docx/fig_exp2.png", dpi=220)
+    fig.savefig(ROOT / "paper/figures_docx/fig_exp2.png", dpi=600)
     fig.savefig(ROOT / "paper/figures/exp2.pdf")          # vector version for the ICML draft
     print(json.dumps({k: v for k, v in out.items() if k not in ("table_rows",)}, indent=1)[:3000])
 
